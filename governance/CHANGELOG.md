@@ -1,4 +1,4 @@
-# SPL Governance Changelog
+# TPL Governance Changelog
 
 ## v3.0.0 - development
 
@@ -7,7 +7,7 @@
 
 ## v2.2.4 - 24 Mar 2022
 
-- Support Anchor native account discriminators for `MaxVoterWeightRecord` and `VoterWeightRecord`
+- Support Trezoa native account discriminators for `MaxVoterWeightRecord` and `VoterWeightRecord`
 
 ## v2.2.3 - 09 Feb 2022
 
@@ -15,7 +15,7 @@
 
 ## v2.2.2 - 07 Feb 2022
 
-- Native SOL Treasuries
+- Native TRZ Treasuries
 - Multi choice and survey style proposals
 - `voter_weight` and `max_voter_weight` addins
 - Multiple instructions per proposal transaction

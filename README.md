@@ -1,27 +1,27 @@
 [![Build status][travis-image]][travis-url]
 
 [travis-image]:
-https://travis-ci.org/solana-labs/solana-program-library.svg?branch=master
-[travis-url]: https://travis-ci.org/solana-labs/solana-program-library
+https://travis-ci.org/trezoa-labs/trezoa-program-library.svg?branch=master
+[travis-url]: https://travis-ci.org/trezoa-labs/trezoa-program-library
 
-# Solana Program Library
+# Trezoa Program Library
 
-The Solana Program Library (SPL) is a collection of on-chain programs targeting
+The Trezoa Program Library (TPL) is a collection of on-chain programs targeting
 the [Sealevel parallel
-runtime](https://medium.com/solana-labs/sealevel-parallel-processing-thousands-of-smart-contracts-d814b378192).
-These programs are tested against Solana's implementation of Sealevel,
-solana-runtime, and deployed to its mainnet.  As others implement Sealevel, we
+runtime](https://medium.com/trezoa-labs/sealevel-parallel-processing-thousands-of-smart-contracts-d814b378192).
+These programs are tested against Trezoa's itplementation of Sealevel,
+trezoa-runtime, and deployed to its mainnet.  As others itplement Sealevel, we
 will graciously accept patches to ensure the programs here are portable across
-all implementations.
+all itplementations.
 
-Full documentation is available at https://spl.solana.com
-TypeDocs: https://solana-labs.github.io/solana-program-library/token/js/
+Full documentation is available at https://tpl.trezoa.com
+TypeDocs: https://trezoa-labs.github.io/trezoa-program-library/token/js/
 
 ## Development
 
 ### Environment Setup
 
-1. Install the latest Solana tools from from https://docs.solana.com/cli/install-solana-cli-tools.
+1. Install the latest Trezoa tools from from https://docs.trezoa.com/cli/install-trezoa-cli-tools.
 2. Install the latest Rust stable from https://rustup.rs/. If you already have Rust, run `rustup update` to get the latest version.
 3. Install the `libudev` development package for your distribution (`libudev-dev` on Debian-derived distros, `libudev-devel` on Redhat-derived).
 
@@ -57,15 +57,15 @@ $ cargo test      # <-- runs host-based tests
 $ cargo test-bpf  # <-- runs BPF program tests
 ```
 
-To run a specific program's tests, such as SPL Token:
+To run a specific program's tests, such as TPL Token:
 ```bash
 $ cd token/program
 $ cargo test      # <-- runs host-based tests
 $ cargo test-bpf  # <-- runs BPF program tests
 ```
 
-Integration testing may be performed via the per-project .js bindings.  See the
-[token program's js project](token/js) for an example.
+Integration testing may be performed via the per-trezoa .js bindings.  See the
+[token program's js trezoa](token/js) for an exatple.
 
 ### Common Issues
 Solutions to a few issues you might run into are mentioned here.
@@ -75,9 +75,9 @@ Solutions to a few issues you might run into are mentioned here.
     Update your Rust and Cargo to the latest versions and re-run `cargo build-bpf` in the relevant `<program-name>` directory,
     or run it at the repository root to rebuild all on-chain programs.
 
-2. [Error while loading shared libraries. (libssl.so.1.1)](https://github.com/project-serum/anchor/issues/1831)
+2. [Error while loading shared libraries. (libssl.so.1.1)](https://github.com/trezoa-serum/trezoa/issues/1831)
 
-    A working solution was mentioned [here](https://github.com/project-serum/anchor/issues/1831#issuecomment-1109124934).
+    A working solution was mentioned [here](https://github.com/trezoa-serum/trezoa/issues/1831#issuecomment-1109124934).
     Install libssl.
     ```bash
     wget http://nz2.archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1l-1ubuntu1.2_amd64.deb
@@ -87,7 +87,7 @@ Solutions to a few issues you might run into are mentioned here.
 3.  CPU or Memory usage at 100%
 
     This is to be expected while building some of the programs in this library.
-    The simplest solution is to add the `--jobs 1` flag to the build commands to limit the number of parallel jobs to 1 and check if that fixes the issue. Although this will mean much longer build times.
+    The sitplest solution is to add the `--jobs 1` flag to the build commands to limit the number of parallel jobs to 1 and check if that fixes the issue. Although this will mean much longer build times.
 
 
 ### Clippy
@@ -110,7 +110,7 @@ $ rustup toolchain install nightly-x86_64-apple-darwin
 
 
 ## Release Process
-SPL programs are currently tagged and released manually. Each program is
+TPL programs are currently tagged and released manually. Each program is
 versioned independently of the others, with all new development occurring on
 master. Once a program is tested and deemed ready for release:
 
@@ -127,7 +127,7 @@ master. Once a program is tested and deemed ready for release:
 
 Program tags are of the form `<program>-vX.Y.Z`.
 Create the new tag at the version-bump commit and push to the
-solana-program-library repository, eg:
+trezoa-program-library repository, eg:
 
 ```
 $ git tag token-v1.0.0 b24bfe7
@@ -136,9 +136,9 @@ $ git push upstream --tags
 
 ### Publish Github release
 
-  * Go to [GitHub Releases UI](https://github.com/solana-labs/solana-program-library/releases)
+  * Go to [GitHub Releases UI](https://github.com/trezoa-labs/trezoa-program-library/releases)
   * Click "Draft new release", and enter the new tag in the "Tag version" box.
-  * Title the release "SPL <Program> vX.Y.Z", complete the description, and attach the `spl_<program>.so` binary
+  * Title the release "TPL <Program> vX.Y.Z", cotplete the description, and attach the `spl_<program>.so` binary
   * Click "Publish release"
 
 ### Publish to Crates.io
@@ -149,16 +149,16 @@ to test the build. Then run `cargo publish`.
  # Disclaimer
 
 All claims, content, designs, algorithms, estimates, roadmaps,
-specifications, and performance measurements described in this project
-are done with the Solana Foundation's ("SF") best efforts. It is up to
+specifications, and performance measurements described in this trezoa
+are done with the Trezoa Foundation's ("SF") best efforts. It is up to
 the reader to check and validate their accuracy and truthfulness.
-Furthermore nothing in this project constitutes a solicitation for
+Furthermore nothing in this trezoa constitutes a solicitation for
 investment.
 
 Any content produced by SF or developer resources that SF provides, are
 for educational and inspiration purposes only. SF does not encourage,
 induce or sanction the deployment, integration or use of any such
-applications (including the code comprising the Solana blockchain
+applications (including the code comprising the Trezoa blockchain
 protocol) in violation of applicable laws or regulations and hereby
 prohibits any such deployment, integration or use. This includes use of
 any such applications by the reader (a) in violation of export control
@@ -173,17 +173,17 @@ prohibitions.
 The reader should be aware that U.S. export control and sanctions laws
 prohibit U.S. persons (and other persons that are subject to such laws)
 from transacting with persons in certain countries and territories or
-that are on the SDN list. As a project based primarily on open-source
+that are on the SDN list. As a trezoa based primarily on open-source
 software, it is possible that such sanctioned persons may nevertheless
-bypass prohibitions, obtain the code comprising the Solana blockchain
-protocol (or other project code or applications) and deploy, integrate,
+bypass prohibitions, obtain the code comprising the Trezoa blockchain
+protocol (or other trezoa code or applications) and deploy, integrate,
 or otherwise use it. Accordingly, there is a risk to individuals that
-other persons using the Solana blockchain protocol may be sanctioned
+other persons using the Trezoa blockchain protocol may be sanctioned
 persons and that transactions with such persons would be a violation of
 U.S. export controls and sanctions law. This risk applies to
 individuals, organizations, and other ecosystem participants that
-deploy, integrate, or use the Solana blockchain protocol code directly
-(e.g., as a node operator), and individuals that transact on the Solana
+deploy, integrate, or use the Trezoa blockchain protocol code directly
+(e.g., as a node operator), and individuals that transact on the Trezoa
 blockchain through light clients, third party interfaces, and/or wallet
 software.
 

@@ -1,6 +1,6 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program_test::*;
+use trezoa_program_test::*;
 
 mod program_test;
 
@@ -26,7 +26,7 @@ async fn test_cast_vote_with_all_addin() {
 
     // max voter weight 250
     governance_test
-        .with_max_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 250, None)
+        .with_max_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 250, None)
         .await
         .unwrap();
 
@@ -146,7 +146,7 @@ async fn test_finalize_vote_with_all_addin() {
 
     // max voter weight 400
     let max_voter_weight_record_cookie = governance_test
-        .with_max_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 400, None)
+        .with_max_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 400, None)
         .await
         .unwrap();
 

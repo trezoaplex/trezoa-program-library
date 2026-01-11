@@ -1,12 +1,12 @@
 use {
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         pubkey::Pubkey,
         sysvar::{self},
     },
-    solana_program_test::*,
-    solana_sdk::{signature::Signer, transaction::Transaction},
-    spl_example_sysvar::processor::process_instruction,
+    trezoa_program_test::*,
+    trezoa_sdk::{signature::Signer, transaction::Transaction},
+    spl_exatple_sysvar::processor::process_instruction,
     std::str::FromStr,
 };
 
@@ -14,7 +14,7 @@ use {
 async fn test_sysvar() {
     let program_id = Pubkey::from_str("Sysvar1111111111111111111111111111111111111").unwrap();
     let (mut banks_client, payer, recent_blockhash) = ProgramTest::new(
-        "spl_example_sysvar",
+        "spl_exatple_sysvar",
         program_id,
         processor!(process_instruction),
     )

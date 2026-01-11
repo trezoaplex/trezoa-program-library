@@ -1,7 +1,7 @@
 #![deny(missing_docs)]
 #![cfg_attr(not(test), forbid(unsafe_code))]
 
-//! An ERC20-like Token program for the Solana blockchain
+//! An ERC20-like Token program for the Trezoa blockchain
 
 pub mod error;
 pub mod extension;
@@ -18,14 +18,14 @@ pub mod state;
 mod entrypoint;
 
 // Export current sdk types for downstream users building with a different sdk version
-pub use solana_program;
-use solana_program::{
+pub use trezoa_program;
+use trezoa_program::{
     entrypoint::ProgramResult,
     program_error::ProgramError,
     program_memory::sol_memcmp,
     pubkey::{Pubkey, PUBKEY_BYTES},
 };
-pub use solana_zk_token_sdk;
+pub use trezoa_zk_token_sdk;
 
 /// Convert the UI representation of a token amount (using the decimals field defined in its mint)
 /// to the raw amount
@@ -87,19 +87,19 @@ pub fn try_ui_amount_into_amount(ui_amount: String, decimals: u8) -> Result<u64,
         .map_err(|_| ProgramError::InvalidArgument)
 }
 
-solana_program::declare_id!("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+trezoa_program::declare_id!("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 
-/// Checks that the supplied program ID is correct for spl-token-2022
-pub fn check_program_account(spl_token_program_id: &Pubkey) -> ProgramResult {
-    if spl_token_program_id != &id() {
+/// Checks that the supplied program ID is correct for tpl-token-2022
+pub fn check_program_account(tpl_token_program_id: &Pubkey) -> ProgramResult {
+    if tpl_token_program_id != &id() {
         return Err(ProgramError::IncorrectProgramId);
     }
     Ok(())
 }
 
-/// Checks that the supplied program ID is corect for spl-token or spl-token-2022
-pub fn check_spl_token_program_account(spl_token_program_id: &Pubkey) -> ProgramResult {
-    if spl_token_program_id != &id() && spl_token_program_id != &spl_token::id() {
+/// Checks that the supplied program ID is corect for tpl-token or tpl-token-2022
+pub fn check_tpl_token_program_account(tpl_token_program_id: &Pubkey) -> ProgramResult {
+    if tpl_token_program_id != &id() && tpl_token_program_id != &tpl_token::id() {
         return Err(ProgramError::IncorrectProgramId);
     }
     Ok(())

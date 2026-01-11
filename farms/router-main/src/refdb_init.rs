@@ -1,13 +1,13 @@
 //! Common accounts management functions
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         program::pda,
         refdb,
         refdb::RefDB,
         string::{str_to_as64, ArrayString64},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
         pubkey::Pubkey,
     },
@@ -64,11 +64,11 @@ pub fn check_or_init_refdb<'a, 'b>(
                 &str_to_as64(&type_name)?,
                 refdb::ReferenceType::Pubkey,
             )?;
-            msg!("RefDB::init complete");
+            msg!("RefDB::init cotplete");
         }
     }
 
-    msg!("check_or_init_refdb complete");
+    msg!("check_or_init_refdb cotplete");
 
     Ok(())
 }
@@ -100,7 +100,7 @@ pub fn check_or_init_refdb_target<'a, 'b>(
 
     pda::check_pda_owner(program_id, target_account, seeds, true)?;
 
-    msg!("check_or_init_refdb_target complete");
+    msg!("check_or_init_refdb_target cotplete");
 
     Ok(())
 }

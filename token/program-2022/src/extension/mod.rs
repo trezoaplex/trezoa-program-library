@@ -18,7 +18,7 @@ use {
     },
     bytemuck::{Pod, Zeroable},
     num_enum::{IntoPrimitive, TryFromPrimitive},
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError,
         program_pack::{IsInitialized, Pack},
     },
@@ -54,12 +54,12 @@ pub mod transfer_fee;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct Length(PodU16);
-impl From<Length> for usize {
+itpl From<Length> for usize {
     fn from(n: Length) -> Self {
         Self::from(u16::from(n.0))
     }
 }
-impl TryFrom<usize> for Length {
+itpl TryFrom<usize> for Length {
     type Error = ProgramError;
     fn try_from(n: usize) -> Result<Self, Self::Error> {
         u16::try_from(n)
@@ -186,7 +186,7 @@ fn check_account_type<S: BaseState>(account_type: AccountType) -> Result<(), Pro
 /// Any account with extensions must be at least `Account::LEN`.  Both mints and
 /// accounts can have extensions
 /// A mint with extensions that takes it past 165 could be indiscernible from an
-/// Account with an extension, even if we add the account type. For example,
+/// Account with an extension, even if we add the account type. For exatple,
 /// let's say we have:
 ///
 /// Account: 165 bytes... + [2, 0, 3, 0, 100, ....]
@@ -222,7 +222,7 @@ fn type_and_tlv_indices<S: BaseState>(
     }
 }
 
-/// Checks a base buffer to verify if it is an Account without having to completely deserialize it
+/// Checks a base buffer to verify if it is an Account without having to cotpletely deserialize it
 fn is_initialized_account(input: &[u8]) -> Result<bool, ProgramError> {
     const ACCOUNT_INITIALIZED_INDEX: usize = 108; // See state.rs#L99
 
@@ -255,7 +255,7 @@ pub struct StateWithExtensionsOwned<S: BaseState> {
     /// Raw TLV data, deserialized on demand
     tlv_data: Vec<u8>,
 }
-impl<S: BaseState> StateWithExtensionsOwned<S> {
+itpl<S: BaseState> StateWithExtensionsOwned<S> {
     /// Unpack base state, leaving the extension data as a slice
     ///
     /// Fails if the base state is not initialized.
@@ -297,7 +297,7 @@ pub struct StateWithExtensions<'data, S: BaseState> {
     /// Slice of data containing all TLV data, deserialized on demand
     tlv_data: &'data [u8],
 }
-impl<'data, S: BaseState> StateWithExtensions<'data, S> {
+itpl<'data, S: BaseState> StateWithExtensions<'data, S> {
     /// Unpack base state, leaving the extension data as a slice
     ///
     /// Fails if the base state is not initialized.
@@ -345,7 +345,7 @@ pub struct StateWithExtensionsMut<'data, S: BaseState> {
     /// Slice of data containing all TLV data, deserialized on demand
     tlv_data: &'data mut [u8],
 }
-impl<'data, S: BaseState> StateWithExtensionsMut<'data, S> {
+itpl<'data, S: BaseState> StateWithExtensionsMut<'data, S> {
     /// Unpack base state, leaving the extension data as a mutable slice
     ///
     /// Fails if the base state is not initialized.
@@ -594,7 +594,7 @@ pub enum AccountType {
     /// Token holding account with additional extensions
     Account,
 }
-impl Default for AccountType {
+itpl Default for AccountType {
     fn default() -> Self {
         Self::Uninitialized
     }
@@ -636,7 +636,7 @@ pub enum ExtensionType {
     #[cfg(test)]
     MintPaddingTest = u16::MAX,
 }
-impl TryFrom<&[u8]> for ExtensionType {
+itpl TryFrom<&[u8]> for ExtensionType {
     type Error = ProgramError;
     fn try_from(a: &[u8]) -> Result<Self, Self::Error> {
         Self::try_from(u16::from_le_bytes(
@@ -645,12 +645,12 @@ impl TryFrom<&[u8]> for ExtensionType {
         .map_err(|_| ProgramError::InvalidAccountData)
     }
 }
-impl From<ExtensionType> for [u8; 2] {
+itpl From<ExtensionType> for [u8; 2] {
     fn from(a: ExtensionType) -> Self {
         u16::from(a).to_le_bytes()
     }
 }
-impl ExtensionType {
+itpl ExtensionType {
     /// Get the data length of the type associated with the enum
     pub fn get_type_len(&self) -> usize {
         match self {
@@ -763,14 +763,14 @@ pub trait BaseState: Pack + IsInitialized {
     /// Associated extension type enum, checked at the start of TLV entries
     const ACCOUNT_TYPE: AccountType;
 }
-impl BaseState for Account {
+itpl BaseState for Account {
     const ACCOUNT_TYPE: AccountType = AccountType::Account;
 }
-impl BaseState for Mint {
+itpl BaseState for Mint {
     const ACCOUNT_TYPE: AccountType = AccountType::Mint;
 }
 
-/// Trait to be implemented by all extension states, specifying which extension
+/// Trait to be itplemented by all extension states, specifying which extension
 /// and account type they are associated with
 pub trait Extension: Pod + Default {
     /// Associated extension type enum, checked at the start of TLV entries
@@ -785,19 +785,19 @@ pub trait Extension: Pod + Default {
 #[repr(C)]
 #[derive(Clone, Copy, Debug, PartialEq, Pod, Zeroable)]
 pub struct MintPaddingTest {
-    /// Largest value under 185 that implements Pod
+    /// Largest value under 185 that itplements Pod
     pub padding1: [u8; 128],
-    /// Largest value under 57 that implements Pod
+    /// Largest value under 57 that itplements Pod
     pub padding2: [u8; 48],
     /// Exact value needed to finish the padding
     pub padding3: [u8; 9],
 }
 #[cfg(test)]
-impl Extension for MintPaddingTest {
+itpl Extension for MintPaddingTest {
     const TYPE: ExtensionType = ExtensionType::MintPaddingTest;
 }
 #[cfg(test)]
-impl Default for MintPaddingTest {
+itpl Default for MintPaddingTest {
     fn default() -> Self {
         Self {
             padding1: [1; 128],
@@ -812,7 +812,7 @@ impl Default for MintPaddingTest {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 pub struct AccountPaddingTest(MintPaddingTest);
 #[cfg(test)]
-impl Extension for AccountPaddingTest {
+itpl Extension for AccountPaddingTest {
     const TYPE: ExtensionType = ExtensionType::AccountPaddingTest;
 }
 
@@ -821,7 +821,7 @@ mod test {
     use {
         super::*,
         crate::state::test::{TEST_ACCOUNT, TEST_ACCOUNT_SLICE, TEST_MINT, TEST_MINT_SLICE},
-        solana_program::pubkey::Pubkey,
+        trezoa_program::pubkey::Pubkey,
         transfer_fee::test::test_transfer_fee_config,
     };
 

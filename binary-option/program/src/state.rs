@@ -1,4 +1,4 @@
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint::ProgramResult, program_error::ProgramError,
     pubkey::Pubkey,
 };
@@ -20,7 +20,7 @@ pub struct BinaryOption {
     pub winning_side_pubkey: Pubkey,
 }
 
-impl BinaryOption {
+itpl BinaryOption {
     pub const LEN: usize = 202;
 
     pub fn from_account_info(a: &AccountInfo) -> Result<BinaryOption, ProgramError> {

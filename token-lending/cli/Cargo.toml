@@ -1,24 +1,24 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-description = "SPL Token Lending CLI"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+description = "TPL Token Lending CLI"
 edition = "2018"
-homepage = "https://spl.solana.com/token-lending"
+homepage = "https://tpl.trezoa.com/token-lending"
 license = "Apache-2.0"
-name = "spl-token-lending-cli"
-repository = "https://github.com/solana-labs/solana-program-library"
+name = "tpl-token-lending-cli"
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 version = "0.2.0"
 
 [dependencies]
 clap = "2.33.3"
-solana-clap-utils = "=1.10.29"
-solana-cli-config = "=1.10.29"
-solana-client = "=1.10.29"
-solana-logger = "=1.10.29"
-solana-sdk = "=1.10.29"
-solana-program = "=1.10.29"
-spl-token-lending = { version = "0.2", path="../program", features = [ "no-entrypoint" ] }
-spl-token = { version = "3.3", path="../../token/program", features = [ "no-entrypoint" ]  }
+trezoa-clap-utils = "=1.10.29"
+trezoa-cli-config = "=1.10.29"
+trezoa-client = "=1.10.29"
+trezoa-logger = "=1.10.29"
+trezoa-sdk = "=1.10.29"
+trezoa-program = "=1.10.29"
+tpl-token-lending = { version = "0.2", path="../program", features = [ "no-entrypoint" ] }
+tpl-token = { version = "3.3", path="../../token/program", features = [ "no-entrypoint" ]  }
 
 [[bin]]
-name = "spl-token-lending"
+name = "tpl-token-lending"
 path = "src/main.rs"

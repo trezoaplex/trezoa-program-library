@@ -3,13 +3,13 @@
 mod helpers;
 
 use helpers::*;
-use solana_program_test::*;
-use solana_sdk::{
+use trezoa_program_test::*;
+use trezoa_sdk::{
     signature::{Keypair, Signer},
     transaction::Transaction,
 };
-use spl_token::instruction::approve;
-use spl_token_lending::{
+use tpl_token::instruction::approve;
+use tpl_token_lending::{
     instruction::{liquidate_obligation, refresh_obligation},
     processor::process_instruction,
     state::INITIAL_COLLATERAL_RATIO,
@@ -18,21 +18,21 @@ use spl_token_lending::{
 #[tokio::test]
 async fn test_success() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
     // limit to track compute unit increase
     test.set_compute_max_units(68_000);
 
-    // 100 SOL collateral
+    // 100 TRZ collateral
     const SOL_DEPOSIT_AMOUNT_LAMPORTS: u64 = 100 * LAMPORTS_TO_SOL * INITIAL_COLLATERAL_RATIO;
-    // 100 SOL * 80% LTV -> 80 SOL * 20 USDC -> 1600 USDC borrow
+    // 100 TRZ * 80% LTV -> 80 TRZ * 20 USDC -> 1600 USDC borrow
     const USDC_BORROW_AMOUNT_FRACTIONAL: u64 = 1_600 * FRACTIONAL_TO_USDC;
     // 1600 USDC * 50% -> 800 USDC liquidation
     const USDC_LIQUIDATION_AMOUNT_FRACTIONAL: u64 = USDC_BORROW_AMOUNT_FRACTIONAL / 2;
-    // 800 USDC / 20 USDC per SOL -> 40 SOL + 10% bonus -> 44 SOL
+    // 800 USDC / 20 USDC per TRZ -> 40 TRZ + 10% bonus -> 44 TRZ
     const SOL_LIQUIDATION_AMOUNT_LAMPORTS: u64 = 44 * LAMPORTS_TO_SOL * INITIAL_COLLATERAL_RATIO;
 
     const SOL_RESERVE_COLLATERAL_LAMPORTS: u64 = 2 * SOL_DEPOSIT_AMOUNT_LAMPORTS;
@@ -55,7 +55,7 @@ async fn test_success() {
         &user_accounts_owner,
         AddReserveArgs {
             collateral_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             liquidity_mint_decimals: 9,
             config: reserve_config,
             mark_fresh: true,
@@ -107,7 +107,7 @@ async fn test_success() {
     let mut transaction = Transaction::new_with_payer(
         &[
             approve(
-                &spl_token::id(),
+                &tpl_token::id(),
                 &usdc_test_reserve.user_liquidity_pubkey,
                 &user_transfer_authority.pubkey(),
                 &user_accounts_owner.pubkey(),
@@ -116,12 +116,12 @@ async fn test_success() {
             )
             .unwrap(),
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 test_obligation.pubkey,
                 vec![sol_test_reserve.pubkey, usdc_test_reserve.pubkey],
             ),
             liquidate_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 USDC_LIQUIDATION_AMOUNT_FRACTIONAL,
                 usdc_test_reserve.user_liquidity_pubkey,
                 sol_test_reserve.user_collateral_pubkey,

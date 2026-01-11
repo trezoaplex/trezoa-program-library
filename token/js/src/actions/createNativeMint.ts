@@ -1,4 +1,4 @@
-import { ConfirmOptions, Connection, sendAndConfirmTransaction, Signer, Transaction } from '@solana/web3.js';
+import { ConfirmOptions, Connection, sendAndConfirmTransaction, Signer, Transaction } from '@trezoa/web3.js';
 import { TOKEN_2022_PROGRAM_ID, NATIVE_MINT_2022 } from '../constants';
 import { createCreateNativeMintInstruction } from '../instructions/index';
 
@@ -8,7 +8,7 @@ import { createCreateNativeMintInstruction } from '../instructions/index';
  * @param connection               Connection to use
  * @param payer                    Payer of the transaction and initialization fees
  * @param confirmOptions           Options for confirming the transaction
- * @param programId                SPL Token program account
+ * @param programId                TPL Token program account
  * @param nativeMint               Native mint id associated with program
  */
 export async function createNativeMint(

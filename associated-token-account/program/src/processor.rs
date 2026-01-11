@@ -8,7 +8,7 @@ use {
         *,
     },
     borsh::BorshDeserialize,
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -19,7 +19,7 @@ use {
         system_program,
         sysvar::Sysvar,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         extension::{ExtensionType, StateWithExtensions},
         state::{Account, Mint},
     },
@@ -73,16 +73,16 @@ fn process_create_associated_token_account(
     let funder_info = next_account_info(account_info_iter)?;
     let associated_token_account_info = next_account_info(account_info_iter)?;
     let wallet_account_info = next_account_info(account_info_iter)?;
-    let spl_token_mint_info = next_account_info(account_info_iter)?;
+    let tpl_token_mint_info = next_account_info(account_info_iter)?;
     let system_program_info = next_account_info(account_info_iter)?;
-    let spl_token_program_info = next_account_info(account_info_iter)?;
-    let spl_token_program_id = spl_token_program_info.key;
+    let tpl_token_program_info = next_account_info(account_info_iter)?;
+    let tpl_token_program_id = tpl_token_program_info.key;
 
     let (associated_token_address, bump_seed) = get_associated_token_address_and_bump_seed_internal(
         wallet_account_info.key,
-        spl_token_mint_info.key,
+        tpl_token_mint_info.key,
         program_id,
-        spl_token_program_id,
+        tpl_token_program_id,
     );
     if associated_token_address != *associated_token_account_info.key {
         msg!("Error: Associated address does not match seed derivation");
@@ -90,7 +90,7 @@ fn process_create_associated_token_account(
     }
 
     if create_mode == CreateMode::Idempotent
-        && associated_token_account_info.owner == spl_token_program_id
+        && associated_token_account_info.owner == tpl_token_program_id
     {
         let ata_data = associated_token_account_info.data.borrow();
         if let Ok(associated_token_account) = StateWithExtensions::<Account>::unpack(&ata_data) {
@@ -99,7 +99,7 @@ fn process_create_associated_token_account(
                 msg!("{}", error);
                 return Err(error.into());
             }
-            if associated_token_account.base.mint != *spl_token_mint_info.key {
+            if associated_token_account.base.mint != *tpl_token_mint_info.key {
                 return Err(ProgramError::InvalidAccountData);
             }
             return Ok(());
@@ -113,14 +113,14 @@ fn process_create_associated_token_account(
 
     let associated_token_account_signer_seeds: &[&[_]] = &[
         &wallet_account_info.key.to_bytes(),
-        &spl_token_program_id.to_bytes(),
-        &spl_token_mint_info.key.to_bytes(),
+        &tpl_token_program_id.to_bytes(),
+        &tpl_token_mint_info.key.to_bytes(),
         &[bump_seed],
     ];
 
     let account_len = get_account_len(
-        spl_token_mint_info,
-        spl_token_program_info,
+        tpl_token_mint_info,
+        tpl_token_program_info,
         &[ExtensionType::ImmutableOwner],
     )?;
 
@@ -128,7 +128,7 @@ fn process_create_associated_token_account(
         funder_info,
         &rent,
         account_len,
-        spl_token_program_id,
+        tpl_token_program_id,
         system_program_info,
         associated_token_account_info,
         associated_token_account_signer_seeds,
@@ -136,27 +136,27 @@ fn process_create_associated_token_account(
 
     msg!("Initialize the associated token account");
     invoke(
-        &spl_token_2022::instruction::initialize_immutable_owner(
-            spl_token_program_id,
+        &tpl_token_2022::instruction::initialize_immutable_owner(
+            tpl_token_program_id,
             associated_token_account_info.key,
         )?,
         &[
             associated_token_account_info.clone(),
-            spl_token_program_info.clone(),
+            tpl_token_program_info.clone(),
         ],
     )?;
     invoke(
-        &spl_token_2022::instruction::initialize_account3(
-            spl_token_program_id,
+        &tpl_token_2022::instruction::initialize_account3(
+            tpl_token_program_id,
             associated_token_account_info.key,
-            spl_token_mint_info.key,
+            tpl_token_mint_info.key,
             wallet_account_info.key,
         )?,
         &[
             associated_token_account_info.clone(),
-            spl_token_mint_info.clone(),
+            tpl_token_mint_info.clone(),
             wallet_account_info.clone(),
-            spl_token_program_info.clone(),
+            tpl_token_program_info.clone(),
         ],
     )
 }
@@ -171,8 +171,8 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
     let owner_associated_token_account_info = next_account_info(account_info_iter)?;
     let owner_token_mint_info = next_account_info(account_info_iter)?;
     let wallet_account_info = next_account_info(account_info_iter)?;
-    let spl_token_program_info = next_account_info(account_info_iter)?;
-    let spl_token_program_id = spl_token_program_info.key;
+    let tpl_token_program_info = next_account_info(account_info_iter)?;
+    let tpl_token_program_id = tpl_token_program_info.key;
 
     // Check owner address derivation
     let (owner_associated_token_address, bump_seed) =
@@ -180,7 +180,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
             wallet_account_info.key,
             owner_token_mint_info.key,
             program_id,
-            spl_token_program_id,
+            tpl_token_program_id,
         );
     if owner_associated_token_address != *owner_associated_token_account_info.key {
         msg!("Error: Owner associated address does not match seed derivation");
@@ -192,7 +192,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
         owner_associated_token_account_info.key,
         nested_token_mint_info.key,
         program_id,
-        spl_token_program_id,
+        tpl_token_program_id,
     );
     if nested_associated_token_address != *nested_associated_token_account_info.key {
         msg!("Error: Nested associated address does not match seed derivation");
@@ -205,7 +205,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
             wallet_account_info.key,
             nested_token_mint_info.key,
             program_id,
-            spl_token_program_id,
+            tpl_token_program_id,
         );
     if destination_associated_token_address != *destination_associated_token_account_info.key {
         msg!("Error: Destination associated address does not match seed derivation");
@@ -217,7 +217,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
         return Err(ProgramError::MissingRequiredSignature);
     }
 
-    if owner_token_mint_info.owner != spl_token_program_id {
+    if owner_token_mint_info.owner != tpl_token_program_id {
         msg!("Owner mint not owned by provided token program");
         return Err(ProgramError::IllegalOwner);
     }
@@ -226,7 +226,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
     // without a double-borrow
     let (amount, decimals) = {
         // Check owner associated token account data
-        if owner_associated_token_account_info.owner != spl_token_program_id {
+        if owner_associated_token_account_info.owner != tpl_token_program_id {
             msg!("Owner associated token account not owned by provided token program, recreate the owner associated token account first");
             return Err(ProgramError::IllegalOwner);
         }
@@ -238,7 +238,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
         }
 
         // Check nested associated token account data
-        if nested_associated_token_account_info.owner != spl_token_program_id {
+        if nested_associated_token_account_info.owner != tpl_token_program_id {
             msg!("Nested associated token account not owned by provided token program");
             return Err(ProgramError::IllegalOwner);
         }
@@ -251,7 +251,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
         let amount = nested_account.base.amount;
 
         // Check nested token mint data
-        if nested_token_mint_info.owner != spl_token_program_id {
+        if nested_token_mint_info.owner != tpl_token_program_id {
             msg!("Nested mint account not owned by provided token program");
             return Err(ProgramError::IllegalOwner);
         }
@@ -264,13 +264,13 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
     // Transfer everything out
     let owner_associated_token_account_signer_seeds: &[&[_]] = &[
         &wallet_account_info.key.to_bytes(),
-        &spl_token_program_id.to_bytes(),
+        &tpl_token_program_id.to_bytes(),
         &owner_token_mint_info.key.to_bytes(),
         &[bump_seed],
     ];
     invoke_signed(
-        &spl_token_2022::instruction::transfer_checked(
-            spl_token_program_id,
+        &tpl_token_2022::instruction::transfer_checked(
+            tpl_token_program_id,
             nested_associated_token_account_info.key,
             nested_token_mint_info.key,
             destination_associated_token_account_info.key,
@@ -284,15 +284,15 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
             nested_token_mint_info.clone(),
             destination_associated_token_account_info.clone(),
             owner_associated_token_account_info.clone(),
-            spl_token_program_info.clone(),
+            tpl_token_program_info.clone(),
         ],
         &[owner_associated_token_account_signer_seeds],
     )?;
 
     // Close the nested account so it's never used again
     invoke_signed(
-        &spl_token_2022::instruction::close_account(
-            spl_token_program_id,
+        &tpl_token_2022::instruction::close_account(
+            tpl_token_program_id,
             nested_associated_token_account_info.key,
             wallet_account_info.key,
             owner_associated_token_account_info.key,
@@ -302,7 +302,7 @@ pub fn process_recover_nested(program_id: &Pubkey, accounts: &[AccountInfo]) -> 
             nested_associated_token_account_info.clone(),
             wallet_account_info.clone(),
             owner_associated_token_account_info.clone(),
-            spl_token_program_info.clone(),
+            tpl_token_program_info.clone(),
         ],
         &[owner_associated_token_account_signer_seeds],
     )

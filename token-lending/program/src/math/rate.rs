@@ -22,7 +22,7 @@ use crate::{
     error::LendingError,
     math::{common::*, decimal::Decimal},
 };
-use solana_program::program_error::ProgramError;
+use trezoa_program::program_error::ProgramError;
 use std::{convert::TryFrom, fmt};
 use uint::construct_uint;
 
@@ -35,7 +35,7 @@ construct_uint! {
 #[derive(Clone, Copy, Debug, Default, PartialEq, PartialOrd, Eq, Ord)]
 pub struct Rate(pub U128);
 
-impl Rate {
+itpl Rate {
     /// One
     pub fn one() -> Self {
         Self(Self::wad())
@@ -89,7 +89,7 @@ impl Rate {
     }
 }
 
-impl fmt::Display for Rate {
+itpl fmt::Display for Rate {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut scaled_val = self.0.to_string();
         if scaled_val.len() <= SCALE {
@@ -102,14 +102,14 @@ impl fmt::Display for Rate {
     }
 }
 
-impl TryFrom<Decimal> for Rate {
+itpl TryFrom<Decimal> for Rate {
     type Error = ProgramError;
     fn try_from(decimal: Decimal) -> Result<Self, Self::Error> {
         Ok(Self(U128::from(decimal.to_scaled_val()?)))
     }
 }
 
-impl TryAdd for Rate {
+itpl TryAdd for Rate {
     fn try_add(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -119,7 +119,7 @@ impl TryAdd for Rate {
     }
 }
 
-impl TrySub for Rate {
+itpl TrySub for Rate {
     fn try_sub(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -129,7 +129,7 @@ impl TrySub for Rate {
     }
 }
 
-impl TryDiv<u64> for Rate {
+itpl TryDiv<u64> for Rate {
     fn try_div(self, rhs: u64) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -139,7 +139,7 @@ impl TryDiv<u64> for Rate {
     }
 }
 
-impl TryDiv<Rate> for Rate {
+itpl TryDiv<Rate> for Rate {
     fn try_div(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -151,7 +151,7 @@ impl TryDiv<Rate> for Rate {
     }
 }
 
-impl TryMul<u64> for Rate {
+itpl TryMul<u64> for Rate {
     fn try_mul(self, rhs: u64) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -161,7 +161,7 @@ impl TryMul<u64> for Rate {
     }
 }
 
-impl TryMul<Rate> for Rate {
+itpl TryMul<Rate> for Rate {
     fn try_mul(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0

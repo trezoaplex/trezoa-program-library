@@ -1,5 +1,5 @@
-use solana_program::pubkey::Pubkey;
-use solana_sdk::account::Account;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_sdk::account::Account;
 
 #[derive(Debug)]
 pub struct TokenAccountCookie {

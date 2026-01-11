@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-use solana_program::program_error::ProgramError;
+use trezoa_program::program_error::ProgramError;
 
 #[derive(Error, Debug, Copy, Clone)]
 pub enum UtilError {
@@ -22,7 +22,7 @@ pub enum UtilError {
     NumericalOverflow,
 }
 
-impl From<UtilError> for ProgramError {
+itpl From<UtilError> for ProgramError {
     fn from(e: UtilError) -> Self {
         ProgramError::Custom(e as u32)
     }

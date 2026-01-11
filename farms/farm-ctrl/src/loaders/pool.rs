@@ -5,15 +5,15 @@ use {
     log::info,
     serde::Deserialize,
     serde_json::{json, Value},
-    solana_farm_client::client::FarmClient,
-    solana_farm_sdk::{
+    trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::{
         git_token::GitToken,
         pack::{optional_pubkey_deserialize, pubkey_deserialize},
         pool::{Pool, PoolRoute, PoolType},
         refdb::StorageType,
         string::str_to_as64,
     },
-    solana_sdk::pubkey::Pubkey,
+    trezoa_sdk::pubkey::Pubkey,
     std::collections::HashMap,
     std::str::FromStr,
 };
@@ -457,7 +457,7 @@ fn get_saber_wrappers(
         .unwrap();
 
     let wrapper = Pubkey::find_program_address(
-        &[b"anchor", &token.mint.to_bytes(), &[decimals]],
+        &[b"trezoa", &token.mint.to_bytes(), &[decimals]],
         &decimal_wrapper_program,
     )
     .0;
@@ -468,8 +468,8 @@ fn get_saber_wrappers(
     //       "./add_decimals_idl.json", "utf8"
     //     )
     //   );
-    //   const programId = new anchor.web3.PublicKey(wrapper_program);
-    //   const program = new anchor.Program(idl, programId);
+    //   const programId = new trezoa.web3.PublicKey(wrapper_program);
+    //   const program = new trezoa.Program(idl, programId);
     //   console.log(
     //     (
     //       await program.account.wrappedToken.fetch(wrapper)

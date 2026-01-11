@@ -3,9 +3,9 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::tokio,
-    solana_sdk::{signature::Signer, signer::keypair::Keypair},
-    spl_token_2022::state::AccountState,
+    trezoa_program_test::tokio,
+    trezoa_sdk::{signature::Signer, signer::keypair::Keypair},
+    tpl_token_2022::state::AccountState,
 };
 
 #[tokio::test]

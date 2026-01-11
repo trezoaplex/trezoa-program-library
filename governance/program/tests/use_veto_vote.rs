@@ -2,8 +2,8 @@
 
 mod program_test;
 
-use solana_program::instruction::AccountMeta;
-use solana_program_test::tokio;
+use trezoa_program::instruction::AccountMeta;
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{
@@ -80,7 +80,7 @@ async fn test_cast_veto_vote() {
 
     assert_eq!(proposal_account.state, ProposalState::Vetoed);
     assert_eq!(
-        proposal_account.voting_completed_at,
+        proposal_account.voting_cotpleted_at,
         Some(clock.unix_timestamp)
     );
 
@@ -715,5 +715,5 @@ async fn test_cast_yes_and_veto_votes_with_yes_as_winning_vote() {
     assert_eq!(proposal_account.state, ProposalState::Succeeded);
 }
 
-// TODO: Once Veto for Community or plugin support for Council is implemented write Veto tests with plugin
+// TODO: Once Veto for Community or plugin support for Council is itplemented write Veto tests with plugin
 // The tests should cover scenarios where Veto voter_weight and/or max_voter_weight is resolved using the plugins

@@ -1,6 +1,6 @@
-//! Base curve implementation
+//! Base curve itplementation
 
-use solana_program::{
+use trezoa_program::{
     program_error::ProgramError,
     program_pack::{Pack, Sealed},
 };
@@ -65,7 +65,7 @@ pub struct SwapCurve {
     pub calculator: Arc<dyn CurveCalculator + Sync + Send>,
 }
 
-impl SwapCurve {
+itpl SwapCurve {
     /// Subtract fees and calculate how much destination token will be provided
     /// given an amount of source token.
     pub fn swap(
@@ -162,9 +162,9 @@ impl SwapCurve {
     }
 }
 
-/// Default implementation for SwapCurve cannot be derived because of
+/// Default itplementation for SwapCurve cannot be derived because of
 /// the contained Arc.
-impl Default for SwapCurve {
+itpl Default for SwapCurve {
     fn default() -> Self {
         let curve_type: CurveType = Default::default();
         let calculator: ConstantProductCurve = Default::default();
@@ -179,7 +179,7 @@ impl Default for SwapCurve {
 /// cloning dynamic objects.
 /// Note that this is only to be used for testing.
 #[cfg(any(test, feature = "fuzz"))]
-impl Clone for SwapCurve {
+itpl Clone for SwapCurve {
     fn clone(&self) -> Self {
         let mut packed_self = [0u8; Self::LEN];
         Self::pack_into_slice(self, &mut packed_self);
@@ -187,9 +187,9 @@ impl Clone for SwapCurve {
     }
 }
 
-/// Simple implementation for PartialEq which assumes that the output of
+/// Sitple itplementation for PartialEq which assumes that the output of
 /// `Pack` is enough to guarantee equality
-impl PartialEq for SwapCurve {
+itpl PartialEq for SwapCurve {
     fn eq(&self, other: &Self) -> bool {
         let mut packed_self = [0u8; Self::LEN];
         Self::pack_into_slice(self, &mut packed_self);
@@ -199,8 +199,8 @@ impl PartialEq for SwapCurve {
     }
 }
 
-impl Sealed for SwapCurve {}
-impl Pack for SwapCurve {
+itpl Sealed for SwapCurve {}
+itpl Pack for SwapCurve {
     /// Size of encoding of all curve parameters, which include fees and any other
     /// constants used to calculate swaps, deposits, and withdrawals.
     /// This includes 1 byte for the type, and 72 for the calculator to use as
@@ -239,13 +239,13 @@ impl Pack for SwapCurve {
 
 /// Sensible default of CurveType to ConstantProduct, the most popular and
 /// well-known curve type.
-impl Default for CurveType {
+itpl Default for CurveType {
     fn default() -> Self {
         CurveType::ConstantProduct
     }
 }
 
-impl TryFrom<u8> for CurveType {
+itpl TryFrom<u8> for CurveType {
     type Error = ProgramError;
 
     fn try_from(curve_type: u8) -> Result<Self, Self::Error> {
@@ -285,7 +285,7 @@ mod tests {
 
     #[test]
     fn constant_product_trade_fee() {
-        // calculation on https://github.com/solana-labs/solana-program-library/issues/341
+        // calculation on https://github.com/trezoa-labs/trezoa-program-library/issues/341
         let swap_source_amount = 1000;
         let swap_destination_amount = 50000;
         let trade_fee_numerator = 1;
@@ -331,7 +331,7 @@ mod tests {
 
     #[test]
     fn constant_product_owner_fee() {
-        // calculation on https://github.com/solana-labs/solana-program-library/issues/341
+        // calculation on https://github.com/trezoa-labs/trezoa-program-library/issues/341
         let swap_source_amount = 1000;
         let swap_destination_amount = 50000;
         let trade_fee_numerator = 0;

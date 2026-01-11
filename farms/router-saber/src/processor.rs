@@ -1,4 +1,4 @@
-//! Saber router implementation.
+//! Saber router itplementation.
 
 use {
     crate::{
@@ -6,8 +6,8 @@ use {
         stake::stake, swap::swap, unstake::unstake, unwrap_token::unwrap_token,
         user_init::user_init, wrap_token::wrap_token,
     },
-    solana_farm_sdk::{instruction::amm::AmmInstruction, log::sol_log_params_short},
-    solana_program::{
+    trezoa_farm_sdk::{instruction::amm::AmmInstruction, log::sol_log_params_short},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, log::sol_log_compute_units, msg,
         pubkey::Pubkey,
     },

@@ -1,6 +1,6 @@
 //! Program state processor
 
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     clock::Clock,
     entrypoint::ProgramResult,
@@ -106,7 +106,7 @@ pub fn process_cast_vote(
 
     // Note: When both voter_weight and max_voter_weight addins are used the realm_config will be deserialized twice in resolve_voter_weight() and resolve_max_voter_weight()
     //      It can't be deserialized eagerly because some realms won't have the config if they don't use any of the advanced options
-    //      This extra deserialisation should be acceptable to keep things simple and encapsulated.
+    //      This extra deserialisation should be acceptable to keep things sitple and encapsulated.
     let realm_config_info = next_account_info(account_info_iter)?; //9
 
     let voter_weight = voter_token_owner_record_data.resolve_voter_weight(

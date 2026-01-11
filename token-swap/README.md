@@ -1,15 +1,15 @@
 # Token Swap Program
 
-A Uniswap-like exchange for the Token program on the Solana blockchain.
+A Uniswap-like exchange for the Token program on the Trezoa blockchain.
 
-Full documentation is available at https://spl.solana.com/token-swap
+Full documentation is available at https://spl.trezoa.com/token-swap
 
 JavaScript bindings are available in the `./js` directory.
 
 ## Building master
 
 To build a development version of the Token Swap program, you can use the normal
-build command for Solana programs:
+build command for Trezoa programs:
 
 ```sh
 cargo build-bpf
@@ -22,7 +22,7 @@ the Token Swap Program contains a `production` feature to fix constraints on fee
 and fee account owner. A developer can deploy the program, allow others to create
 pools, and earn a "protocol fee" on all activity.
 
-Since Solana programs cannot contain any modifiable state, we must hard-code
+Since Trezoa programs cannot contain any modifiable state, we must hard-code
 all constraints into the program.  `SwapConstraints` in `program/src/constraints.rs`
 contains all hard-coded fields for fees.  Additionally the
 `SWAP_PROGRAM_OWNER_FEE_ADDRESS` environment variable specifies the public key
@@ -73,8 +73,8 @@ exact problem.
 ### Integration tests
 
 You can test the JavaScript bindings and on-chain interactions using
-`solana-test-validator`, included in the Solana Tool Suite.  See the
-[CLI installation instructions](https://docs.solana.com/cli/install-solana-cli-tools).
+`trezoa-test-validator`, included in the Trezoa Tool Suite.  See the
+[CLI installation instructions](https://docs.trezoa.com/cli/install-trezoa-cli-tools).
 
 From `./js`, install the required modules:
 

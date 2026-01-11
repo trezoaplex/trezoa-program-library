@@ -13,6 +13,6 @@ pub struct MintCloseAuthority {
     /// Optional authority to close the mint
     pub close_authority: OptionalNonZeroPubkey,
 }
-impl Extension for MintCloseAuthority {
+itpl Extension for MintCloseAuthority {
     const TYPE: ExtensionType = ExtensionType::MintCloseAuthority;
 }

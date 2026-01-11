@@ -2,7 +2,7 @@
 
 use crate::error::SwapError;
 use arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs};
-use solana_program::{
+use trezoa_program::{
     program_error::ProgramError,
     program_pack::{IsInitialized, Pack, Sealed},
 };
@@ -71,7 +71,7 @@ fn validate_fraction(numerator: u64, denominator: u64) -> Result<(), SwapError> 
     }
 }
 
-impl Fees {
+itpl Fees {
     /// Calculate the withdraw fee in pool tokens
     pub fn owner_withdraw_fee(&self, pool_tokens: u128) -> Option<u128> {
         calculate_fee(
@@ -126,14 +126,14 @@ impl Fees {
 }
 
 /// IsInitialized is required to use `Pack::pack` and `Pack::unpack`
-impl IsInitialized for Fees {
+itpl IsInitialized for Fees {
     fn is_initialized(&self) -> bool {
         true
     }
 }
 
-impl Sealed for Fees {}
-impl Pack for Fees {
+itpl Sealed for Fees {}
+itpl Pack for Fees {
     const LEN: usize = 64;
     fn pack_into_slice(&self, output: &mut [u8]) {
         let output = array_mut_ref![output, 0, 64];

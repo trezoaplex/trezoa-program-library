@@ -1,6 +1,6 @@
 import pytest
-from solana.rpc.commitment import Confirmed
-from solana.keypair import Keypair
+from trezoa.rpc.commitment import Confirmed
+from trezoa.keypair import Keypair
 from spl.token.instructions import get_associated_token_address
 
 from stake_pool.state import Fee, StakePool

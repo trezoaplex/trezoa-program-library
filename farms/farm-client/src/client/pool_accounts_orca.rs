@@ -1,15 +1,15 @@
-//! Solana Farm Client Orca Pools accounts builder
+//! Trezoa Farm Client Orca Pools accounts builder
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::pool::PoolRoute,
-    solana_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
+    trezoa_farm_sdk::pool::PoolRoute,
+    trezoa_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
     std::vec::Vec,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns instruction accounts for adding liquidity to an Orca pool
     pub fn get_add_liquidity_accounts_orca(
         &self,
@@ -65,7 +65,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(amm_id, false));
             accounts.push(AccountMeta::new_readonly(amm_authority, false));
         }
@@ -128,7 +128,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(amm_id, false));
             accounts.push(AccountMeta::new_readonly(amm_authority, false));
             accounts.push(AccountMeta::new(fees_account, false));
@@ -187,7 +187,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(amm_id, false));
             accounts.push(AccountMeta::new_readonly(amm_authority, false));
             accounts.push(AccountMeta::new(fees_account, false));

@@ -4,7 +4,7 @@ use {
     crate::{get_associated_token_address_with_program_id, id},
     assert_matches::assert_matches,
     borsh::{BorshDeserialize, BorshSchema, BorshSerialize},
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         pubkey::Pubkey,
     },
@@ -21,7 +21,7 @@ pub enum AssociatedTokenAccountInstruction {
     ///   2. `[]` Wallet address for the new associated token account
     ///   3. `[]` The token mint for the new associated token account
     ///   4. `[]` System program
-    ///   5. `[]` SPL Token program
+    ///   5. `[]` TPL Token program
     Create,
     /// Creates an associated token account for the given wallet address and token mint,
     /// if it doesn't already exist.  Returns an error if the account exists,
@@ -32,7 +32,7 @@ pub enum AssociatedTokenAccountInstruction {
     ///   2. `[]` Wallet address for the new associated token account
     ///   3. `[]` The token mint for the new associated token account
     ///   4. `[]` System program
-    ///   5. `[]` SPL Token program
+    ///   5. `[]` TPL Token program
     CreateIdempotent,
     /// Transfers from and closes a nested associated token account: an
     /// associated token account owned by an associated token account.
@@ -51,7 +51,7 @@ pub enum AssociatedTokenAccountInstruction {
     ///   3. `[]` Owner associated token account address, must be owned by `5`
     ///   4. `[]` Token mint for the owner associated token account
     ///   5. `[writeable, signer]` Wallet address for the owner associated token account
-    ///   6. `[]` SPL Token program
+    ///   6. `[]` TPL Token program
     RecoverNested,
 }
 
@@ -80,7 +80,7 @@ fn build_associated_token_account_instruction(
             AccountMeta::new(associated_account_address, false),
             AccountMeta::new_readonly(*wallet_address, false),
             AccountMeta::new_readonly(*token_mint_address, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
             AccountMeta::new_readonly(*token_program_id, false),
         ],
         data: instruction.try_to_vec().unwrap(),

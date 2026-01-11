@@ -2,12 +2,12 @@
 
 use {
     crate::{clock::check_min_crank_interval, strategies::common, vault_info::VaultInfo},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         program::{account, protocol::raydium},
         vault::Vault,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
@@ -20,7 +20,7 @@ pub fn crank3(vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
         _vault_metadata,
         vault_info_account,
         vault_authority,
-        spl_token_program,
+        tpl_token_program,
         token_a_reward_custody,
         token_b_reward_custody,
         lp_token_custody,
@@ -187,7 +187,7 @@ pub fn crank3(vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
                 pool_coin_token_account.clone(),
                 pool_pc_token_account.clone(),
                 lp_token_mint.clone(),
-                spl_token_program.clone(),
+                tpl_token_program.clone(),
                 amm_id.clone(),
                 amm_authority.clone(),
                 amm_open_orders.clone(),
@@ -240,7 +240,7 @@ pub fn crank3(vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
                 farm_reward_token_a_account.clone(),
                 farm_reward_token_b_account.clone(),
                 clock_program.clone(),
-                spl_token_program.clone(),
+                tpl_token_program.clone(),
                 farm_id.clone(),
                 farm_authority.clone(),
             ],

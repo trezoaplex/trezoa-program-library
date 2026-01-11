@@ -1,9 +1,9 @@
 [package]
-name = "spl-token-swap-fuzz"
+name = "tpl-token-swap-fuzz"
 version = "0.0.1"
-description = "Solana Program Library Token Swap Fuzzer"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Token Swap Fuzzer"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 publish = false
@@ -11,10 +11,10 @@ publish = false
 [dependencies]
 honggfuzz = { version = "0.5.54" }
 arbitrary = { version = "1.0", features = ["derive"] }
-solana-program = "1.10.29"
+trezoa-program = "1.10.29"
 spl-math = { version = "0.1", path = "../../../libraries/math", features = [ "no-entrypoint" ] }
-spl-token = { version = "3.3", path = "../../../token/program", features = [ "no-entrypoint" ] }
-spl-token-swap = { path = "..", features = ["fuzz", "no-entrypoint"] }
+tpl-token = { version = "3.3", path = "../../../token/program", features = [ "no-entrypoint" ] }
+tpl-token-swap = { path = "..", features = ["fuzz", "no-entrypoint"] }
 
 [[bin]]
 name = "token-swap-instructions"

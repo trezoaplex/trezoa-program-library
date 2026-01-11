@@ -1,12 +1,12 @@
-//! Solana Farm Client Vault Instructions
+//! Trezoa Farm Client Vault Instructions
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::vault::VaultInstruction, pool::PoolRoute, token::TokenSelector,
         vault::VaultStrategy,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         instruction::{AccountMeta, Instruction},
         program_error::ProgramError,
         pubkey::Pubkey,
@@ -15,7 +15,7 @@ use {
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Creates a new Instruction for initializing a new User for the Vault
     pub fn new_instruction_user_init_vault(
         &self,
@@ -305,7 +305,7 @@ impl FarmClient {
                 AccountMeta::new_readonly(vault_ref, false),
                 AccountMeta::new(vault.info_account, false),
                 AccountMeta::new(vault.vault_authority, false),
-                AccountMeta::new_readonly(spl_token::id(), false),
+                AccountMeta::new_readonly(tpl_token::id(), false),
                 if fee_token == TokenSelector::TokenA {
                     AccountMeta::new(
                         vault

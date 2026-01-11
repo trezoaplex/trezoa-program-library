@@ -5,7 +5,7 @@ use {
         pod::*,
     },
     bytemuck::{Pod, Zeroable},
-    solana_program::{clock::Epoch, entrypoint::ProgramResult},
+    trezoa_program::{clock::Epoch, entrypoint::ProgramResult},
     std::{cmp, convert::TryFrom},
 };
 
@@ -31,7 +31,7 @@ pub struct TransferFee {
     /// transfer amount, ie. increments of 0.01%
     pub transfer_fee_basis_points: PodU16,
 }
-impl TransferFee {
+itpl TransferFee {
     /// Calculate the transfer fee
     pub fn calculate(&self, amount: u64) -> Option<u64> {
         let transfer_fee_basis_points = u16::from(self.transfer_fee_basis_points) as u128;
@@ -66,7 +66,7 @@ pub struct TransferFeeConfig {
     /// Newer transfer fee, used if the current epoch >= new_transfer_fee.epoch
     pub newer_transfer_fee: TransferFee,
 }
-impl TransferFeeConfig {
+itpl TransferFeeConfig {
     /// Get the fee for the given epoch
     pub fn get_epoch_fee(&self, epoch: Epoch) -> &TransferFee {
         if epoch >= self.newer_transfer_fee.epoch.into() {
@@ -80,7 +80,7 @@ impl TransferFeeConfig {
         self.get_epoch_fee(epoch).calculate(amount)
     }
 }
-impl Extension for TransferFeeConfig {
+itpl Extension for TransferFeeConfig {
     const TYPE: ExtensionType = ExtensionType::TransferFeeConfig;
 }
 
@@ -91,7 +91,7 @@ pub struct TransferFeeAmount {
     /// Amount withheld during transfers, to be harvested to the mint
     pub withheld_amount: PodU64,
 }
-impl TransferFeeAmount {
+itpl TransferFeeAmount {
     /// Check if the extension is in a closable state
     pub fn closable(&self) -> ProgramResult {
         if self.withheld_amount == 0.into() {
@@ -101,13 +101,13 @@ impl TransferFeeAmount {
         }
     }
 }
-impl Extension for TransferFeeAmount {
+itpl Extension for TransferFeeAmount {
     const TYPE: ExtensionType = ExtensionType::TransferFeeAmount;
 }
 
 #[cfg(test)]
 pub(crate) mod test {
-    use {super::*, solana_program::pubkey::Pubkey, std::convert::TryFrom};
+    use {super::*, trezoa_program::pubkey::Pubkey, std::convert::TryFrom};
 
     const NEWER_EPOCH: u64 = 100;
     const OLDER_EPOCH: u64 = 1;

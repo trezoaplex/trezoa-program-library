@@ -1,4 +1,4 @@
-import { AccountInfo, PublicKey } from '@solana/web3.js';
+import { AccountInfo, PublicKey } from '@trezoa/web3.js';
 
 export type Parser<T> = (
     pubkey: PublicKey,

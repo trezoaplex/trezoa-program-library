@@ -1,14 +1,14 @@
 //! Proposal  Account
 
 use borsh::maybestd::io::Write;
-use solana_program::account_info::next_account_info;
+use trezoa_program::account_info::next_account_info;
 use std::cmp::Ordering;
 use std::slice::Iter;
 
-use solana_program::borsh::try_from_slice_unchecked;
-use solana_program::clock::{Slot, UnixTimestamp};
+use trezoa_program::borsh::try_from_slice_unchecked;
+use trezoa_program::clock::{Slot, UnixTimestamp};
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, program_error::ProgramError, program_pack::IsInitialized,
     pubkey::Pubkey,
 };
@@ -19,7 +19,7 @@ use crate::addins::max_voter_weight::{
     get_max_voter_weight_record_data_for_realm_and_governing_token_mint,
 };
 use crate::state::legacy::ProposalV1;
-use crate::tools::spl_token::get_spl_token_mint_supply;
+use crate::tools::tpl_token::get_tpl_token_mint_supply;
 use crate::{
     error::GovernanceError,
     state::{
@@ -44,10 +44,10 @@ pub enum OptionVoteResult {
     /// Vote on the option is not resolved yet
     None,
 
-    /// Vote on the option is completed and the option passed
+    /// Vote on the option is cotpleted and the option passed
     Succeeded,
 
-    /// Vote on the option is completed and the option was defeated
+    /// Vote on the option is cotpleted and the option was defeated
     Defeated,
 }
 
@@ -166,12 +166,12 @@ pub struct ProposalV2 {
     pub voting_at_slot: Option<Slot>,
 
     /// When the Proposal ended voting and entered either Succeeded or Defeated
-    pub voting_completed_at: Option<UnixTimestamp>,
+    pub voting_cotpleted_at: Option<UnixTimestamp>,
 
     /// When the Proposal entered Executing state
     pub executing_at: Option<UnixTimestamp>,
 
-    /// When the Proposal entered final state Completed or Cancelled and was closed
+    /// When the Proposal entered final state Cotpleted or Cancelled and was closed
     pub closed_at: Option<UnixTimestamp>,
 
     /// Instruction execution flag for ordered and transactional instructions
@@ -180,7 +180,7 @@ pub struct ProposalV2 {
 
     /// The max vote weight for the Governing Token mint at the time Proposal was decided
     /// It's used to show correct vote results for historical proposals in cases when the mint supply or max weight source changed
-    /// after vote was completed.
+    /// after vote was cotpleted.
     pub max_vote_weight: Option<u64>,
 
     /// Max voting time for the proposal if different from parent Governance  (only higher value possible)
@@ -189,7 +189,7 @@ pub struct ProposalV2 {
 
     /// The vote threshold at the time Proposal was decided
     /// It's used to show correct vote results for historical proposals in cases when the threshold
-    /// was changed for governance config after vote was completed.
+    /// was changed for governance config after vote was cotpleted.
     /// TODO: Use this field to override the threshold from parent Governance (only higher value possible)
     pub vote_threshold: Option<VoteThreshold>,
 
@@ -206,20 +206,20 @@ pub struct ProposalV2 {
     pub veto_vote_weight: u64,
 }
 
-impl AccountMaxSize for ProposalV2 {
+itpl AccountMaxSize for ProposalV2 {
     fn get_max_size(&self) -> Option<usize> {
         let options_size: usize = self.options.iter().map(|o| o.label.len() + 19).sum();
         Some(self.name.len() + self.description_link.len() + options_size + 295)
     }
 }
 
-impl IsInitialized for ProposalV2 {
+itpl IsInitialized for ProposalV2 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::ProposalV2
     }
 }
 
-impl ProposalV2 {
+itpl ProposalV2 {
     /// Checks if Signatories can be edited (added or removed) for the Proposal in the given state
     pub fn assert_can_edit_signatories(&self) -> Result<(), ProgramError> {
         self.assert_is_draft_state()
@@ -232,7 +232,7 @@ impl ProposalV2 {
             ProposalState::Draft | ProposalState::SigningOff => Ok(()),
             ProposalState::Executing
             | ProposalState::ExecutingWithErrors
-            | ProposalState::Completed
+            | ProposalState::Cotpleted
             | ProposalState::Cancelled
             | ProposalState::Voting
             | ProposalState::Succeeded
@@ -323,7 +323,7 @@ impl ProposalV2 {
         self.assert_can_finalize_vote(config, current_unix_timestamp)?;
 
         self.state = self.resolve_final_vote_state(max_voter_weight, vote_threshold)?;
-        self.voting_completed_at = Some(self.vote_end_time(config));
+        self.voting_cotpleted_at = Some(self.vote_end_time(config));
 
         // Capture vote params to correctly display historical results
         self.max_vote_weight = Some(max_voter_weight);
@@ -409,10 +409,10 @@ impl ProposalV2 {
             }
         };
 
-        // None executable proposal is just a survey and is considered Completed once the vote ends and no more actions are available
+        // None executable proposal is just a survey and is considered Cotpleted once the vote ends and no more actions are available
         // There is no overall Success or Failure status for the Proposal however individual options still have their own status
         if self.deny_vote_weight.is_none() {
-            final_state = ProposalState::Completed;
+            final_state = ProposalState::Cotpleted;
         }
 
         Ok(final_state)
@@ -512,7 +512,7 @@ impl ProposalV2 {
         }
 
         let vote_governing_token_mint_supply =
-            get_spl_token_mint_supply(vote_governing_token_mint_info)?;
+            get_tpl_token_mint_supply(vote_governing_token_mint_info)?;
 
         let max_voter_weight = self.get_max_voter_weight_from_mint_supply(
             realm_data,
@@ -541,7 +541,7 @@ impl ProposalV2 {
             vote_kind,
         ) {
             self.state = tipped_state;
-            self.voting_completed_at = Some(current_unix_timestamp);
+            self.voting_cotpleted_at = Some(current_unix_timestamp);
 
             // Capture vote params to correctly display historical results
             // Note: For Veto vote the captured params are from the Veto config
@@ -630,7 +630,7 @@ impl ProposalV2 {
             }
         }
 
-        // If vote tipping isn't disabled entirely, allow a vote to complete as
+        // If vote tipping isn't disabled entirely, allow a vote to cotplete as
         // "defeated" if there is no possible way of reaching majority or the
         // min_vote_threshold_weight for another option. This tipping is always
         // strict, there's no equivalent to "early" tipping for deny votes.
@@ -679,7 +679,7 @@ impl ProposalV2 {
             }
             ProposalState::Executing
             | ProposalState::ExecutingWithErrors
-            | ProposalState::Completed
+            | ProposalState::Cotpleted
             | ProposalState::Cancelled
             | ProposalState::Succeeded
             | ProposalState::Defeated
@@ -716,7 +716,7 @@ impl ProposalV2 {
             | ProposalState::ExecutingWithErrors => {}
             ProposalState::Draft
             | ProposalState::SigningOff
-            | ProposalState::Completed
+            | ProposalState::Cotpleted
             | ProposalState::Voting
             | ProposalState::Cancelled
             | ProposalState::Defeated
@@ -732,7 +732,7 @@ impl ProposalV2 {
         }
 
         if self
-            .voting_completed_at
+            .voting_cotpleted_at
             .unwrap()
             .checked_add(proposal_transaction_data.hold_up_time as i64)
             .unwrap()
@@ -860,7 +860,7 @@ impl ProposalV2 {
                 signing_off_at: self.signing_off_at,
                 voting_at: self.voting_at,
                 voting_at_slot: self.voting_at_slot,
-                voting_completed_at: self.voting_completed_at,
+                voting_cotpleted_at: self.voting_cotpleted_at,
                 executing_at: self.executing_at,
                 closed_at: self.closed_at,
                 execution_flags: self.execution_flags,
@@ -925,7 +925,7 @@ pub fn get_proposal_data(
             ProposalState::Succeeded
             | ProposalState::Executing
             | ProposalState::ExecutingWithErrors
-            | ProposalState::Completed => OptionVoteResult::Succeeded,
+            | ProposalState::Cotpleted => OptionVoteResult::Succeeded,
             ProposalState::Vetoed | ProposalState::Defeated => OptionVoteResult::None,
         };
 
@@ -954,7 +954,7 @@ pub fn get_proposal_data(
             signing_off_at: proposal_data_v1.signing_off_at,
             voting_at: proposal_data_v1.voting_at,
             voting_at_slot: proposal_data_v1.voting_at_slot,
-            voting_completed_at: proposal_data_v1.voting_completed_at,
+            voting_cotpleted_at: proposal_data_v1.voting_cotpleted_at,
             executing_at: proposal_data_v1.executing_at,
             closed_at: proposal_data_v1.closed_at,
             execution_flags: proposal_data_v1.execution_flags,
@@ -1065,7 +1065,7 @@ pub fn assert_valid_proposal_options(
 #[cfg(test)]
 mod test {
     use super::*;
-    use solana_program::clock::Epoch;
+    use trezoa_program::clock::Epoch;
 
     use crate::state::{
         enums::{MintMaxVoteWeightSource, VoteThreshold},
@@ -1096,7 +1096,7 @@ mod test {
             voting_at: Some(10),
             voting_at_slot: Some(500),
 
-            voting_completed_at: Some(10),
+            voting_cotpleted_at: Some(10),
             executing_at: Some(10),
             closed_at: Some(10),
 
@@ -1226,7 +1226,7 @@ mod test {
         }
     }
 
-    fn editable_signatory_states() -> impl Strategy<Value = ProposalState> {
+    fn editable_signatory_states() -> itpl Strategy<Value = ProposalState> {
         prop_oneof![Just(ProposalState::Draft)]
     }
 
@@ -1242,13 +1242,13 @@ mod test {
 
     }
 
-    fn none_editable_signatory_states() -> impl Strategy<Value = ProposalState> {
+    fn none_editable_signatory_states() -> itpl Strategy<Value = ProposalState> {
         prop_oneof![
             Just(ProposalState::Voting),
             Just(ProposalState::Succeeded),
             Just(ProposalState::Executing),
             Just(ProposalState::ExecutingWithErrors),
-            Just(ProposalState::Completed),
+            Just(ProposalState::Cotpleted),
             Just(ProposalState::Cancelled),
             Just(ProposalState::Defeated),
             Just(ProposalState::Vetoed),
@@ -1272,7 +1272,7 @@ mod test {
 
     }
 
-    fn sign_off_states() -> impl Strategy<Value = ProposalState> {
+    fn sign_off_states() -> itpl Strategy<Value = ProposalState> {
         prop_oneof![Just(ProposalState::SigningOff), Just(ProposalState::Draft),]
     }
     proptest! {
@@ -1284,13 +1284,13 @@ mod test {
         }
     }
 
-    fn none_sign_off_states() -> impl Strategy<Value = ProposalState> {
+    fn none_sign_off_states() -> itpl Strategy<Value = ProposalState> {
         prop_oneof![
             Just(ProposalState::Voting),
             Just(ProposalState::Succeeded),
             Just(ProposalState::Executing),
             Just(ProposalState::ExecutingWithErrors),
-            Just(ProposalState::Completed),
+            Just(ProposalState::Cotpleted),
             Just(ProposalState::Cancelled),
             Just(ProposalState::Defeated),
             Just(ProposalState::Vetoed),
@@ -1312,7 +1312,7 @@ mod test {
         }
     }
 
-    fn cancellable_states() -> impl Strategy<Value = ProposalState> {
+    fn cancellable_states() -> itpl Strategy<Value = ProposalState> {
         prop_oneof![
             Just(ProposalState::Draft),
             Just(ProposalState::SigningOff),
@@ -1338,12 +1338,12 @@ mod test {
 
     }
 
-    fn none_cancellable_states() -> impl Strategy<Value = ProposalState> {
+    fn none_cancellable_states() -> itpl Strategy<Value = ProposalState> {
         prop_oneof![
             Just(ProposalState::Succeeded),
             Just(ProposalState::Executing),
             Just(ProposalState::ExecutingWithErrors),
-            Just(ProposalState::Completed),
+            Just(ProposalState::Cotpleted),
             Just(ProposalState::Cancelled),
             Just(ProposalState::Defeated),
             Just(ProposalState::Vetoed),
@@ -1380,7 +1380,7 @@ mod test {
         expected_finalized_state: ProposalState,
     }
 
-    fn vote_casting_test_cases() -> impl Strategy<Value = VoteCastTestCase> {
+    fn vote_casting_test_cases() -> itpl Strategy<Value = VoteCastTestCase> {
         prop_oneof![
             //  threshold < 50%
             Just(VoteCastTestCase {
@@ -1617,7 +1617,7 @@ mod test {
             assert_eq!(proposal.state,test_case.expected_tipped_state,"CASE: {:?}",test_case);
 
             if test_case.expected_tipped_state != ProposalState::Voting {
-                assert_eq!(Some(current_timestamp),proposal.voting_completed_at);
+                assert_eq!(Some(current_timestamp),proposal.voting_cotpleted_at);
 
             }
 
@@ -1663,7 +1663,7 @@ mod test {
             assert_eq!(proposal.state,test_case.expected_finalized_state,"CASE: {:?}",test_case);
             assert_eq!(
                 Some(proposal.vote_end_time(&governance_config)),
-                proposal.voting_completed_at
+                proposal.voting_cotpleted_at
             );
 
             match proposal.options[0].vote_result {
@@ -2404,7 +2404,7 @@ mod test {
             signing_off_at: Some(201),
             voting_at: Some(202),
             voting_at_slot: Some(203),
-            voting_completed_at: Some(204),
+            voting_cotpleted_at: Some(204),
             executing_at: Some(205),
             closed_at: Some(206),
             execution_flags: InstructionExecutionFlags::None,

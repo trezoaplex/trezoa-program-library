@@ -3,13 +3,13 @@
 mod helpers;
 
 use helpers::*;
-use solana_program_test::*;
-use solana_sdk::{
+use trezoa_program_test::*;
+use trezoa_sdk::{
     instruction::InstructionError,
     signature::{Keypair, Signer},
     transaction::{Transaction, TransactionError},
 };
-use spl_token_lending::{
+use tpl_token_lending::{
     error::LendingError,
     instruction::{borrow_obligation_liquidity, refresh_obligation},
     math::Decimal,
@@ -21,8 +21,8 @@ use std::u64;
 #[tokio::test]
 async fn test_borrow_usdc_fixed_amount() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
@@ -52,7 +52,7 @@ async fn test_borrow_usdc_fixed_amount() {
         &user_accounts_owner,
         AddReserveArgs {
             collateral_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             liquidity_mint_decimals: 9,
             config: reserve_config,
             mark_fresh: true,
@@ -95,12 +95,12 @@ async fn test_borrow_usdc_fixed_amount() {
     let mut transaction = Transaction::new_with_payer(
         &[
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 test_obligation.pubkey,
                 vec![sol_test_reserve.pubkey],
             ),
             borrow_obligation_liquidity(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 USDC_BORROW_AMOUNT_FRACTIONAL,
                 usdc_test_reserve.liquidity_supply_pubkey,
                 usdc_test_reserve.user_liquidity_pubkey,
@@ -168,8 +168,8 @@ async fn test_borrow_usdc_fixed_amount() {
 #[tokio::test]
 async fn test_borrow_sol_max_amount() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
@@ -216,7 +216,7 @@ async fn test_borrow_sol_max_amount() {
         &user_accounts_owner,
         AddReserveArgs {
             liquidity_amount: SOL_RESERVE_LIQUIDITY_LAMPORTS,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             liquidity_mint_decimals: 9,
             config: reserve_config,
             mark_fresh: true,
@@ -242,12 +242,12 @@ async fn test_borrow_sol_max_amount() {
     let mut transaction = Transaction::new_with_payer(
         &[
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 test_obligation.pubkey,
                 vec![usdc_test_reserve.pubkey],
             ),
             borrow_obligation_liquidity(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 u64::MAX,
                 sol_test_reserve.liquidity_supply_pubkey,
                 sol_test_reserve.user_liquidity_pubkey,
@@ -309,8 +309,8 @@ async fn test_borrow_sol_max_amount() {
 #[tokio::test]
 async fn test_borrow_too_large() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
@@ -333,7 +333,7 @@ async fn test_borrow_too_large() {
         &user_accounts_owner,
         AddReserveArgs {
             collateral_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             liquidity_mint_decimals: 9,
             config: reserve_config,
             mark_fresh: true,
@@ -373,12 +373,12 @@ async fn test_borrow_too_large() {
     let mut transaction = Transaction::new_with_payer(
         &[
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 test_obligation.pubkey,
                 vec![sol_test_reserve.pubkey],
             ),
             borrow_obligation_liquidity(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 USDC_BORROW_AMOUNT_FRACTIONAL,
                 usdc_test_reserve.liquidity_supply_pubkey,
                 usdc_test_reserve.user_liquidity_pubkey,

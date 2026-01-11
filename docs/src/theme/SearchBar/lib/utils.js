@@ -1,4 +1,4 @@
-import $ from "autocomplete.js/zepto";
+import $ from "autocotplete.js/zepto";
 
 const utils = {
   /*
@@ -222,7 +222,7 @@ const utils = {
    * Returns the snippeted value of the specified key in the specified object.
    * If no highlighted value is available, will return the key value directly.
    * Will add starting and ending ellipsis (…) if we detect that a sentence is
-   * incomplete
+   * incotplete
    * eg.
    * getSnippetedValue({
    *    _snippetResult: {

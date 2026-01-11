@@ -1,11 +1,11 @@
-from solana.publickey import PublicKey
-from solana.keypair import Keypair
-from solana.rpc.async_api import AsyncClient
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TxOpts
-from solana.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY
-from solana.transaction import Transaction
-import solana.system_program as sys
+from trezoa.publickey import PublicKey
+from trezoa.keypair import Keypair
+from trezoa.rpc.async_api import AsyncClient
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TxOpts
+from trezoa.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY
+from trezoa.transaction import Transaction
+import trezoa.system_program as sys
 
 from vote.constants import VOTE_PROGRAM_ID, VOTE_STATE_LEN
 from vote.instructions import initialize, InitializeParams

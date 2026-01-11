@@ -1,6 +1,6 @@
-import { struct, u32, u8 } from '@solana/buffer-layout';
-import { bool, publicKey, u64 } from '@solana/buffer-layout-utils';
-import { Commitment, Connection, PublicKey } from '@solana/web3.js';
+import { struct, u32, u8 } from '@trezoa/buffer-layout';
+import { bool, publicKey, u64 } from '@trezoa/buffer-layout-utils';
+import { Commitment, Connection, PublicKey } from '@trezoa/web3.js';
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenAccountNotFoundError,
@@ -66,7 +66,7 @@ export const MINT_SIZE = MintLayout.span;
  * @param connection Connection to use
  * @param address    Mint account
  * @param commitment Desired level of commitment for querying the state
- * @param programId  SPL Token program account
+ * @param programId  TPL Token program account
  *
  * @return Mint information
  */
@@ -139,8 +139,8 @@ export async function getMinimumBalanceForRentExemptMintWithExtensions(
  * @param mint                     Token mint account
  * @param owner                    Owner of the new account
  * @param allowOwnerOffCurve       Allow the owner account to be a PDA (Program Derived Address)
- * @param programId                SPL Token program account
- * @param associatedTokenProgramId SPL Associated Token program account
+ * @param programId                TPL Token program account
+ * @param associatedTokenProgramId TPL Associated Token program account
  *
  * @return Promise containing the address of the associated token account
  */
@@ -167,8 +167,8 @@ export async function getAssociatedTokenAddress(
  * @param mint                     Token mint account
  * @param owner                    Owner of the new account
  * @param allowOwnerOffCurve       Allow the owner account to be a PDA (Program Derived Address)
- * @param programId                SPL Token program account
- * @param associatedTokenProgramId SPL Associated Token program account
+ * @param programId                TPL Token program account
+ * @param associatedTokenProgramId TPL Associated Token program account
  *
  * @return Address of the associated token account
  */

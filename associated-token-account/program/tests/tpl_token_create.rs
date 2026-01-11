@@ -5,13 +5,13 @@ mod program_test;
 
 use {
     program_test::program_test,
-    solana_program::pubkey::Pubkey,
-    solana_program_test::*,
-    solana_sdk::{program_pack::Pack, signature::Signer, transaction::Transaction},
+    trezoa_program::pubkey::Pubkey,
+    trezoa_program_test::*,
+    trezoa_sdk::{program_pack::Pack, signature::Signer, transaction::Transaction},
     spl_associated_token_account::{
         get_associated_token_address, instruction::create_associated_token_account,
     },
-    spl_token::state::Account,
+    tpl_token::state::Account,
 };
 
 #[allow(deprecated)]
@@ -44,7 +44,7 @@ async fn success_create() {
             &payer.pubkey(),
             &wallet_address,
             &token_mint_address,
-            &spl_token::id(),
+            &tpl_token::id(),
         )],
         Some(&payer.pubkey()),
         &[&payer],
@@ -59,7 +59,7 @@ async fn success_create() {
         .expect("get_account")
         .expect("associated_account not none");
     assert_eq!(associated_account.data.len(), expected_token_account_len);
-    assert_eq!(associated_account.owner, spl_token::id());
+    assert_eq!(associated_account.owner, tpl_token::id());
     assert_eq!(associated_account.lamports, expected_token_account_balance);
 }
 
@@ -108,6 +108,6 @@ async fn success_using_deprecated_instruction_creator() {
         .expect("get_account")
         .expect("associated_account not none");
     assert_eq!(associated_account.data.len(), expected_token_account_len);
-    assert_eq!(associated_account.owner, spl_token::id());
+    assert_eq!(associated_account.owner, tpl_token::id());
     assert_eq!(associated_account.lamports, expected_token_account_balance);
 }

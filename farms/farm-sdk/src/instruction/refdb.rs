@@ -12,7 +12,7 @@ use {
     arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs},
     num_enum::TryFromPrimitive,
     serde::{Deserialize, Serialize},
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
 };
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
@@ -68,7 +68,7 @@ pub enum RefDbInstructionType {
     Delete,
 }
 
-impl RefDbInstruction {
+itpl RefDbInstruction {
     pub const MAX_LEN: usize = Record::MAX_LEN + 7;
     pub const INIT_LEN: usize = 71;
     pub const DROP_LEN: usize = 3;
@@ -203,7 +203,7 @@ impl RefDbInstruction {
     }
 }
 
-impl std::fmt::Display for RefDbInstructionType {
+itpl std::fmt::Display for RefDbInstructionType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             RefDbInstructionType::Init => write!(f, "Init"),

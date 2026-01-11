@@ -1,11 +1,11 @@
 //! Common functions
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         vault::{Vault, VaultStrategy},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };

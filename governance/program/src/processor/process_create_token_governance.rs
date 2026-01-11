@@ -9,9 +9,9 @@ use crate::{
         },
         realm::get_realm_data,
     },
-    tools::spl_token::{assert_spl_token_owner_is_signer, set_spl_token_account_authority},
+    tools::tpl_token::{assert_tpl_token_owner_is_signer, set_tpl_token_account_authority},
 };
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     entrypoint::ProgramResult,
     program_pack::Pack,
@@ -21,7 +21,7 @@ use solana_program::{
 };
 
 use spl_governance_tools::account::create_and_serialize_account_signed;
-use spl_token::{instruction::AuthorityType, state::Account};
+use tpl_token::{instruction::AuthorityType, state::Account};
 
 /// Processes CreateTokenGovernance instruction
 pub fn process_create_token_governance(
@@ -41,7 +41,7 @@ pub fn process_create_token_governance(
     let token_owner_record_info = next_account_info(account_info_iter)?; // 4
 
     let payer_info = next_account_info(account_info_iter)?; // 5
-    let spl_token_info = next_account_info(account_info_iter)?; // 6
+    let tpl_token_info = next_account_info(account_info_iter)?; // 6
 
     let system_info = next_account_info(account_info_iter)?; // 7
 
@@ -83,12 +83,12 @@ pub fn process_create_token_governance(
     )?;
 
     if transfer_account_authorities {
-        set_spl_token_account_authority(
+        set_tpl_token_account_authority(
             governed_token_info,
             governed_token_owner_info,
             token_governance_info.key,
             AuthorityType::AccountOwner,
-            spl_token_info,
+            tpl_token_info,
         )?;
 
         // If the token account has close_authority then transfer it as well
@@ -96,16 +96,16 @@ pub fn process_create_token_governance(
         // Note: The code assumes owner==close_authority
         //       If this is not the case then the caller should set close_authority accordingly before making the transfer
         if token_account_data.close_authority.is_some() {
-            set_spl_token_account_authority(
+            set_tpl_token_account_authority(
                 governed_token_info,
                 governed_token_owner_info,
                 token_governance_info.key,
                 AuthorityType::CloseAccount,
-                spl_token_info,
+                tpl_token_info,
             )?;
         }
     } else {
-        assert_spl_token_owner_is_signer(governed_token_info, governed_token_owner_info)?;
+        assert_tpl_token_owner_is_signer(governed_token_info, governed_token_owner_info)?;
     }
 
     Ok(())

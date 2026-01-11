@@ -10,7 +10,7 @@ import {
     SystemProgram,
     Transaction,
     sendAndConfirmTransaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 import {
     ExtensionType,

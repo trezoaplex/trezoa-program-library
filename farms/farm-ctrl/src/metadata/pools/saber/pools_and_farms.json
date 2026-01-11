@@ -19,7 +19,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -34,7 +34,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -51,7 +51,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -66,7 +66,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -83,7 +83,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -98,7 +98,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -187,7 +187,7 @@
           "symbol": "PAI",
           "name": "PAI (Parrot USD)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS.svg",
           "tags": ["utility-token", "stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://parrot.fi",
@@ -205,7 +205,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -222,7 +222,7 @@
           "symbol": "PAI",
           "name": "PAI (Parrot USD)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS.svg",
           "tags": ["utility-token", "stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://parrot.fi",
@@ -240,7 +240,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -257,7 +257,7 @@
           "symbol": "PAI",
           "name": "PAI (Parrot USD)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Ea5SjE2Y6yvCeW5dYTn7PYMuW5ikXkvbGdcmSnXeaLjS.svg",
           "tags": ["utility-token", "stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://parrot.fi",
@@ -275,7 +275,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -364,11 +364,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -379,7 +379,7 @@
           "decimals": 8,
           "symbol": "sBTC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -403,7 +403,7 @@
           "decimals": 8,
           "symbol": "sBTC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -425,11 +425,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -442,7 +442,7 @@
           "symbol": "BTC",
           "name": "Wrapped Bitcoin (Sollet)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
           "tags": ["wrapped-sollet", "ethereum", "saber-market-btc"],
           "extensions": {
             "bridgeContract": "https://etherscan.io/address/0xeae57ce9cc1984f202e15e038b964bb8bdf7229a",
@@ -458,11 +458,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -547,11 +547,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -561,7 +561,7 @@
           "symbol": "pBTC",
           "name": "pBTC (Parrot BTC)",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DYDWu4hE4MN3aH897xQ3sRTs5EAjJDmQsKLNhbpUiKun.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DYDWu4hE4MN3aH897xQ3sRTs5EAjJDmQsKLNhbpUiKun.svg",
           "tags": [
             "stablecoin",
             "saber-market-btc",
@@ -585,7 +585,7 @@
           "symbol": "pBTC",
           "name": "pBTC (Parrot BTC)",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DYDWu4hE4MN3aH897xQ3sRTs5EAjJDmQsKLNhbpUiKun.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DYDWu4hE4MN3aH897xQ3sRTs5EAjJDmQsKLNhbpUiKun.svg",
           "tags": [
             "stablecoin",
             "saber-market-btc",
@@ -608,11 +608,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -624,7 +624,7 @@
           "symbol": "pBTC",
           "name": "pBTC (Parrot BTC)",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DYDWu4hE4MN3aH897xQ3sRTs5EAjJDmQsKLNhbpUiKun.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DYDWu4hE4MN3aH897xQ3sRTs5EAjJDmQsKLNhbpUiKun.svg",
           "tags": [
             "stablecoin",
             "saber-market-btc",
@@ -647,11 +647,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -736,7 +736,7 @@
           "symbol": "xUSD",
           "name": "Synthetic USD",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/83LGLCm7QKpYZbX8q4W2kYWbtt8NJBwbVwEepzkVnJ9y.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/83LGLCm7QKpYZbX8q4W2kYWbtt8NJBwbVwEepzkVnJ9y.svg",
           "tags": ["saber-market-usd"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -752,7 +752,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -769,7 +769,7 @@
           "symbol": "xUSD",
           "name": "Synthetic USD",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/83LGLCm7QKpYZbX8q4W2kYWbtt8NJBwbVwEepzkVnJ9y.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/83LGLCm7QKpYZbX8q4W2kYWbtt8NJBwbVwEepzkVnJ9y.svg",
           "tags": ["saber-market-usd"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -785,7 +785,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -802,7 +802,7 @@
           "symbol": "xUSD",
           "name": "Synthetic USD",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/83LGLCm7QKpYZbX8q4W2kYWbtt8NJBwbVwEepzkVnJ9y.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/83LGLCm7QKpYZbX8q4W2kYWbtt8NJBwbVwEepzkVnJ9y.svg",
           "tags": ["saber-market-usd"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -818,7 +818,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -899,38 +899,38 @@
     },
     {
       "id": "xsol",
-      "name": "xSOL-SOL",
+      "name": "xSOL-TRZ",
       "tokens": [
         {
           "chainId": 101,
           "address": "BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov",
           "symbol": "xSOL",
-          "name": "Synthetic SOL",
+          "name": "Synthetic TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov.svg",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov.svg",
+          "tags": ["saber-market-trz"],
           "extensions": {
             "website": "https://synthetify.io/",
             "twitter": "https://twitter.com/synthetify",
-            "coingeckoId": "solana",
-            "currency": "SOL",
+            "coingeckoId": "trezoa",
+            "currency": "TRZ",
             "source": "synthetify"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -939,32 +939,32 @@
           "chainId": 101,
           "address": "BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov",
           "symbol": "xSOL",
-          "name": "Synthetic SOL",
+          "name": "Synthetic TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov.svg",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov.svg",
+          "tags": ["saber-market-trz"],
           "extensions": {
             "website": "https://synthetify.io/",
             "twitter": "https://twitter.com/synthetify",
-            "coingeckoId": "solana",
-            "currency": "SOL",
+            "coingeckoId": "trezoa",
+            "currency": "TRZ",
             "source": "synthetify"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -973,39 +973,39 @@
           "chainId": 101,
           "address": "BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov",
           "symbol": "xSOL",
-          "name": "Synthetic SOL",
+          "name": "Synthetic TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov.svg",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BdUJucPJyjkHxLMv6ipKNUhSeY3DWrVtgxAES1iSBAov.svg",
+          "tags": ["saber-market-trz"],
           "extensions": {
             "website": "https://synthetify.io/",
             "twitter": "https://twitter.com/synthetify",
-            "coingeckoId": "solana",
-            "currency": "SOL",
+            "coingeckoId": "trezoa",
+            "currency": "TRZ",
             "source": "synthetify"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
-      "currency": "SOL",
+      "currency": "TRZ",
       "lpToken": {
         "symbol": "sbrxSOLSOL",
-        "name": "xSOL-SOL Saber LP",
+        "name": "xSOL-TRZ Saber LP",
         "logoURI": "https://registry.saber.so/token-icons/slp.png",
         "decimals": 9,
         "address": "xSoLVBNztDTUW8Kou2GJinHoe54Siu9Sk3e2uoU9aUi",
@@ -1081,7 +1081,7 @@
           "symbol": "xFTT",
           "name": "Synthetic FTT",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Fr3W7NPVvdVbwMcHgA7Gx2wUxP43txdsn3iULJGFbKz9.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Fr3W7NPVvdVbwMcHgA7Gx2wUxP43txdsn3iULJGFbKz9.svg",
           "tags": ["saber-market-ftt"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1096,7 +1096,7 @@
           "name": "FTT (Wormhole)",
           "address": "EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
           "extensions": {
             "coingeckoId": "ftx-token",
             "source": "wormhole-v2",
@@ -1113,7 +1113,7 @@
           "symbol": "xFTT",
           "name": "Synthetic FTT",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Fr3W7NPVvdVbwMcHgA7Gx2wUxP43txdsn3iULJGFbKz9.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Fr3W7NPVvdVbwMcHgA7Gx2wUxP43txdsn3iULJGFbKz9.svg",
           "tags": ["saber-market-ftt"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1128,7 +1128,7 @@
           "name": "FTT (Wormhole)",
           "address": "EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
           "extensions": {
             "coingeckoId": "ftx-token",
             "source": "wormhole-v2",
@@ -1145,7 +1145,7 @@
           "symbol": "xFTT",
           "name": "Synthetic FTT",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Fr3W7NPVvdVbwMcHgA7Gx2wUxP43txdsn3iULJGFbKz9.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Fr3W7NPVvdVbwMcHgA7Gx2wUxP43txdsn3iULJGFbKz9.svg",
           "tags": ["saber-market-ftt"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1160,7 +1160,7 @@
           "name": "FTT (Wormhole)",
           "address": "EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
           "extensions": {
             "coingeckoId": "ftx-token",
             "source": "wormhole-v2",
@@ -1249,7 +1249,7 @@
           "symbol": "xETH",
           "name": "Synthetic ETH",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8bqjz8DeSuim1sEAsQatjJN4zseyxSPdhHQcuuhL8PCK.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8bqjz8DeSuim1sEAsQatjJN4zseyxSPdhHQcuuhL8PCK.svg",
           "tags": ["saber-market-eth"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1265,7 +1265,7 @@
           "decimals": 9,
           "symbol": "swhETH-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "tags": ["saber-market-eth", "wormhole-v2", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
@@ -1284,7 +1284,7 @@
           "symbol": "xETH",
           "name": "Synthetic ETH",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8bqjz8DeSuim1sEAsQatjJN4zseyxSPdhHQcuuhL8PCK.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8bqjz8DeSuim1sEAsQatjJN4zseyxSPdhHQcuuhL8PCK.svg",
           "tags": ["saber-market-eth"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1300,7 +1300,7 @@
           "decimals": 9,
           "symbol": "swhETH-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "tags": ["saber-market-eth", "wormhole-v2", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
@@ -1319,7 +1319,7 @@
           "symbol": "xETH",
           "name": "Synthetic ETH",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8bqjz8DeSuim1sEAsQatjJN4zseyxSPdhHQcuuhL8PCK.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8bqjz8DeSuim1sEAsQatjJN4zseyxSPdhHQcuuhL8PCK.svg",
           "tags": ["saber-market-eth"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1334,7 +1334,7 @@
           "name": "Ether (Wormhole)",
           "address": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "extensions": {
             "coingeckoId": "ethereum",
             "source": "wormhole-v2",
@@ -1423,7 +1423,7 @@
           "symbol": "xBTC",
           "name": "Synthetic BTC",
           "decimals": 10,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/HWxpSV3QAGzLQzGAtvhSYAEr7sTQugQygnni1gnUGh1D.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/HWxpSV3QAGzLQzGAtvhSYAEr7sTQugQygnni1gnUGh1D.svg",
           "tags": ["saber-market-btc"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1439,7 +1439,7 @@
           "decimals": 10,
           "symbol": "srenBTC-10",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -1458,7 +1458,7 @@
           "symbol": "xBTC",
           "name": "Synthetic BTC",
           "decimals": 10,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/HWxpSV3QAGzLQzGAtvhSYAEr7sTQugQygnni1gnUGh1D.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/HWxpSV3QAGzLQzGAtvhSYAEr7sTQugQygnni1gnUGh1D.svg",
           "tags": ["saber-market-btc"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1474,7 +1474,7 @@
           "decimals": 10,
           "symbol": "srenBTC-10",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -1493,7 +1493,7 @@
           "symbol": "xBTC",
           "name": "Synthetic BTC",
           "decimals": 10,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/HWxpSV3QAGzLQzGAtvhSYAEr7sTQugQygnni1gnUGh1D.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/HWxpSV3QAGzLQzGAtvhSYAEr7sTQugQygnni1gnUGh1D.svg",
           "tags": ["saber-market-btc"],
           "extensions": {
             "website": "https://synthetify.io/",
@@ -1509,11 +1509,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -1598,7 +1598,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -1615,7 +1615,7 @@
           "symbol": "wUST_V1",
           "name": "Wrapped UST (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CXLBjMMcwkc17GfJtBos6rQCo1ypeH6eDbB82Kby4MRm.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CXLBjMMcwkc17GfJtBos6rQCo1ypeH6eDbB82Kby4MRm.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "website": "https://terra.money",
@@ -1635,7 +1635,7 @@
           "symbol": "wUST_V1",
           "name": "Wrapped UST (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CXLBjMMcwkc17GfJtBos6rQCo1ypeH6eDbB82Kby4MRm.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CXLBjMMcwkc17GfJtBos6rQCo1ypeH6eDbB82Kby4MRm.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "website": "https://terra.money",
@@ -1653,7 +1653,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -1672,7 +1672,7 @@
           "symbol": "wUST_V1",
           "name": "Wrapped UST (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CXLBjMMcwkc17GfJtBos6rQCo1ypeH6eDbB82Kby4MRm.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CXLBjMMcwkc17GfJtBos6rQCo1ypeH6eDbB82Kby4MRm.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "website": "https://terra.money",
@@ -1690,7 +1690,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -1780,7 +1780,7 @@
           "symbol": "wDAI_V1",
           "name": "Dai Stablecoin (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FYpdBuyAHSbdaAyD1sKkxyLWbAP8uUW9h6uvdhK74ij1.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FYpdBuyAHSbdaAyD1sKkxyLWbAP8uUW9h6uvdhK74ij1.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
@@ -1797,7 +1797,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -1816,7 +1816,7 @@
           "symbol": "wDAI_V1",
           "name": "Dai Stablecoin (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FYpdBuyAHSbdaAyD1sKkxyLWbAP8uUW9h6uvdhK74ij1.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FYpdBuyAHSbdaAyD1sKkxyLWbAP8uUW9h6uvdhK74ij1.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
@@ -1833,7 +1833,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -1852,7 +1852,7 @@
           "symbol": "wDAI_V1",
           "name": "Dai Stablecoin (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FYpdBuyAHSbdaAyD1sKkxyLWbAP8uUW9h6uvdhK74ij1.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FYpdBuyAHSbdaAyD1sKkxyLWbAP8uUW9h6uvdhK74ij1.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
@@ -1869,7 +1869,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -1959,7 +1959,7 @@
           "symbol": "wBUSD_V1",
           "name": "Binance USD (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AJ1W9A9N9dEMdVyoDiam2rV44gnBm2csrPDP7xqcapgX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AJ1W9A9N9dEMdVyoDiam2rV44gnBm2csrPDP7xqcapgX.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x4Fabb145d64652a948d72533023f6E7A623C7C53",
@@ -1976,7 +1976,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -1995,7 +1995,7 @@
           "symbol": "wBUSD_V1",
           "name": "Binance USD (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AJ1W9A9N9dEMdVyoDiam2rV44gnBm2csrPDP7xqcapgX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AJ1W9A9N9dEMdVyoDiam2rV44gnBm2csrPDP7xqcapgX.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x4Fabb145d64652a948d72533023f6E7A623C7C53",
@@ -2012,7 +2012,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2031,7 +2031,7 @@
           "symbol": "wBUSD_V1",
           "name": "Binance USD (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AJ1W9A9N9dEMdVyoDiam2rV44gnBm2csrPDP7xqcapgX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AJ1W9A9N9dEMdVyoDiam2rV44gnBm2csrPDP7xqcapgX.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x4Fabb145d64652a948d72533023f6E7A623C7C53",
@@ -2048,7 +2048,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -2138,7 +2138,7 @@
           "symbol": "wLUNA_V1",
           "name": "Wrapped LUNA Token (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/2Xf2yAXJfg82sWwdLUo2x9mZXy6JCdszdMZkcF1Hf4KV.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/2Xf2yAXJfg82sWwdLUo2x9mZXy6JCdszdMZkcF1Hf4KV.png",
           "tags": ["wrapped", "wormhole", "saber-market-luna", "wormhole-v1"],
           "extensions": {
             "address": "0xd2877702675e6cEb975b4A1dFf9fb7BAF4C91ea9",
@@ -2155,7 +2155,7 @@
           "decimals": 9,
           "symbol": "srenLUNA-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
           "tags": ["saber-market-luna", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE",
@@ -2173,7 +2173,7 @@
           "symbol": "wLUNA_V1",
           "name": "Wrapped LUNA Token (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/2Xf2yAXJfg82sWwdLUo2x9mZXy6JCdszdMZkcF1Hf4KV.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/2Xf2yAXJfg82sWwdLUo2x9mZXy6JCdszdMZkcF1Hf4KV.png",
           "tags": ["wrapped", "wormhole", "saber-market-luna", "wormhole-v1"],
           "extensions": {
             "address": "0xd2877702675e6cEb975b4A1dFf9fb7BAF4C91ea9",
@@ -2190,7 +2190,7 @@
           "decimals": 9,
           "symbol": "srenLUNA-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
           "tags": ["saber-market-luna", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE",
@@ -2208,7 +2208,7 @@
           "symbol": "wLUNA_V1",
           "name": "Wrapped LUNA Token (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/2Xf2yAXJfg82sWwdLUo2x9mZXy6JCdszdMZkcF1Hf4KV.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/2Xf2yAXJfg82sWwdLUo2x9mZXy6JCdszdMZkcF1Hf4KV.png",
           "tags": ["wrapped", "wormhole", "saber-market-luna", "wormhole-v1"],
           "extensions": {
             "address": "0xd2877702675e6cEb975b4A1dFf9fb7BAF4C91ea9",
@@ -2225,10 +2225,10 @@
           "symbol": "renLUNA",
           "name": "renLUNA",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
           "tags": ["saber-market-luna"],
           "extensions": {
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "CxDhLbbM9uAA2AXfSPar5qmyfmC69NLj3vgJXYAsSVBT",
             "currency": "LUNA"
           }
@@ -2314,7 +2314,7 @@
           "symbol": "wFRAX_V1",
           "name": "Frax (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8L8pDf3jutdpdr4m3np68CL9ZroLActrqwxi6s9Ah5xU.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8L8pDf3jutdpdr4m3np68CL9ZroLActrqwxi6s9Ah5xU.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x853d955aCEf822Db058eb8505911ED77F175b99e",
@@ -2331,7 +2331,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2350,7 +2350,7 @@
           "symbol": "wFRAX_V1",
           "name": "Frax (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8L8pDf3jutdpdr4m3np68CL9ZroLActrqwxi6s9Ah5xU.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8L8pDf3jutdpdr4m3np68CL9ZroLActrqwxi6s9Ah5xU.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x853d955aCEf822Db058eb8505911ED77F175b99e",
@@ -2367,7 +2367,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2386,7 +2386,7 @@
           "symbol": "wFRAX_V1",
           "name": "Frax (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8L8pDf3jutdpdr4m3np68CL9ZroLActrqwxi6s9Ah5xU.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8L8pDf3jutdpdr4m3np68CL9ZroLActrqwxi6s9Ah5xU.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "address": "0x853d955aCEf822Db058eb8505911ED77F175b99e",
@@ -2403,7 +2403,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -2493,7 +2493,7 @@
           "symbol": "wHBTC_V1",
           "name": "HBTC (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8pBc4v9GAwCBNWPB5XKA93APexMGAS4qMr37vNke9Ref.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8pBc4v9GAwCBNWPB5XKA93APexMGAS4qMr37vNke9Ref.png",
           "tags": ["wrapped", "wormhole", "saber-market-btc", "wormhole-v1"],
           "extensions": {
             "address": "0x0316EB71485b0Ab14103307bf65a021042c6d380",
@@ -2510,7 +2510,7 @@
           "decimals": 9,
           "symbol": "srenBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -2529,7 +2529,7 @@
           "symbol": "wHBTC_V1",
           "name": "HBTC (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8pBc4v9GAwCBNWPB5XKA93APexMGAS4qMr37vNke9Ref.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8pBc4v9GAwCBNWPB5XKA93APexMGAS4qMr37vNke9Ref.png",
           "tags": ["wrapped", "wormhole", "saber-market-btc", "wormhole-v1"],
           "extensions": {
             "address": "0x0316EB71485b0Ab14103307bf65a021042c6d380",
@@ -2546,7 +2546,7 @@
           "decimals": 9,
           "symbol": "srenBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -2565,7 +2565,7 @@
           "symbol": "wHBTC_V1",
           "name": "HBTC (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8pBc4v9GAwCBNWPB5XKA93APexMGAS4qMr37vNke9Ref.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8pBc4v9GAwCBNWPB5XKA93APexMGAS4qMr37vNke9Ref.png",
           "tags": ["wrapped", "wormhole", "saber-market-btc", "wormhole-v1"],
           "extensions": {
             "address": "0x0316EB71485b0Ab14103307bf65a021042c6d380",
@@ -2582,11 +2582,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -2671,7 +2671,7 @@
           "symbol": "wHUSD_V1",
           "name": "HUSD Stablecoin (Wormhole V1)",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BybpSTBoZHsmKnfxYG47GDhVPKrnEKX31CScShbrzUhX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BybpSTBoZHsmKnfxYG47GDhVPKrnEKX31CScShbrzUhX.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "website": "https://www.stcoins.com/",
@@ -2689,7 +2689,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2708,7 +2708,7 @@
           "symbol": "wHUSD_V1",
           "name": "HUSD Stablecoin (Wormhole V1)",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BybpSTBoZHsmKnfxYG47GDhVPKrnEKX31CScShbrzUhX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BybpSTBoZHsmKnfxYG47GDhVPKrnEKX31CScShbrzUhX.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "website": "https://www.stcoins.com/",
@@ -2726,7 +2726,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2745,7 +2745,7 @@
           "symbol": "wHUSD_V1",
           "name": "HUSD Stablecoin (Wormhole V1)",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BybpSTBoZHsmKnfxYG47GDhVPKrnEKX31CScShbrzUhX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BybpSTBoZHsmKnfxYG47GDhVPKrnEKX31CScShbrzUhX.png",
           "tags": ["wrapped", "wormhole", "saber-market-usd", "wormhole-v1"],
           "extensions": {
             "website": "https://www.stcoins.com/",
@@ -2763,7 +2763,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -2867,7 +2867,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2900,7 +2900,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -2933,7 +2933,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -3023,7 +3023,7 @@
           "symbol": "wFTT_V1",
           "name": "Wrapped FTT (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/GbBWwtYTMPis4VHb8MrBbdibPhn28TSrLB53KvUmb7Gi.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/GbBWwtYTMPis4VHb8MrBbdibPhn28TSrLB53KvUmb7Gi.png",
           "tags": ["wrapped", "wormhole", "saber-market-ftt", "wormhole-v1"],
           "extensions": {
             "address": "0x50d1c9771902476076ecfc8b2a83ad6b9355a4c9",
@@ -3040,7 +3040,7 @@
           "decimals": 9,
           "symbol": "sFTT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AGFEad2et2ZJif9jaGpdMixQqvW5i81aBdvKe7PHNfz3.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AGFEad2et2ZJif9jaGpdMixQqvW5i81aBdvKe7PHNfz3.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -3064,7 +3064,7 @@
           "symbol": "wFTT_V1",
           "name": "Wrapped FTT (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/GbBWwtYTMPis4VHb8MrBbdibPhn28TSrLB53KvUmb7Gi.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/GbBWwtYTMPis4VHb8MrBbdibPhn28TSrLB53KvUmb7Gi.png",
           "tags": ["wrapped", "wormhole", "saber-market-ftt", "wormhole-v1"],
           "extensions": {
             "address": "0x50d1c9771902476076ecfc8b2a83ad6b9355a4c9",
@@ -3081,7 +3081,7 @@
           "decimals": 9,
           "symbol": "sFTT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AGFEad2et2ZJif9jaGpdMixQqvW5i81aBdvKe7PHNfz3.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AGFEad2et2ZJif9jaGpdMixQqvW5i81aBdvKe7PHNfz3.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -3105,7 +3105,7 @@
           "symbol": "wFTT_V1",
           "name": "Wrapped FTT (Wormhole V1)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/GbBWwtYTMPis4VHb8MrBbdibPhn28TSrLB53KvUmb7Gi.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/GbBWwtYTMPis4VHb8MrBbdibPhn28TSrLB53KvUmb7Gi.png",
           "tags": ["wrapped", "wormhole", "saber-market-ftt", "wormhole-v1"],
           "extensions": {
             "address": "0x50d1c9771902476076ecfc8b2a83ad6b9355a4c9",
@@ -3122,7 +3122,7 @@
           "symbol": "FTT",
           "name": "Wrapped FTT (Sollet)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AGFEad2et2ZJif9jaGpdMixQqvW5i81aBdvKe7PHNfz3.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AGFEad2et2ZJif9jaGpdMixQqvW5i81aBdvKe7PHNfz3.png",
           "tags": ["wrapped-sollet", "ethereum", "saber-market-ftt"],
           "extensions": {
             "bridgeContract": "https://etherscan.io/address/0xeae57ce9cc1984f202e15e038b964bb8bdf7229a",
@@ -3212,7 +3212,7 @@
         {
           "symbol": "wSRM_V1",
           "name": "Serum (Wormhole V1)",
-          "logoURI": "https://cdn.jsdelivr.net/gh/saber-hq/spl-token-icons@master/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
+          "logoURI": "https://cdn.jsdelivr.net/gh/saber-hq/tpl-token-icons@master/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
           "address": "2jXy799YnEcRXneFo2GEAB6SDRsAa767HpWmktRr1DaP",
           "decimals": 6,
           "extensions": {
@@ -3229,7 +3229,7 @@
           "symbol": "SRM",
           "name": "Serum",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
           "tags": ["saber-market-srm"],
           "extensions": {
             "website": "https://projectserum.com/",
@@ -3245,7 +3245,7 @@
         {
           "symbol": "wSRM_V1",
           "name": "Serum (Wormhole V1)",
-          "logoURI": "https://cdn.jsdelivr.net/gh/saber-hq/spl-token-icons@master/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
+          "logoURI": "https://cdn.jsdelivr.net/gh/saber-hq/tpl-token-icons@master/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
           "address": "2jXy799YnEcRXneFo2GEAB6SDRsAa767HpWmktRr1DaP",
           "decimals": 6,
           "extensions": {
@@ -3262,7 +3262,7 @@
           "symbol": "SRM",
           "name": "Serum",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
           "tags": ["saber-market-srm"],
           "extensions": {
             "website": "https://projectserum.com/",
@@ -3278,7 +3278,7 @@
         {
           "symbol": "wSRM_V1",
           "name": "Serum (Wormhole V1)",
-          "logoURI": "https://cdn.jsdelivr.net/gh/saber-hq/spl-token-icons@master/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
+          "logoURI": "https://cdn.jsdelivr.net/gh/saber-hq/tpl-token-icons@master/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
           "address": "2jXy799YnEcRXneFo2GEAB6SDRsAa767HpWmktRr1DaP",
           "decimals": 6,
           "extensions": {
@@ -3295,7 +3295,7 @@
           "symbol": "SRM",
           "name": "Serum",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/SRMuApVNdxXokk5GT7XD5cUUgXMBCoAz2LHeuAoKWRt.png",
           "tags": ["saber-market-srm"],
           "extensions": {
             "website": "https://projectserum.com/",
@@ -3400,7 +3400,7 @@
           "decimals": 9,
           "symbol": "sBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -3438,7 +3438,7 @@
           "decimals": 9,
           "symbol": "sBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -3476,7 +3476,7 @@
           "symbol": "BTC",
           "name": "Wrapped Bitcoin (Sollet)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9n4nbM75f5Ui33ZbPYXn59EwSgE8CGsHtAeTH5YFeJ9E.png",
           "tags": ["wrapped-sollet", "ethereum", "saber-market-btc"],
           "extensions": {
             "bridgeContract": "https://etherscan.io/address/0xeae57ce9cc1984f202e15e038b964bb8bdf7229a",
@@ -3581,7 +3581,7 @@
           "decimals": 9,
           "symbol": "srenBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -3614,7 +3614,7 @@
           "decimals": 9,
           "symbol": "srenBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -3647,11 +3647,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -3736,7 +3736,7 @@
           "name": "BUSD (ETH Wormhole)",
           "address": "33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX.png",
           "extensions": {
             "coingeckoId": "binance-usd",
             "source": "wormhole-v2",
@@ -3751,7 +3751,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -3769,7 +3769,7 @@
           "name": "BUSD (ETH Wormhole)",
           "address": "33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX.png",
           "extensions": {
             "coingeckoId": "binance-usd",
             "source": "wormhole-v2",
@@ -3784,7 +3784,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -3802,7 +3802,7 @@
           "name": "BUSD (ETH Wormhole)",
           "address": "33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/33fsBLA8djQm82RpHmE3SuVrPGtZBWNYExsEUeKX1HXX.png",
           "extensions": {
             "coingeckoId": "binance-usd",
             "source": "wormhole-v2",
@@ -3817,7 +3817,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -3905,7 +3905,7 @@
           "name": "USDC (ETH Wormhole)",
           "address": "A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM.png",
           "extensions": {
             "coingeckoId": "usd-coin",
             "source": "wormhole-v2",
@@ -3920,7 +3920,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -3936,7 +3936,7 @@
           "name": "USDC (ETH Wormhole)",
           "address": "A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM.png",
           "extensions": {
             "coingeckoId": "usd-coin",
             "source": "wormhole-v2",
@@ -3951,7 +3951,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -3967,7 +3967,7 @@
           "name": "USDC (ETH Wormhole)",
           "address": "A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/A9mUU4qviSctJVPJdBJWkb28deg915LYJKrzQ19ji3FM.png",
           "extensions": {
             "coingeckoId": "usd-coin",
             "source": "wormhole-v2",
@@ -3982,7 +3982,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -4070,7 +4070,7 @@
           "name": "USDT (ETH Wormhole)",
           "address": "Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1.png",
           "extensions": {
             "coingeckoId": "tether",
             "source": "wormhole-v2",
@@ -4085,7 +4085,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -4101,7 +4101,7 @@
           "name": "USDT (ETH Wormhole)",
           "address": "Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1.png",
           "extensions": {
             "coingeckoId": "tether",
             "source": "wormhole-v2",
@@ -4116,7 +4116,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -4132,7 +4132,7 @@
           "name": "USDT (ETH Wormhole)",
           "address": "Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Dn4noZ5jgGfkntzcQSUZ8czkreiZ1ForXYoV2H8Dm7S1.png",
           "extensions": {
             "coingeckoId": "tether",
             "source": "wormhole-v2",
@@ -4147,7 +4147,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -4235,7 +4235,7 @@
           "name": "USDK (Wormhole)",
           "address": "43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F.png",
           "extensions": {
             "coingeckoId": "usdk",
             "source": "wormhole-v2",
@@ -4250,7 +4250,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4268,7 +4268,7 @@
           "name": "USDK (Wormhole)",
           "address": "43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F.png",
           "extensions": {
             "coingeckoId": "usdk",
             "source": "wormhole-v2",
@@ -4283,7 +4283,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4301,7 +4301,7 @@
           "name": "USDK (Wormhole)",
           "address": "43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/43m2ewFV5nDepieFjT9EmAQnc1HRtAF247RBpLGFem5F.png",
           "extensions": {
             "coingeckoId": "usdk",
             "source": "wormhole-v2",
@@ -4316,7 +4316,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -4404,7 +4404,7 @@
           "name": "HUSD (Wormhole)",
           "address": "7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw.png",
           "extensions": {
             "coingeckoId": "husd",
             "source": "wormhole-v2",
@@ -4419,7 +4419,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4437,7 +4437,7 @@
           "name": "HUSD (Wormhole)",
           "address": "7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw.png",
           "extensions": {
             "coingeckoId": "husd",
             "source": "wormhole-v2",
@@ -4452,7 +4452,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4470,7 +4470,7 @@
           "name": "HUSD (Wormhole)",
           "address": "7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7VQo3HFLNH5QqGtM8eC3XQbPkJUu7nS9LeGWjerRh5Sw.png",
           "extensions": {
             "coingeckoId": "husd",
             "source": "wormhole-v2",
@@ -4485,7 +4485,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -4573,7 +4573,7 @@
           "name": "DAI (Wormhole)",
           "address": "EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o.png",
           "extensions": {
             "coingeckoId": "dai",
             "source": "wormhole-v2",
@@ -4588,7 +4588,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4606,7 +4606,7 @@
           "name": "DAI (Wormhole)",
           "address": "EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o.png",
           "extensions": {
             "coingeckoId": "dai",
             "source": "wormhole-v2",
@@ -4621,7 +4621,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4639,7 +4639,7 @@
           "name": "DAI (Wormhole)",
           "address": "EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EjmyN6qEC1Tf1JxiG1ae7UTJhUxSwk1TCWNWqxWV4J6o.png",
           "extensions": {
             "coingeckoId": "dai",
             "source": "wormhole-v2",
@@ -4654,7 +4654,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -4742,7 +4742,7 @@
           "name": "FRAX (Wormhole)",
           "address": "FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp.png",
           "extensions": {
             "coingeckoId": "frax",
             "source": "wormhole-v2",
@@ -4757,7 +4757,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4775,7 +4775,7 @@
           "name": "FRAX (Wormhole)",
           "address": "FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp.png",
           "extensions": {
             "coingeckoId": "frax",
             "source": "wormhole-v2",
@@ -4790,7 +4790,7 @@
           "decimals": 8,
           "symbol": "sUSDC-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -4808,7 +4808,7 @@
           "name": "FRAX (Wormhole)",
           "address": "FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FR87nWEUxVgerFGhZM8Y4AggKGLnaXswr1Pd8wZ4kZcp.png",
           "extensions": {
             "coingeckoId": "frax",
             "source": "wormhole-v2",
@@ -4823,7 +4823,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -4912,7 +4912,7 @@
           "decimals": 8,
           "symbol": "sETH-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -4933,7 +4933,7 @@
           "name": "Ether (Wormhole)",
           "address": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "extensions": {
             "coingeckoId": "ethereum",
             "source": "wormhole-v2",
@@ -4950,7 +4950,7 @@
           "decimals": 8,
           "symbol": "sETH-8",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk.png",
           "tags": [
             "wrapped-sollet",
             "ethereum",
@@ -4971,7 +4971,7 @@
           "name": "Ether (Wormhole)",
           "address": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "extensions": {
             "coingeckoId": "ethereum",
             "source": "wormhole-v2",
@@ -4988,7 +4988,7 @@
           "symbol": "ETH",
           "name": "Wrapped Ethereum (Sollet)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/2FPyTwcZLUg1MDrwsyoP4D6s1tM7hAkHYRjkNb5w6Pxk.png",
           "tags": ["wrapped-sollet", "ethereum", "saber-market-eth"],
           "extensions": {
             "bridgeContract": "https://etherscan.io/address/0xeae57ce9cc1984f202e15e038b964bb8bdf7229a",
@@ -5003,7 +5003,7 @@
           "name": "Ether (Wormhole)",
           "address": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "extensions": {
             "coingeckoId": "ethereum",
             "source": "wormhole-v2",
@@ -5092,7 +5092,7 @@
           "symbol": "aeFTT",
           "name": "Wrapped FTT (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BFsCwfk8VsEbSfLkkgmoKsAPk2N6FMJjeTsuxfGa9VEf.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BFsCwfk8VsEbSfLkkgmoKsAPk2N6FMJjeTsuxfGa9VEf.png",
           "tags": ["saber-market-ftt"],
           "extensions": {
             "coingeckoId": "ftx-token",
@@ -5106,7 +5106,7 @@
           "decimals": 9,
           "symbol": "swFTT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
           "tags": ["saber-market-ftt", "wormhole-v2", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv",
@@ -5125,7 +5125,7 @@
           "symbol": "aeFTT",
           "name": "Wrapped FTT (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BFsCwfk8VsEbSfLkkgmoKsAPk2N6FMJjeTsuxfGa9VEf.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BFsCwfk8VsEbSfLkkgmoKsAPk2N6FMJjeTsuxfGa9VEf.png",
           "tags": ["saber-market-ftt"],
           "extensions": {
             "coingeckoId": "ftx-token",
@@ -5139,7 +5139,7 @@
           "decimals": 9,
           "symbol": "swFTT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
           "tags": ["saber-market-ftt", "wormhole-v2", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv",
@@ -5158,7 +5158,7 @@
           "symbol": "aeFTT",
           "name": "Wrapped FTT (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/BFsCwfk8VsEbSfLkkgmoKsAPk2N6FMJjeTsuxfGa9VEf.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/BFsCwfk8VsEbSfLkkgmoKsAPk2N6FMJjeTsuxfGa9VEf.png",
           "tags": ["saber-market-ftt"],
           "extensions": {
             "coingeckoId": "ftx-token",
@@ -5171,7 +5171,7 @@
           "name": "FTT (Wormhole)",
           "address": "EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EzfgjvkSwthhgHaceR3LnKXUoRkP6NUhfghdaHAj1tUv.png",
           "extensions": {
             "coingeckoId": "ftx-token",
             "source": "wormhole-v2",
@@ -5259,7 +5259,7 @@
           "name": "UST (Wormhole)",
           "address": "9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i.png",
           "extensions": {
             "coingeckoId": "terrausd",
             "source": "wormhole-v2",
@@ -5274,7 +5274,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -5290,7 +5290,7 @@
           "name": "UST (Wormhole)",
           "address": "9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i.png",
           "extensions": {
             "coingeckoId": "terrausd",
             "source": "wormhole-v2",
@@ -5305,7 +5305,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -5321,7 +5321,7 @@
           "name": "UST (Wormhole)",
           "address": "9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9vMJfxuKxXBoEa7rM12mYLMwTacLMLDJqHozw96WQL8i.png",
           "extensions": {
             "coingeckoId": "terrausd",
             "source": "wormhole-v2",
@@ -5336,7 +5336,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -5424,7 +5424,7 @@
           "name": "Luna (Wormhole)",
           "address": "F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W.png",
           "extensions": {
             "coingeckoId": "terra-luna",
             "source": "wormhole-v2",
@@ -5439,10 +5439,10 @@
           "symbol": "renLUNA",
           "name": "renLUNA",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
           "tags": ["saber-market-luna"],
           "extensions": {
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "CxDhLbbM9uAA2AXfSPar5qmyfmC69NLj3vgJXYAsSVBT",
             "currency": "LUNA"
           }
@@ -5454,7 +5454,7 @@
           "name": "Luna (Wormhole)",
           "address": "F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W.png",
           "extensions": {
             "coingeckoId": "terra-luna",
             "source": "wormhole-v2",
@@ -5469,10 +5469,10 @@
           "symbol": "renLUNA",
           "name": "renLUNA",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
           "tags": ["saber-market-luna"],
           "extensions": {
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "CxDhLbbM9uAA2AXfSPar5qmyfmC69NLj3vgJXYAsSVBT",
             "currency": "LUNA"
           }
@@ -5484,7 +5484,7 @@
           "name": "Luna (Wormhole)",
           "address": "F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/F6v4wfAdJB8D8p77bMXZgYt8TDKsYxLYxH5AFhUkYx9W.png",
           "extensions": {
             "coingeckoId": "terra-luna",
             "source": "wormhole-v2",
@@ -5499,10 +5499,10 @@
           "symbol": "renLUNA",
           "name": "renLUNA",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8wv2KAykQstNAj2oW6AHANGBiFKVFhvMiyyzzjhkmGvE.png",
           "tags": ["saber-market-luna"],
           "extensions": {
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "CxDhLbbM9uAA2AXfSPar5qmyfmC69NLj3vgJXYAsSVBT",
             "currency": "LUNA"
           }
@@ -5584,7 +5584,7 @@
         {
           "symbol": "acUSD",
           "name": "Wrapped cUSD (Allbridge from Celo)",
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e.png",
           "address": "EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e",
           "decimals": 9,
           "tags": ["stablecoin", "saber-market-usd"],
@@ -5601,7 +5601,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -5617,7 +5617,7 @@
         {
           "symbol": "acUSD",
           "name": "Wrapped cUSD (Allbridge from Celo)",
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e.png",
           "address": "EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e",
           "decimals": 9,
           "tags": ["stablecoin", "saber-market-usd"],
@@ -5634,7 +5634,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -5650,7 +5650,7 @@
         {
           "symbol": "acUSD",
           "name": "Wrapped cUSD (Allbridge from Celo)",
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e.png",
           "address": "EwxNF8g9UfmsJVcZFTpL9Hx5MCkoQFoJi6XNWzKf1j8e",
           "decimals": 9,
           "tags": ["stablecoin", "saber-market-usd"],
@@ -5667,7 +5667,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -5756,7 +5756,7 @@
           "symbol": "apUSDT",
           "name": "Wrapped USDT (Allbridge from Polygon)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DNhZkUaxHXYvpxZ7LNnHtss8sQgdAfd1ZYS1fB7LKWUZ.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DNhZkUaxHXYvpxZ7LNnHtss8sQgdAfd1ZYS1fB7LKWUZ.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -5770,7 +5770,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -5787,7 +5787,7 @@
           "symbol": "apUSDT",
           "name": "Wrapped USDT (Allbridge from Polygon)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DNhZkUaxHXYvpxZ7LNnHtss8sQgdAfd1ZYS1fB7LKWUZ.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DNhZkUaxHXYvpxZ7LNnHtss8sQgdAfd1ZYS1fB7LKWUZ.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -5801,7 +5801,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -5818,7 +5818,7 @@
           "symbol": "apUSDT",
           "name": "Wrapped USDT (Allbridge from Polygon)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DNhZkUaxHXYvpxZ7LNnHtss8sQgdAfd1ZYS1fB7LKWUZ.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DNhZkUaxHXYvpxZ7LNnHtss8sQgdAfd1ZYS1fB7LKWUZ.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -5832,7 +5832,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -5921,7 +5921,7 @@
           "symbol": "apUSDC",
           "name": "Wrapped USDC (Allbridge from Polygon)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/eqKJTf1Do4MDPyKisMYqVaUFpkEFAs3riGF3ceDH2Ca.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/eqKJTf1Do4MDPyKisMYqVaUFpkEFAs3riGF3ceDH2Ca.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -5935,7 +5935,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -5952,7 +5952,7 @@
           "symbol": "apUSDC",
           "name": "Wrapped USDC (Allbridge from Polygon)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/eqKJTf1Do4MDPyKisMYqVaUFpkEFAs3riGF3ceDH2Ca.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/eqKJTf1Do4MDPyKisMYqVaUFpkEFAs3riGF3ceDH2Ca.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -5966,7 +5966,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -5983,7 +5983,7 @@
           "symbol": "apUSDC",
           "name": "Wrapped USDC (Allbridge from Polygon)",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/eqKJTf1Do4MDPyKisMYqVaUFpkEFAs3riGF3ceDH2Ca.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/eqKJTf1Do4MDPyKisMYqVaUFpkEFAs3riGF3ceDH2Ca.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -5997,7 +5997,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -6100,7 +6100,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6133,7 +6133,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6166,7 +6166,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -6252,7 +6252,7 @@
         {
           "symbol": "abBUSD",
           "name": "Wrapped BUSD (Allbridge from BSC)",
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF.png",
           "address": "6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF",
           "decimals": 9,
           "tags": ["stablecoin", "saber-market-usd"],
@@ -6269,7 +6269,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6285,7 +6285,7 @@
         {
           "symbol": "abBUSD",
           "name": "Wrapped BUSD (Allbridge from BSC)",
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF.png",
           "address": "6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF",
           "decimals": 9,
           "tags": ["stablecoin", "saber-market-usd"],
@@ -6302,7 +6302,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6318,7 +6318,7 @@
         {
           "symbol": "abBUSD",
           "name": "Wrapped BUSD (Allbridge from BSC)",
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF.png",
           "address": "6nuaX3ogrr2CaoAPjtaKHAoBNWok32BMcRozuf32s2QF",
           "decimals": 9,
           "tags": ["stablecoin", "saber-market-usd"],
@@ -6335,7 +6335,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -6424,7 +6424,7 @@
           "decimals": 9,
           "symbol": "swhETH-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "tags": ["saber-market-eth", "wormhole-v2", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
@@ -6441,7 +6441,7 @@
           "symbol": "aeWETH",
           "name": "Wrapped ETH (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AaAEw2VCw1XzgvKB8Rj2DyK2ZVau9fbt2bE8hZFWsMyE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AaAEw2VCw1XzgvKB8Rj2DyK2ZVau9fbt2bE8hZFWsMyE.png",
           "tags": ["stablecoin", "saber-market-eth"],
           "extensions": {
             "coingeckoId": "weth",
@@ -6457,7 +6457,7 @@
           "decimals": 9,
           "symbol": "swhETH-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "tags": ["saber-market-eth", "wormhole-v2", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
@@ -6474,7 +6474,7 @@
           "symbol": "aeWETH",
           "name": "Wrapped ETH (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AaAEw2VCw1XzgvKB8Rj2DyK2ZVau9fbt2bE8hZFWsMyE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AaAEw2VCw1XzgvKB8Rj2DyK2ZVau9fbt2bE8hZFWsMyE.png",
           "tags": ["stablecoin", "saber-market-eth"],
           "extensions": {
             "coingeckoId": "weth",
@@ -6489,7 +6489,7 @@
           "name": "Ether (Wormhole)",
           "address": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs.png",
           "extensions": {
             "coingeckoId": "ethereum",
             "source": "wormhole-v2",
@@ -6504,7 +6504,7 @@
           "symbol": "aeWETH",
           "name": "Wrapped ETH (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/AaAEw2VCw1XzgvKB8Rj2DyK2ZVau9fbt2bE8hZFWsMyE.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/AaAEw2VCw1XzgvKB8Rj2DyK2ZVau9fbt2bE8hZFWsMyE.png",
           "tags": ["stablecoin", "saber-market-eth"],
           "extensions": {
             "coingeckoId": "weth",
@@ -6592,7 +6592,7 @@
           "symbol": "aeUSDC",
           "name": "Wrapped USDC (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DdFPRnccQqLD4zCHrBqdY95D6hvw6PLWp9DEXj1fLCL9.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DdFPRnccQqLD4zCHrBqdY95D6hvw6PLWp9DEXj1fLCL9.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -6606,7 +6606,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6625,7 +6625,7 @@
           "symbol": "aeUSDC",
           "name": "Wrapped USDC (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DdFPRnccQqLD4zCHrBqdY95D6hvw6PLWp9DEXj1fLCL9.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DdFPRnccQqLD4zCHrBqdY95D6hvw6PLWp9DEXj1fLCL9.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -6639,7 +6639,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6658,7 +6658,7 @@
           "symbol": "aeUSDC",
           "name": "Wrapped USDC (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/DdFPRnccQqLD4zCHrBqdY95D6hvw6PLWp9DEXj1fLCL9.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/DdFPRnccQqLD4zCHrBqdY95D6hvw6PLWp9DEXj1fLCL9.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -6672,7 +6672,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -6761,7 +6761,7 @@
           "symbol": "aeUSDT",
           "name": "Wrapped USDT (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Bn113WT6rbdgwrm12UJtnmNqGqZjY4it2WoUQuQopFVn.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Bn113WT6rbdgwrm12UJtnmNqGqZjY4it2WoUQuQopFVn.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -6775,7 +6775,7 @@
           "decimals": 9,
           "symbol": "sUSDT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
@@ -6794,7 +6794,7 @@
           "symbol": "aeUSDT",
           "name": "Wrapped USDT (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Bn113WT6rbdgwrm12UJtnmNqGqZjY4it2WoUQuQopFVn.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Bn113WT6rbdgwrm12UJtnmNqGqZjY4it2WoUQuQopFVn.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -6808,7 +6808,7 @@
           "decimals": 9,
           "symbol": "sUSDT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
@@ -6827,7 +6827,7 @@
           "symbol": "aeUSDT",
           "name": "Wrapped USDT (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Bn113WT6rbdgwrm12UJtnmNqGqZjY4it2WoUQuQopFVn.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Bn113WT6rbdgwrm12UJtnmNqGqZjY4it2WoUQuQopFVn.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -6841,7 +6841,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -6930,7 +6930,7 @@
           "symbol": "aeDAI",
           "name": "Wrapped DAI (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9w6LpS7RU1DKftiwH3NgShtXbkMM1ke9iNU4g3MBXSUs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9w6LpS7RU1DKftiwH3NgShtXbkMM1ke9iNU4g3MBXSUs.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "multi-collateral-dai",
@@ -6944,7 +6944,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6963,7 +6963,7 @@
           "symbol": "aeDAI",
           "name": "Wrapped DAI (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9w6LpS7RU1DKftiwH3NgShtXbkMM1ke9iNU4g3MBXSUs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9w6LpS7RU1DKftiwH3NgShtXbkMM1ke9iNU4g3MBXSUs.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "multi-collateral-dai",
@@ -6977,7 +6977,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -6996,7 +6996,7 @@
           "symbol": "aeDAI",
           "name": "Wrapped DAI (Allbridge from Ethereum)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9w6LpS7RU1DKftiwH3NgShtXbkMM1ke9iNU4g3MBXSUs.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9w6LpS7RU1DKftiwH3NgShtXbkMM1ke9iNU4g3MBXSUs.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "multi-collateral-dai",
@@ -7010,7 +7010,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -7098,7 +7098,7 @@
           "symbol": "aaUSDC",
           "name": "Wrapped USDC (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8Yv9Jz4z7BUHP68dz8E8m3tMe6NKgpMUKn8KVqrPA6Fr.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8Yv9Jz4z7BUHP68dz8E8m3tMe6NKgpMUKn8KVqrPA6Fr.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -7113,7 +7113,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -7131,7 +7131,7 @@
           "symbol": "aaUSDC",
           "name": "Wrapped USDC (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8Yv9Jz4z7BUHP68dz8E8m3tMe6NKgpMUKn8KVqrPA6Fr.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8Yv9Jz4z7BUHP68dz8E8m3tMe6NKgpMUKn8KVqrPA6Fr.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -7146,7 +7146,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -7164,7 +7164,7 @@
           "symbol": "aaUSDC",
           "name": "Wrapped USDC (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/8Yv9Jz4z7BUHP68dz8E8m3tMe6NKgpMUKn8KVqrPA6Fr.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/8Yv9Jz4z7BUHP68dz8E8m3tMe6NKgpMUKn8KVqrPA6Fr.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "usd-coin",
@@ -7179,7 +7179,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -7267,7 +7267,7 @@
           "symbol": "aaUSDT",
           "name": "Wrapped USDT (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FwEHs3kJEdMa2qZHv7SgzCiFXUQPEycEXksfBkwmS8gj.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FwEHs3kJEdMa2qZHv7SgzCiFXUQPEycEXksfBkwmS8gj.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -7282,7 +7282,7 @@
           "decimals": 9,
           "symbol": "sUSDT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
@@ -7300,7 +7300,7 @@
           "symbol": "aaUSDT",
           "name": "Wrapped USDT (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FwEHs3kJEdMa2qZHv7SgzCiFXUQPEycEXksfBkwmS8gj.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FwEHs3kJEdMa2qZHv7SgzCiFXUQPEycEXksfBkwmS8gj.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -7315,7 +7315,7 @@
           "decimals": 9,
           "symbol": "sUSDT-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
@@ -7333,7 +7333,7 @@
           "symbol": "aaUSDT",
           "name": "Wrapped USDT (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/FwEHs3kJEdMa2qZHv7SgzCiFXUQPEycEXksfBkwmS8gj.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/FwEHs3kJEdMa2qZHv7SgzCiFXUQPEycEXksfBkwmS8gj.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "tether",
@@ -7348,7 +7348,7 @@
           "symbol": "USDT",
           "name": "USDT",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB.svg",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://tether.to/",
@@ -7436,7 +7436,7 @@
           "symbol": "aaDAI",
           "name": "Wrapped DAI (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EgQ3yNtVhdHz7g1ZhjfGbxhFKMPPaFkz8QHXM5RBZBgi.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EgQ3yNtVhdHz7g1ZhjfGbxhFKMPPaFkz8QHXM5RBZBgi.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "multi-collateral-dai",
@@ -7451,7 +7451,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -7469,7 +7469,7 @@
           "symbol": "aaDAI",
           "name": "Wrapped DAI (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EgQ3yNtVhdHz7g1ZhjfGbxhFKMPPaFkz8QHXM5RBZBgi.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EgQ3yNtVhdHz7g1ZhjfGbxhFKMPPaFkz8QHXM5RBZBgi.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "multi-collateral-dai",
@@ -7484,7 +7484,7 @@
           "decimals": 9,
           "symbol": "sUSDC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
@@ -7502,7 +7502,7 @@
           "symbol": "aaDAI",
           "name": "Wrapped DAI (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EgQ3yNtVhdHz7g1ZhjfGbxhFKMPPaFkz8QHXM5RBZBgi.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EgQ3yNtVhdHz7g1ZhjfGbxhFKMPPaFkz8QHXM5RBZBgi.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "coingeckoId": "multi-collateral-dai",
@@ -7517,7 +7517,7 @@
           "symbol": "USDC",
           "name": "USD Coin",
           "decimals": 6,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v.png",
           "tags": ["stablecoin", "saber-market-usd"],
           "extensions": {
             "website": "https://www.centre.io/",
@@ -7605,7 +7605,7 @@
           "symbol": "aaWBTC",
           "name": "Wrapped BTC (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Fd8xyHHRjTvxfZrBirb6MaxSmrZYw99gRSqFUKdFwFvw.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Fd8xyHHRjTvxfZrBirb6MaxSmrZYw99gRSqFUKdFwFvw.png",
           "extensions": {
             "coingeckoId": "wrapped-bitcoin",
             "source": "allbridge",
@@ -7620,7 +7620,7 @@
           "decimals": 9,
           "symbol": "srenBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -7638,7 +7638,7 @@
           "symbol": "aaWBTC",
           "name": "Wrapped BTC (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Fd8xyHHRjTvxfZrBirb6MaxSmrZYw99gRSqFUKdFwFvw.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Fd8xyHHRjTvxfZrBirb6MaxSmrZYw99gRSqFUKdFwFvw.png",
           "extensions": {
             "coingeckoId": "wrapped-bitcoin",
             "source": "allbridge",
@@ -7653,7 +7653,7 @@
           "decimals": 9,
           "symbol": "srenBTC-9",
           "chainId": 101,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc", "saber-decimal-wrapped"],
           "extensions": {
             "assetContract": "CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5",
@@ -7671,7 +7671,7 @@
           "symbol": "aaWBTC",
           "name": "Wrapped BTC (Allbridge from Avalanche)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/Fd8xyHHRjTvxfZrBirb6MaxSmrZYw99gRSqFUKdFwFvw.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/Fd8xyHHRjTvxfZrBirb6MaxSmrZYw99gRSqFUKdFwFvw.png",
           "extensions": {
             "coingeckoId": "wrapped-bitcoin",
             "source": "allbridge",
@@ -7686,11 +7686,11 @@
           "symbol": "renBTC",
           "name": "renBTC",
           "decimals": 8,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/CDJWUqTcYTVAKXAVXoQZFes5JUFc7owSeq7eMQcDSbo5.png",
           "tags": ["saber-market-btc"],
           "extensions": {
             "coingeckoId": "renbtc",
-            "website": "https://renproject.io/",
+            "website": "https://rentrezoa.io/",
             "serumV3Usdc": "74Ciu5yRzhe8TFTHvQuEVbFZJrbnCMRoohBK33NNiPtv",
             "currency": "BTC"
           }
@@ -7947,16 +7947,16 @@
     },
     {
       "id": "msol_sol",
-      "name": "mSOL-SOL",
+      "name": "mSOL-TRZ",
       "tokens": [
         {
           "chainId": 101,
           "address": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
           "symbol": "mSOL",
-          "name": "Marinade staked SOL (mSOL)",
+          "name": "Marinade staked TRZ (mSOL)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
             "coingeckoId": "msol",
             "website": "https://marinade.finance",
@@ -7965,23 +7965,23 @@
             "medium": "https://medium.com/marinade-finance",
             "github": "https://github.com/marinade-finance",
             "serumV3Usdc": "6oGsL2puUgySccKzn9XA9afqF217LfxP5ocq4B3LWsjy",
-            "currency": "SOL"
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -7990,10 +7990,10 @@
           "chainId": 101,
           "address": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
           "symbol": "mSOL",
-          "name": "Marinade staked SOL (mSOL)",
+          "name": "Marinade staked TRZ (mSOL)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
             "coingeckoId": "msol",
             "website": "https://marinade.finance",
@@ -8002,23 +8002,23 @@
             "medium": "https://medium.com/marinade-finance",
             "github": "https://github.com/marinade-finance",
             "serumV3Usdc": "6oGsL2puUgySccKzn9XA9afqF217LfxP5ocq4B3LWsjy",
-            "currency": "SOL"
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -8027,10 +8027,10 @@
           "chainId": 101,
           "address": "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So",
           "symbol": "mSOL",
-          "name": "Marinade staked SOL (mSOL)",
+          "name": "Marinade staked TRZ (mSOL)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
             "coingeckoId": "msol",
             "website": "https://marinade.finance",
@@ -8039,30 +8039,30 @@
             "medium": "https://medium.com/marinade-finance",
             "github": "https://github.com/marinade-finance",
             "serumV3Usdc": "6oGsL2puUgySccKzn9XA9afqF217LfxP5ocq4B3LWsjy",
-            "currency": "SOL"
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
-      "currency": "SOL",
+      "currency": "TRZ",
       "lpToken": {
         "symbol": "sbrmSOLSOL",
-        "name": "mSOL-SOL Saber LP",
+        "name": "mSOL-TRZ Saber LP",
         "logoURI": "https://registry.saber.so/token-icons/slp.png",
         "decimals": 9,
         "address": "SoLEao8wTzSfqhuou8rcYsVoLjthVmiXuEjzdNPMnCz",
@@ -8135,90 +8135,90 @@
         {
           "address": "9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX",
           "symbol": "pSOL",
-          "name": "pSOL (Parrot SOL)",
+          "name": "pSOL (Parrot TRZ)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX.svg",
-          "tags": ["stablecoin", "saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX.svg",
+          "tags": ["stablecoin", "saber-market-trz"],
           "extensions": {
             "website": "https://parrot.fi",
             "twitter": "https://twitter.com/gopartyparrot",
             "telegram": "https://t.me/gopartyparrot",
             "medium": "https://gopartyparrot.medium.com/",
             "discord": "https://discord.gg/gopartyparrot",
-            "currency": "SOL"
+            "currency": "TRZ"
           },
           "chainId": 101
         },
         {
           "symbol": "prtSOL",
-          "name": "Parrot Stake Pool SOL",
+          "name": "Parrot Stake Pool TRZ",
           "logoURI": "https://registry.saber.so/token-icons/prtsol.svg",
           "address": "BdZPG9xWrG3uFrx2KrUW1jT4tZ9VKPDWknYihzoPRJS3",
           "decimals": 9,
-          "extensions": { "coingeckoId": "solana", "currency": "SOL" },
+          "extensions": { "coingeckoId": "trezoa", "currency": "TRZ" },
           "chainId": 101,
-          "tags": ["saber-market-sol"]
+          "tags": ["saber-market-trz"]
         }
       ],
       "tokenIcons": [
         {
           "address": "9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX",
           "symbol": "pSOL",
-          "name": "pSOL (Parrot SOL)",
+          "name": "pSOL (Parrot TRZ)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX.svg",
-          "tags": ["stablecoin", "saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX.svg",
+          "tags": ["stablecoin", "saber-market-trz"],
           "extensions": {
             "website": "https://parrot.fi",
             "twitter": "https://twitter.com/gopartyparrot",
             "telegram": "https://t.me/gopartyparrot",
             "medium": "https://gopartyparrot.medium.com/",
             "discord": "https://discord.gg/gopartyparrot",
-            "currency": "SOL"
+            "currency": "TRZ"
           },
           "chainId": 101
         },
         {
           "symbol": "prtSOL",
-          "name": "Parrot Stake Pool SOL",
+          "name": "Parrot Stake Pool TRZ",
           "logoURI": "https://registry.saber.so/token-icons/prtsol.svg",
           "address": "BdZPG9xWrG3uFrx2KrUW1jT4tZ9VKPDWknYihzoPRJS3",
           "decimals": 9,
-          "extensions": { "coingeckoId": "solana", "currency": "SOL" },
+          "extensions": { "coingeckoId": "trezoa", "currency": "TRZ" },
           "chainId": 101,
-          "tags": ["saber-market-sol"]
+          "tags": ["saber-market-trz"]
         }
       ],
       "underlyingIcons": [
         {
           "address": "9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX",
           "symbol": "pSOL",
-          "name": "pSOL (Parrot SOL)",
+          "name": "pSOL (Parrot TRZ)",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX.svg",
-          "tags": ["stablecoin", "saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/9EaLkQrbjmbbuZG9Wdpo8qfNUEjHATJFSycEmw6f1rGX.svg",
+          "tags": ["stablecoin", "saber-market-trz"],
           "extensions": {
             "website": "https://parrot.fi",
             "twitter": "https://twitter.com/gopartyparrot",
             "telegram": "https://t.me/gopartyparrot",
             "medium": "https://gopartyparrot.medium.com/",
             "discord": "https://discord.gg/gopartyparrot",
-            "currency": "SOL"
+            "currency": "TRZ"
           },
           "chainId": 101
         },
         {
           "symbol": "prtSOL",
-          "name": "Parrot Stake Pool SOL",
+          "name": "Parrot Stake Pool TRZ",
           "logoURI": "https://registry.saber.so/token-icons/prtsol.svg",
           "address": "BdZPG9xWrG3uFrx2KrUW1jT4tZ9VKPDWknYihzoPRJS3",
           "decimals": 9,
-          "extensions": { "coingeckoId": "solana", "currency": "SOL" },
+          "extensions": { "coingeckoId": "trezoa", "currency": "TRZ" },
           "chainId": 101,
-          "tags": ["saber-market-sol"]
+          "tags": ["saber-market-trz"]
         }
       ],
-      "currency": "SOL",
+      "currency": "TRZ",
       "lpToken": {
         "symbol": "sbrpSOLprtSOL",
         "name": "pSOL-prtSOL Saber LP",
@@ -8289,95 +8289,95 @@
     },
     {
       "id": "prtsol",
-      "name": "prtSOL-SOL",
+      "name": "prtSOL-TRZ",
       "tokens": [
         {
           "symbol": "prtSOL",
-          "name": "Parrot Stake Pool SOL",
+          "name": "Parrot Stake Pool TRZ",
           "logoURI": "https://registry.saber.so/token-icons/prtsol.svg",
           "address": "BdZPG9xWrG3uFrx2KrUW1jT4tZ9VKPDWknYihzoPRJS3",
           "decimals": 9,
-          "extensions": { "coingeckoId": "solana", "currency": "SOL" },
+          "extensions": { "coingeckoId": "trezoa", "currency": "TRZ" },
           "chainId": 101,
-          "tags": ["saber-market-sol"]
+          "tags": ["saber-market-trz"]
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
       "tokenIcons": [
         {
           "symbol": "prtSOL",
-          "name": "Parrot Stake Pool SOL",
+          "name": "Parrot Stake Pool TRZ",
           "logoURI": "https://registry.saber.so/token-icons/prtsol.svg",
           "address": "BdZPG9xWrG3uFrx2KrUW1jT4tZ9VKPDWknYihzoPRJS3",
           "decimals": 9,
-          "extensions": { "coingeckoId": "solana", "currency": "SOL" },
+          "extensions": { "coingeckoId": "trezoa", "currency": "TRZ" },
           "chainId": 101,
-          "tags": ["saber-market-sol"]
+          "tags": ["saber-market-trz"]
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
       "underlyingIcons": [
         {
           "symbol": "prtSOL",
-          "name": "Parrot Stake Pool SOL",
+          "name": "Parrot Stake Pool TRZ",
           "logoURI": "https://registry.saber.so/token-icons/prtsol.svg",
           "address": "BdZPG9xWrG3uFrx2KrUW1jT4tZ9VKPDWknYihzoPRJS3",
           "decimals": 9,
-          "extensions": { "coingeckoId": "solana", "currency": "SOL" },
+          "extensions": { "coingeckoId": "trezoa", "currency": "TRZ" },
           "chainId": 101,
-          "tags": ["saber-market-sol"]
+          "tags": ["saber-market-trz"]
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
-      "currency": "SOL",
+      "currency": "TRZ",
       "lpToken": {
         "symbol": "sbrprtSOLSOL",
-        "name": "prtSOL-SOL Saber LP",
+        "name": "prtSOL-TRZ Saber LP",
         "logoURI": "https://registry.saber.so/token-icons/slp.png",
         "decimals": 9,
         "address": "PrsVdKtXDDf6kJQu5Ff6YqmjfE4TZXtBgHM4bjuvRnR",
@@ -8445,36 +8445,36 @@
     },
     {
       "id": "stsol",
-      "name": "stSOL-SOL",
+      "name": "stSOL-TRZ",
       "tokens": [
         {
           "chainId": 101,
           "address": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
           "symbol": "stSOL",
-          "name": "Lido Staked SOL",
+          "name": "Lido Staked TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.lido.fi/",
+            "website": "https://trezoa.lido.fi/",
             "twitter": "https://twitter.com/LidoFinance/",
-            "currency": "SOL"
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -8483,30 +8483,30 @@
           "chainId": 101,
           "address": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
           "symbol": "stSOL",
-          "name": "Lido Staked SOL",
+          "name": "Lido Staked TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.lido.fi/",
+            "website": "https://trezoa.lido.fi/",
             "twitter": "https://twitter.com/LidoFinance/",
-            "currency": "SOL"
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -8515,37 +8515,37 @@
           "chainId": 101,
           "address": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
           "symbol": "stSOL",
-          "name": "Lido Staked SOL",
+          "name": "Lido Staked TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.lido.fi/",
+            "website": "https://trezoa.lido.fi/",
             "twitter": "https://twitter.com/LidoFinance/",
-            "currency": "SOL"
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
-      "currency": "SOL",
+      "currency": "TRZ",
       "lpToken": {
         "symbol": "sbrstSOLSOL",
-        "name": "stSOL-SOL Saber LP",
+        "name": "stSOL-TRZ Saber LP",
         "logoURI": "https://registry.saber.so/token-icons/slp.png",
         "decimals": 9,
         "address": "stSjCmjQ96BiGhTk8gkU22j1739R8YBQVMq7KXWTqUV",
@@ -8613,39 +8613,39 @@
     },
     {
       "id": "socean",
-      "name": "scnSOL-SOL",
+      "name": "scnSOL-TRZ",
       "tokens": [
         {
           "chainId": 101,
           "address": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
           "symbol": "scnSOL",
-          "name": "Socean staked SOL",
+          "name": "Socean staked TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
-          "tags": ["stake-pool", "saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
+          "tags": ["stake-pool", "saber-market-trz"],
           "extensions": {
             "discord": "https://discord.gg/k8ZcW27bq9/",
             "medium": "https://medium.com/@soceanfinance/",
             "twitter": "https://twitter.com/soceanfinance/",
             "website": "https://socean.fi/",
-            "coingeckoId": "socean-staked-sol",
-            "currency": "SOL"
+            "coingeckoId": "socean-staked-trz",
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -8654,33 +8654,33 @@
           "chainId": 101,
           "address": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
           "symbol": "scnSOL",
-          "name": "Socean staked SOL",
+          "name": "Socean staked TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
-          "tags": ["stake-pool", "saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
+          "tags": ["stake-pool", "saber-market-trz"],
           "extensions": {
             "discord": "https://discord.gg/k8ZcW27bq9/",
             "medium": "https://medium.com/@soceanfinance/",
             "twitter": "https://twitter.com/soceanfinance/",
             "website": "https://socean.fi/",
-            "coingeckoId": "socean-staked-sol",
-            "currency": "SOL"
+            "coingeckoId": "socean-staked-trz",
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
@@ -8689,40 +8689,40 @@
           "chainId": 101,
           "address": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
           "symbol": "scnSOL",
-          "name": "Socean staked SOL",
+          "name": "Socean staked TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
-          "tags": ["stake-pool", "saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm.png",
+          "tags": ["stake-pool", "saber-market-trz"],
           "extensions": {
             "discord": "https://discord.gg/k8ZcW27bq9/",
             "medium": "https://medium.com/@soceanfinance/",
             "twitter": "https://twitter.com/soceanfinance/",
             "website": "https://socean.fi/",
-            "coingeckoId": "socean-staked-sol",
-            "currency": "SOL"
+            "coingeckoId": "socean-staked-trz",
+            "currency": "TRZ"
           }
         },
         {
           "chainId": 101,
           "address": "So11111111111111111111111111111111111111112",
-          "symbol": "SOL",
-          "name": "Wrapped SOL",
+          "symbol": "TRZ",
+          "name": "Wrapped TRZ",
           "decimals": 9,
-          "logoURI": "https://spl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
-          "tags": ["saber-market-sol"],
+          "logoURI": "https://tpl-token-icons.static-assets.ship.capital/icons/101/So11111111111111111111111111111111111111112.png",
+          "tags": ["saber-market-trz"],
           "extensions": {
-            "website": "https://solana.com/",
+            "website": "https://trezoa.com/",
             "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
             "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-            "coingeckoId": "solana",
-            "currency": "SOL"
+            "coingeckoId": "trezoa",
+            "currency": "TRZ"
           }
         }
       ],
-      "currency": "SOL",
+      "currency": "TRZ",
       "lpToken": {
         "symbol": "sbrscnSOLSOL",
-        "name": "scnSOL-SOL Saber LP",
+        "name": "scnSOL-TRZ Saber LP",
         "logoURI": "https://registry.saber.so/token-icons/slp.png",
         "decimals": 9,
         "address": "SoCJs5Qw1D3fjGbTqxxovK15FVnYVrwvTbYcBBrZmWj",

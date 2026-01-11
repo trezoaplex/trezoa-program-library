@@ -6,7 +6,7 @@ import {
     Signer,
     Transaction,
     TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_2022_PROGRAM_ID } from '../../constants';
 import { AccountState } from '../../state';
 import {
@@ -23,7 +23,7 @@ import { getSigners } from '../../actions/internal';
  * @param mint        Mint to initialize with extension
  * @param state        Account state with which to initialize new accounts
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */
@@ -50,7 +50,7 @@ export async function initializeDefaultAccountState(
  * @param freezeAuthority          Freeze authority of the mint
  * @param multiSigners   Signing accounts if `freezeAuthority` is a multisig
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */

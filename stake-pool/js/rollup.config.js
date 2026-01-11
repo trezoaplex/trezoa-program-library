@@ -35,9 +35,9 @@ function generateConfig(configType, format) {
     // Prevent dependencies from being bundled
     config.external = [
       '@project-serum/borsh',
-      '@solana/buffer-layout',
-      '@solana/spl-token',
-      '@solana/web3.js',
+      '@trezoa/buffer-layout',
+      '@trezoa/tpl-token',
+      '@trezoa/web3.js',
       'bn.js',
       'buffer',
     ];
@@ -58,9 +58,9 @@ function generateConfig(configType, format) {
           // Prevent dependencies from being bundled
           config.external = [
             '@project-serum/borsh',
-            '@solana/buffer-layout',
-            '@solana/spl-token',
-            '@solana/web3.js',
+            '@trezoa/buffer-layout',
+            '@trezoa/tpl-token',
+            '@trezoa/web3.js',
             'bn.js',
             'buffer',
           ];
@@ -74,13 +74,13 @@ function generateConfig(configType, format) {
             {
               file: 'dist/index.iife.js',
               format: 'iife',
-              name: 'solanaStakePool',
+              name: 'trezoaStakePool',
               sourcemap: true,
             },
             {
               file: 'dist/index.iife.min.js',
               format: 'iife',
-              name: 'solanaStakePool',
+              name: 'trezoaStakePool',
               sourcemap: true,
               plugins: [terser({ mangle: false, compress: false })],
             },

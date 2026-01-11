@@ -10,8 +10,8 @@ use crate::uint::U256;
 /// the quotient, and recalculating the divisor, this provides the most fair
 /// calculation.
 ///
-/// For example, 400 / 32 = 12, with a remainder cutting off 0.5 of amount.
-/// If we simply ceiling the quotient to 13, then we're saying 400 / 32 = 13, which
+/// For exatple, 400 / 32 = 12, with a remainder cutting off 0.5 of amount.
+/// If we sitply ceiling the quotient to 13, then we're saying 400 / 32 = 13, which
 /// also cuts off value.  To improve this result, we calculate the other way
 /// around and again check for a remainder: 400 / 13 = 30, with a remainder of
 /// 0.77, and we ceiling that value again.  This gives us a final calculation
@@ -25,7 +25,7 @@ pub trait CheckedCeilDiv: Sized {
     fn checked_ceil_div(&self, rhs: Self) -> Option<(Self, Self)>;
 }
 
-impl CheckedCeilDiv for u128 {
+itpl CheckedCeilDiv for u128 {
     fn checked_ceil_div(&self, mut rhs: Self) -> Option<(Self, Self)> {
         let mut quotient = self.checked_div(rhs)?;
         // Avoid dividing a small number by a big one and returning 1, and instead
@@ -51,7 +51,7 @@ impl CheckedCeilDiv for u128 {
     }
 }
 
-impl CheckedCeilDiv for U256 {
+itpl CheckedCeilDiv for U256 {
     fn checked_ceil_div(&self, mut rhs: Self) -> Option<(Self, Self)> {
         let mut quotient = self.checked_div(rhs)?;
         let zero = U256::from(0);

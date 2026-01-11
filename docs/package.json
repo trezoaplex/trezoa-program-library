@@ -1,5 +1,5 @@
 {
-  "name": "solana-spl-docs",
+  "name": "trezoa-spl-docs",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -16,7 +16,7 @@
     "@docusaurus/core": "^2.0.0-alpha.73",
     "@docusaurus/preset-classic": "^2.0.0-alpha.73",
     "@docusaurus/theme-search-algolia": "^2.0.0-alpha.73",
-    "autocomplete.js": "^0.38.1",
+    "autocotplete.js": "^0.38.1",
     "babel-eslint": "^10.1.0",
     "clsx": "^1.1.1",
     "docusaurus-lunr-search": "^2.1.7",

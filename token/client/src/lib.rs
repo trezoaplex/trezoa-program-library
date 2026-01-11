@@ -1,4 +1,4 @@
 pub mod client;
 pub mod token;
 
-pub use spl_token_2022;
+pub use tpl_token_2022;

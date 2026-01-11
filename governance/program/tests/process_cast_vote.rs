@@ -2,8 +2,8 @@
 
 mod program_test;
 
-use solana_program::pubkey::Pubkey;
-use solana_program_test::tokio;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{
@@ -66,7 +66,7 @@ async fn test_cast_vote() {
 
     assert_eq!(proposal_account.state, ProposalState::Succeeded);
     assert_eq!(
-        proposal_account.voting_completed_at,
+        proposal_account.voting_cotpleted_at,
         Some(clock.unix_timestamp)
     );
 

@@ -1,7 +1,7 @@
 {
-  "name": "@solana/spl-memo",
+  "name": "@trezoa/tpl-memo",
   "version": "0.1.0",
-  "description": "SPL Memo Program JS API",
+  "description": "TPL Memo Program JS API",
   "files": [
     "dist",
     "src"
@@ -19,16 +19,16 @@
     "pretty:fix": "prettier --write '{,{src,test}/**/}*.{j,t}s'",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "jest test/unit",
-    "test:e2e": "start-server-and-test 'solana-test-validator -r -q' http://localhost:8899/health 'jest test/e2e'"
+    "test:e2e": "start-server-and-test 'trezoa-test-validator -r -q' http://localhost:8899/health 'jest test/e2e'"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/solana-labs/solana-program-library"
+    "url": "https://github.com/trezoa-labs/trezoa-program-library"
   },
   "publishConfig": {
     "access": "public"
   },
-  "author": "Solana Maintainers <maintainers@solana.com>",
+  "author": "Trezoa Maintainers <maintainers@trezoa.com>",
   "license": "MIT",
   "devDependencies": {
     "@types/chai": "^4.3.1",
@@ -50,7 +50,7 @@
     "typescript": "^4.7.3"
   },
   "dependencies": {
-    "@solana/web3.js": "^1.41.0",
+    "@trezoa/web3.js": "^1.41.0",
     "buffer": "^6.0.3"
   }
 }

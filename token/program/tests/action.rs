@@ -1,6 +1,6 @@
 use {
-    solana_program_test::BanksClient,
-    solana_sdk::{
+    trezoa_program_test::BanksClient,
+    trezoa_sdk::{
         hash::Hash,
         program_pack::Pack,
         pubkey::Pubkey,
@@ -9,7 +9,7 @@ use {
         transaction::Transaction,
         transport::TransportError,
     },
-    spl_token::{
+    tpl_token::{
         id, instruction,
         state::{Account, Mint},
     },

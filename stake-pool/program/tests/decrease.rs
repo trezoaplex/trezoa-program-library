@@ -5,11 +5,11 @@ mod helpers;
 use {
     bincode::deserialize,
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         clock::Epoch, hash::Hash, instruction::InstructionError, pubkey::Pubkey, stake,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::{Transaction, TransactionError},
     },
@@ -42,7 +42,7 @@ async fn setup() -> (
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -50,7 +50,7 @@ async fn setup() -> (
     )
     .await;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut banks_client,
         &payer,
         &recent_blockhash,

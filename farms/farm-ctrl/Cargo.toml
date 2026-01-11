@@ -1,11 +1,11 @@
 [package]
-name = "solana-farm-ctrl"
+name = "trezoa-farm-ctrl"
 version = "0.0.1"
-description = "Solana Farm Control"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Farm Control"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"
-homepage = "https://solana.com/"
+homepage = "https://trezoa.com/"
 edition = "2018"
 
 [features]
@@ -18,17 +18,17 @@ serde = "1.0.130"
 serde_derive = "1.0.130"
 serde_json = "1.0.69"
 serde_yaml = "0.8.21"
-solana-client = "1.10.29"
-solana-logger = "1.10.29"
-solana-version = "1.10.29"
-solana-clap-utils = "1.10.29"
-solana-sdk = "1.10.29"
-solana-farm-sdk = { path = "../farm-sdk" }
-solana-farm-client = { path = "../farm-client" }
+trezoa-client = "1.10.29"
+trezoa-logger = "1.10.29"
+trezoa-version = "1.10.29"
+trezoa-clap-utils = "1.10.29"
+trezoa-sdk = "1.10.29"
+trezoa-farm-sdk = { path = "../farm-sdk" }
+trezoa-farm-client = { path = "../farm-client" }
 spl-associated-token-account = { version = "1.0.3", features = ["no-entrypoint"] }
-spl-token = { version = "3.2.0", features = ["no-entrypoint"] }
+tpl-token = { version = "3.2.0", features = ["no-entrypoint"] }
 spl-governance = { version = "2.1.4", features = ["no-entrypoint"] }
-solana-cli-config = "1.10.29"
+trezoa-cli-config = "1.10.29"
 quarry-mine = { version = "1.10.0", features = ["no-entrypoint"] }
 url = "2.2.2"
 num_enum = "0.5.4"

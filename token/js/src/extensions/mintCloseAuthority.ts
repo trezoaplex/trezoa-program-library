@@ -1,6 +1,6 @@
-import { struct } from '@solana/buffer-layout';
-import { publicKey } from '@solana/buffer-layout-utils';
-import { PublicKey } from '@solana/web3.js';
+import { struct } from '@trezoa/buffer-layout';
+import { publicKey } from '@trezoa/buffer-layout-utils';
+import { PublicKey } from '@trezoa/web3.js';
 import { Mint } from '../state/mint';
 import { ExtensionType, getExtensionData } from './extensionType';
 

@@ -1,7 +1,7 @@
 //! Account utility functions
 
 use {
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         program::{get_return_data, invoke, invoke_signed},
@@ -10,7 +10,7 @@ use {
         rent::Rent,
         system_instruction,
     },
-    spl_token_2022::extension::ExtensionType,
+    tpl_token_2022::extension::ExtensionType,
     std::convert::TryInto,
 };
 
@@ -75,21 +75,21 @@ pub fn create_pda_account<'a>(
 /// initialized on the Mint
 pub fn get_account_len<'a>(
     mint: &AccountInfo<'a>,
-    spl_token_program: &AccountInfo<'a>,
+    tpl_token_program: &AccountInfo<'a>,
     extension_types: &[ExtensionType],
 ) -> Result<usize, ProgramError> {
     invoke(
-        &spl_token_2022::instruction::get_account_data_size(
-            spl_token_program.key,
+        &tpl_token_2022::instruction::get_account_data_size(
+            tpl_token_program.key,
             mint.key,
             extension_types,
         )?,
-        &[mint.clone(), spl_token_program.clone()],
+        &[mint.clone(), tpl_token_program.clone()],
     )?;
     get_return_data()
         .ok_or(ProgramError::InvalidInstructionData)
         .and_then(|(key, data)| {
-            if key != *spl_token_program.key {
+            if key != *tpl_token_program.key {
                 return Err(ProgramError::IncorrectProgramId);
             }
             data.try_into()

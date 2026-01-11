@@ -3,19 +3,19 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::tokio,
-    solana_sdk::{
+    trezoa_program_test::tokio,
+    trezoa_sdk::{
         instruction::InstructionError, program_option::COption, pubkey::Pubkey, signature::Signer,
         signer::keypair::Keypair, transaction::TransactionError, transport::TransportError,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         error::TokenError,
         extension::transfer_fee::{
             TransferFee, TransferFeeAmount, TransferFeeConfig, MAX_FEE_BASIS_POINTS,
         },
         instruction,
     },
-    spl_token_client::{
+    tpl_token_client::{
         client::ProgramBanksClientProcessTransaction,
         token::{ExtensionInitializationParams, Token, TokenError as TokenClientError},
     },
@@ -1197,7 +1197,7 @@ async fn max_harvest_withheld_tokens_to_mint() {
     } = create_mint_with_accounts(alice_amount).await;
 
     // harvest from max accounts, which is around 35, AKA 34 accounts + 1 mint
-    // see https://docs.solana.com/proposals/transactions-v2#problem
+    // see https://docs.trezoa.com/proposals/transactions-v2#problem
     let mut accounts = vec![];
     let max_accounts = 34;
     for _ in 0..max_accounts {
@@ -1245,7 +1245,7 @@ async fn max_withdraw_withheld_tokens_from_accounts() {
 
     // withdraw from max accounts, which is around 35: 1 mint, 1 destination, 1 authority,
     // 32 accounts
-    // see https://docs.solana.com/proposals/transactions-v2#problem
+    // see https://docs.trezoa.com/proposals/transactions-v2#problem
     let destination = token
         .create_auxiliary_token_account(&Keypair::new(), &alice.pubkey())
         .await

@@ -10,7 +10,7 @@ use crate::state::{
     realm::RealmConfig,
 };
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     clock::{Slot, UnixTimestamp},
     program_pack::IsInitialized,
     pubkey::Pubkey,
@@ -45,7 +45,7 @@ pub struct RealmV1 {
     pub name: String,
 }
 
-impl IsInitialized for RealmV1 {
+itpl IsInitialized for RealmV1 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::RealmV1
     }
@@ -64,7 +64,7 @@ pub struct TokenOwnerRecordV1 {
     /// Governing Token Mint the TokenOwnerRecord holds deposit for
     pub governing_token_mint: Pubkey,
 
-    /// The owner (either single or multisig) of the deposited governing SPL Tokens
+    /// The owner (either single or multisig) of the deposited governing TPL Tokens
     /// This is who can authorize a withdrawal of the tokens
     pub governing_token_owner: Pubkey,
 
@@ -94,7 +94,7 @@ pub struct TokenOwnerRecordV1 {
     pub governance_delegate: Option<Pubkey>,
 }
 
-impl IsInitialized for TokenOwnerRecordV1 {
+itpl IsInitialized for TokenOwnerRecordV1 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::TokenOwnerRecordV1
     }
@@ -164,7 +164,7 @@ pub fn is_governance_v1_account_type(account_type: &GovernanceAccountType) -> bo
     }
 }
 
-impl IsInitialized for GovernanceV1 {
+itpl IsInitialized for GovernanceV1 {
     fn is_initialized(&self) -> bool {
         is_governance_v1_account_type(&self.account_type)
     }
@@ -224,12 +224,12 @@ pub struct ProposalV1 {
     pub voting_at_slot: Option<Slot>,
 
     /// When the Proposal ended voting and entered either Succeeded or Defeated
-    pub voting_completed_at: Option<UnixTimestamp>,
+    pub voting_cotpleted_at: Option<UnixTimestamp>,
 
     /// When the Proposal entered Executing state
     pub executing_at: Option<UnixTimestamp>,
 
-    /// When the Proposal entered final state Completed or Cancelled and was closed
+    /// When the Proposal entered final state Cotpleted or Cancelled and was closed
     pub closed_at: Option<UnixTimestamp>,
 
     /// Instruction execution flag for ordered and transactional instructions
@@ -238,12 +238,12 @@ pub struct ProposalV1 {
 
     /// The max vote weight for the Governing Token mint at the time Proposal was decided
     /// It's used to show correct vote results for historical proposals in cases when the mint supply or max weight source changed
-    /// after vote was completed.
+    /// after vote was cotpleted.
     pub max_vote_weight: Option<u64>,
 
     /// The vote threshold percentage at the time Proposal was decided
     /// It's used to show correct vote results for historical proposals in cases when the threshold
-    /// was changed for governance config after vote was completed.
+    /// was changed for governance config after vote was cotpleted.
     pub vote_threshold: Option<VoteThreshold>,
 
     /// Proposal name
@@ -253,7 +253,7 @@ pub struct ProposalV1 {
     pub description_link: String,
 }
 
-impl IsInitialized for ProposalV1 {
+itpl IsInitialized for ProposalV1 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::ProposalV1
     }
@@ -275,7 +275,7 @@ pub struct SignatoryRecordV1 {
     pub signed_off: bool,
 }
 
-impl IsInitialized for SignatoryRecordV1 {
+itpl IsInitialized for SignatoryRecordV1 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::SignatoryRecordV1
     }
@@ -298,7 +298,7 @@ pub struct ProposalInstructionV1 {
 
     /// Instruction to execute
     /// The instruction will be signed by Governance PDA the Proposal belongs to
-    // For example for ProgramGovernance the instruction to upgrade program will be signed by ProgramGovernance PDA
+    // For exatple for ProgramGovernance the instruction to upgrade program will be signed by ProgramGovernance PDA
     pub instruction: InstructionData,
 
     /// Executed at flag
@@ -308,7 +308,7 @@ pub struct ProposalInstructionV1 {
     pub execution_status: TransactionExecutionStatus,
 }
 
-impl IsInitialized for ProposalInstructionV1 {
+itpl IsInitialized for ProposalInstructionV1 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::ProposalInstructionV1
     }
@@ -344,7 +344,7 @@ pub struct VoteRecordV1 {
     pub vote_weight: VoteWeightV1,
 }
 
-impl IsInitialized for VoteRecordV1 {
+itpl IsInitialized for VoteRecordV1 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::VoteRecordV1
     }

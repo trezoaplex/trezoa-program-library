@@ -1,15 +1,15 @@
-//! Solana Farm Client Raydium Pools accounts builder
+//! Trezoa Farm Client Raydium Pools accounts builder
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::pool::PoolRoute,
-    solana_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
+    trezoa_farm_sdk::pool::PoolRoute,
+    trezoa_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
     std::vec::Vec,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns instruction accounts for adding liquidity to a Raydium pool
     pub fn get_add_liquidity_accounts_raydium(
         &self,
@@ -71,7 +71,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(amm_id, false));
             accounts.push(AccountMeta::new_readonly(amm_authority, false));
             accounts.push(AccountMeta::new_readonly(amm_open_orders, false));
@@ -149,7 +149,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(amm_id, false));
             accounts.push(AccountMeta::new_readonly(amm_authority, false));
             accounts.push(AccountMeta::new(amm_open_orders, false));
@@ -220,7 +220,7 @@ impl FarmClient {
                     .ok_or(ProgramError::UninitializedAccount)?,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(amm_id, false));
             accounts.push(AccountMeta::new_readonly(amm_authority, false));
             accounts.push(AccountMeta::new(amm_open_orders, false));

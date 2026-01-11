@@ -1,13 +1,13 @@
 use {
     bincode::deserialize,
-    solana_account_decoder::UiAccountEncoding,
-    solana_client::{
+    trezoa_account_decoder::UiAccountEncoding,
+    trezoa_client::{
         client_error::ClientError,
         rpc_client::RpcClient,
         rpc_config::{RpcAccountInfoConfig, RpcProgramAccountsConfig},
         rpc_filter::{Memcmp, MemcmpEncodedBytes, MemcmpEncoding, RpcFilterType},
     },
-    solana_program::{borsh::try_from_slice_unchecked, program_pack::Pack, pubkey::Pubkey, stake},
+    trezoa_program::{borsh::try_from_slice_unchecked, program_pack::Pack, pubkey::Pubkey, stake},
     spl_stake_pool::{
         find_withdraw_authority_program_address,
         state::{StakePool, ValidatorList},
@@ -41,9 +41,9 @@ pub fn get_token_account(
     rpc_client: &RpcClient,
     token_account_address: &Pubkey,
     expected_token_mint: &Pubkey,
-) -> Result<spl_token::state::Account, Error> {
+) -> Result<tpl_token::state::Account, Error> {
     let account_data = rpc_client.get_account_data(token_account_address)?;
-    let token_account = spl_token::state::Account::unpack_from_slice(account_data.as_slice())
+    let token_account = tpl_token::state::Account::unpack_from_slice(account_data.as_slice())
         .map_err(|err| format!("Invalid token account {}: {}", token_account_address, err))?;
 
     if token_account.mint != *expected_token_mint {
@@ -60,9 +60,9 @@ pub fn get_token_account(
 pub fn get_token_mint(
     rpc_client: &RpcClient,
     token_mint_address: &Pubkey,
-) -> Result<spl_token::state::Mint, Error> {
+) -> Result<tpl_token::state::Mint, Error> {
     let account_data = rpc_client.get_account_data(token_mint_address)?;
-    let token_mint = spl_token::state::Mint::unpack_from_slice(account_data.as_slice())
+    let token_mint = tpl_token::state::Mint::unpack_from_slice(account_data.as_slice())
         .map_err(|err| format!("Invalid token mint {}: {}", token_mint_address, err))?;
 
     Ok(token_mint)
@@ -137,7 +137,7 @@ pub(crate) fn get_all_stake(
                 }),
             ]),
             account_config: RpcAccountInfoConfig {
-                encoding: Some(solana_account_decoder::UiAccountEncoding::Base64),
+                encoding: Some(trezoa_account_decoder::UiAccountEncoding::Base64),
                 commitment: Some(rpc_client.commitment()),
                 ..RpcAccountInfoConfig::default()
             },

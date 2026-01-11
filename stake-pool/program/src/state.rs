@@ -8,7 +8,7 @@ use {
     borsh::{BorshDeserialize, BorshSchema, BorshSerialize},
     num_derive::FromPrimitive,
     num_traits::FromPrimitive,
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         borsh::get_instance_packed_len,
         msg,
@@ -19,7 +19,7 @@ use {
         stake::state::Lockup,
     },
     spl_math::checked_ceil_div::CheckedCeilDiv,
-    spl_token::state::{Account, AccountState},
+    tpl_token::state::{Account, AccountState},
     std::{convert::TryFrom, fmt, matches},
 };
 
@@ -34,7 +34,7 @@ pub enum AccountType {
     ValidatorList,
 }
 
-impl Default for AccountType {
+itpl Default for AccountType {
     fn default() -> Self {
         AccountType::Uninitialized
     }
@@ -129,23 +129,23 @@ pub struct StakePool {
     /// this `sol_deposit_authority`
     pub sol_deposit_authority: Option<Pubkey>,
 
-    /// Fee assessed on SOL deposits
+    /// Fee assessed on TRZ deposits
     pub sol_deposit_fee: Fee,
 
-    /// Fees paid out to referrers on referred SOL deposits.
-    /// Expressed as a percentage (0 - 100) of SOL deposit fees.
-    /// i.e. `sol_deposit_fee`% of SOL deposited is collected as deposit fees for every deposit
-    /// and `sol_referral_fee`% of the collected SOL deposit fees is paid out to the referrer
+    /// Fees paid out to referrers on referred TRZ deposits.
+    /// Expressed as a percentage (0 - 100) of TRZ deposit fees.
+    /// i.e. `sol_deposit_fee`% of TRZ deposited is collected as deposit fees for every deposit
+    /// and `sol_referral_fee`% of the collected TRZ deposit fees is paid out to the referrer
     pub sol_referral_fee: u8,
 
     /// Toggles whether the `WithdrawSol` instruction requires a signature from
     /// the `deposit_authority`
     pub sol_withdraw_authority: Option<Pubkey>,
 
-    /// Fee assessed on SOL withdrawals
+    /// Fee assessed on TRZ withdrawals
     pub sol_withdrawal_fee: Fee,
 
-    /// Future SOL withdrawal fee, to be set for the following epoch
+    /// Future TRZ withdrawal fee, to be set for the following epoch
     pub next_sol_withdrawal_fee: Option<Fee>,
 
     /// Last epoch's total pool tokens, used only for APR estimation
@@ -154,7 +154,7 @@ pub struct StakePool {
     /// Last epoch's total lamports, used only for APR estimation
     pub last_epoch_total_lamports: u64,
 }
-impl StakePool {
+itpl StakePool {
     /// calculate the pool tokens that should be minted for a deposit of `stake_lamports`
     #[inline]
     pub fn calc_pool_tokens_for_deposit(&self, stake_lamports: u64) -> Option<u64> {
@@ -214,13 +214,13 @@ impl StakePool {
         .ok()
     }
 
-    /// calculate pool tokens to be deducted as SOL deposit fees
+    /// calculate pool tokens to be deducted as TRZ deposit fees
     #[inline]
     pub fn calc_pool_tokens_sol_deposit_fee(&self, pool_tokens_minted: u64) -> Option<u64> {
         u64::try_from(self.sol_deposit_fee.apply(pool_tokens_minted)?).ok()
     }
 
-    /// calculate pool tokens to be deducted from SOL deposit fees as referral fees
+    /// calculate pool tokens to be deducted from TRZ deposit fees as referral fees
     #[inline]
     pub fn calc_pool_tokens_sol_referral_fee(&self, sol_deposit_fee: u64) -> Option<u64> {
         u64::try_from(
@@ -343,14 +343,14 @@ impl StakePool {
                 return Err(StakePoolError::InvalidSolDepositAuthority.into());
             }
             if !sol_deposit_authority.is_signer {
-                msg!("SOL Deposit authority signature missing");
+                msg!("TRZ Deposit authority signature missing");
                 return Err(StakePoolError::SignatureMissing.into());
             }
         }
         Ok(())
     }
 
-    /// Checks that the sol withdraw authority is valid
+    /// Checks that the trz withdraw authority is valid
     /// Does nothing if `sol_withdraw_authority` is currently not set
     #[inline]
     pub(crate) fn check_sol_withdraw_authority(
@@ -363,7 +363,7 @@ impl StakePool {
                 return Err(StakePoolError::InvalidSolWithdrawAuthority.into());
             }
             if !sol_withdraw_authority.is_signer {
-                msg!("SOL withdraw authority signature missing");
+                msg!("TRZ withdraw authority signature missing");
                 return Err(StakePoolError::SignatureMissing.into());
             }
         }
@@ -516,7 +516,7 @@ pub enum StakeStatus {
     ReadyForRemoval,
 }
 
-impl Default for StakeStatus {
+itpl Default for StakeStatus {
     fn default() -> Self {
         Self::Active
     }
@@ -535,7 +535,7 @@ impl Default for StakeStatus {
 pub struct ValidatorStakeInfo {
     /// Amount of active stake delegated to this validator, minus the minimum
     /// required stake amount of rent-exemption + `crate::MINIMUM_ACTIVE_STAKE`
-    /// (currently 1 SOL).
+    /// (currently 1 TRZ).
     ///
     /// Note that if `last_update_epoch` does not match the current epoch then
     /// this field may not be accurate
@@ -563,7 +563,7 @@ pub struct ValidatorStakeInfo {
     pub vote_account_address: Pubkey,
 }
 
-impl ValidatorStakeInfo {
+itpl ValidatorStakeInfo {
     /// Get the total lamports delegated to this validator (active and transient)
     pub fn stake_lamports(&self) -> u64 {
         self.active_stake_lamports
@@ -599,9 +599,9 @@ impl ValidatorStakeInfo {
     }
 }
 
-impl Sealed for ValidatorStakeInfo {}
+itpl Sealed for ValidatorStakeInfo {}
 
-impl Pack for ValidatorStakeInfo {
+itpl Pack for ValidatorStakeInfo {
     const LEN: usize = 73;
     fn pack_into_slice(&self, data: &mut [u8]) {
         let mut data = data;
@@ -613,7 +613,7 @@ impl Pack for ValidatorStakeInfo {
     }
 }
 
-impl ValidatorList {
+itpl ValidatorList {
     /// Create an empty instance containing space for `max_validators` and preferred validator keys
     pub fn new(max_validators: u32) -> Self {
         Self {
@@ -657,7 +657,7 @@ impl ValidatorList {
     }
 }
 
-impl ValidatorListHeader {
+itpl ValidatorListHeader {
     const LEN: usize = 1 + 4;
 
     /// Check if validator stake list is actually initialized as a validator stake list
@@ -707,7 +707,7 @@ pub struct Fee {
     pub numerator: u64,
 }
 
-impl Fee {
+itpl Fee {
     /// Applies the Fee's rates to a given amount, `amt`
     /// returning the amount to be subtracted from it as fees
     /// (0 if denominator is 0 or amt is 0),
@@ -760,7 +760,7 @@ impl Fee {
     }
 }
 
-impl fmt::Display for Fee {
+itpl fmt::Display for Fee {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         if self.numerator > 0 && self.denominator > 0 {
             write!(f, "{}/{}", self.numerator, self.denominator)
@@ -773,7 +773,7 @@ impl fmt::Display for Fee {
 /// The type of fees that can be set on the stake pool
 #[derive(Clone, Debug, PartialEq, BorshDeserialize, BorshSerialize, BorshSchema)]
 pub enum FeeType {
-    /// Referral fees for SOL deposits
+    /// Referral fees for TRZ deposits
     SolReferral(u8),
     /// Referral fees for stake deposits
     StakeReferral(u8),
@@ -781,15 +781,15 @@ pub enum FeeType {
     Epoch(Fee),
     /// Stake withdrawal fee
     StakeWithdrawal(Fee),
-    /// Deposit fee for SOL deposits
+    /// Deposit fee for TRZ deposits
     SolDeposit(Fee),
     /// Deposit fee for stake deposits
     StakeDeposit(Fee),
-    /// SOL withdrawal fee
+    /// TRZ withdrawal fee
     SolWithdrawal(Fee),
 }
 
-impl FeeType {
+itpl FeeType {
     /// Checks if the provided fee is too high, returning an error if so
     pub fn check_too_high(&self) -> Result<(), StakePoolError> {
         let too_high = match self {
@@ -823,10 +823,10 @@ mod test {
     use {
         super::*,
         proptest::prelude::*,
-        solana_program::{
+        trezoa_program::{
             borsh::{get_instance_packed_len, get_packed_len, try_from_slice_unchecked},
             clock::{DEFAULT_SLOTS_PER_EPOCH, DEFAULT_S_PER_SLOT, SECONDS_PER_DAY},
-            native_token::LAMPORTS_PER_SOL,
+            native_token::LAMPORTS_PER_TRZ,
         },
     };
 
@@ -1013,18 +1013,18 @@ mod test {
 
     #[test]
     fn specific_fee_calculation() {
-        // 10% of 10 SOL in rewards should be 1 SOL in fees
+        // 10% of 10 TRZ in rewards should be 1 TRZ in fees
         let epoch_fee = Fee {
             numerator: 1,
             denominator: 10,
         };
         let mut stake_pool = StakePool {
-            total_lamports: 100 * LAMPORTS_PER_SOL,
-            pool_token_supply: 100 * LAMPORTS_PER_SOL,
+            total_lamports: 100 * LAMPORTS_PER_TRZ,
+            pool_token_supply: 100 * LAMPORTS_PER_TRZ,
             epoch_fee,
             ..StakePool::default()
         };
-        let reward_lamports = 10 * LAMPORTS_PER_SOL;
+        let reward_lamports = 10 * LAMPORTS_PER_TRZ;
         let pool_token_fee = stake_pool.calc_epoch_fee_amount(reward_lamports).unwrap();
 
         stake_pool.total_lamports += reward_lamports;
@@ -1033,7 +1033,7 @@ mod test {
         let fee_lamports = stake_pool
             .calc_lamports_withdraw_amount(pool_token_fee)
             .unwrap();
-        assert_eq!(fee_lamports, LAMPORTS_PER_SOL);
+        assert_eq!(fee_lamports, LAMPORTS_PER_TRZ);
     }
 
     #[test]

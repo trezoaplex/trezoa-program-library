@@ -1,6 +1,6 @@
 //! Program state processor
 
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     clock::Clock,
     entrypoint::ProgramResult,
@@ -140,7 +140,7 @@ pub fn process_create_proposal(
         signing_off_at: None,
         voting_at: None,
         voting_at_slot: None,
-        voting_completed_at: None,
+        voting_cotpleted_at: None,
         executing_at: None,
         closed_at: None,
 

@@ -4,9 +4,9 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{instruction::InstructionError, stake},
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program::{instruction::InstructionError, stake},
+    trezoa_program_test::*,
+    trezoa_sdk::{
         borsh::try_from_slice_unchecked,
         signature::{Keypair, Signer},
         transaction::TransactionError,
@@ -55,7 +55,7 @@ async fn success_deposit() {
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -135,7 +135,7 @@ async fn fail_deposit_without_authority_signature() {
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,

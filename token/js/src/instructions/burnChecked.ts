@@ -1,6 +1,6 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { u64 } from '@solana/buffer-layout-utils';
-import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { u64 } from '@trezoa/buffer-layout-utils';
+import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -34,7 +34,7 @@ export const burnCheckedInstructionData = struct<BurnCheckedInstructionData>([
  * @param amount       Number of tokens to burn
  * @param decimals     Number of decimals in burn amount
  * @param multiSigners Signing accounts if `owner` is a multisig
- * @param programId    SPL Token program account
+ * @param programId    TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -89,7 +89,7 @@ export interface DecodedBurnCheckedInstruction {
  * Decode a BurnChecked instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

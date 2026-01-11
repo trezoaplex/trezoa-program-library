@@ -1,4 +1,4 @@
-//! Main router implementation.
+//! Main router itplementation.
 
 use {
     crate::{
@@ -6,12 +6,12 @@ use {
         refdb_instruction::process_refdb_instruction, remove_farm::remove_farm,
         remove_pool::remove_pool, remove_token::remove_token, remove_vault::remove_vault,
     },
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::{main_router, main_router_admin},
         instruction::main_router::MainInstruction,
         log::sol_log_params_short,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         log::sol_log_compute_units,

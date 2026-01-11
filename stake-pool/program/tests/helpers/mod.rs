@@ -2,7 +2,7 @@
 
 use {
     borsh::BorshSerialize,
-    solana_program::{
+    trezoa_program::{
         borsh::{get_instance_packed_len, get_packed_len, try_from_slice_unchecked},
         hash::Hash,
         program_option::COption,
@@ -10,15 +10,15 @@ use {
         pubkey::Pubkey,
         stake, system_instruction, system_program,
     },
-    solana_program_test::{processor, BanksClient, ProgramTest},
-    solana_sdk::{
+    trezoa_program_test::{processor, BanksClient, ProgramTest},
+    trezoa_sdk::{
         account::{Account, WritableAccount},
         clock::{Clock, Epoch},
         signature::{Keypair, Signer},
         transaction::Transaction,
         transport::TransportError,
     },
-    solana_vote_program::{
+    trezoa_vote_program::{
         self, vote_instruction,
         vote_state::{VoteInit, VoteState, VoteStateVersions},
     },
@@ -58,7 +58,7 @@ pub async fn create_mint(
     manager: &Pubkey,
 ) -> Result<(), TransportError> {
     let rent = banks_client.get_rent().await.unwrap();
-    let mint_rent = rent.minimum_balance(spl_token::state::Mint::LEN);
+    let mint_rent = rent.minimum_balance(tpl_token::state::Mint::LEN);
 
     let mut transaction = Transaction::new_with_payer(
         &[
@@ -66,11 +66,11 @@ pub async fn create_mint(
                 &payer.pubkey(),
                 &pool_mint.pubkey(),
                 mint_rent,
-                spl_token::state::Mint::LEN as u64,
-                &spl_token::id(),
+                tpl_token::state::Mint::LEN as u64,
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 &pool_mint.pubkey(),
                 manager,
                 None,
@@ -108,7 +108,7 @@ pub async fn transfer(
     banks_client.process_transaction(transaction).await.unwrap();
 }
 
-pub async fn transfer_spl_tokens(
+pub async fn transfer_tpl_tokens(
     banks_client: &mut BanksClient,
     payer: &Keypair,
     recent_blockhash: &Hash,
@@ -118,8 +118,8 @@ pub async fn transfer_spl_tokens(
     amount: u64,
 ) {
     let transaction = Transaction::new_signed_with_payer(
-        &[spl_token::instruction::transfer(
-            &spl_token::id(),
+        &[tpl_token::instruction::transfer(
+            &tpl_token::id(),
             source,
             destination,
             &authority.pubkey(),
@@ -143,7 +143,7 @@ pub async fn create_token_account(
     manager: &Pubkey,
 ) -> Result<(), TransportError> {
     let rent = banks_client.get_rent().await.unwrap();
-    let account_rent = rent.minimum_balance(spl_token::state::Account::LEN);
+    let account_rent = rent.minimum_balance(tpl_token::state::Account::LEN);
 
     let mut transaction = Transaction::new_with_payer(
         &[
@@ -151,11 +151,11 @@ pub async fn create_token_account(
                 &payer.pubkey(),
                 &account.pubkey(),
                 account_rent,
-                spl_token::state::Account::LEN as u64,
-                &spl_token::id(),
+                tpl_token::state::Account::LEN as u64,
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_account(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_account(
+                &tpl_token::id(),
                 &account.pubkey(),
                 pool_mint,
                 manager,
@@ -181,8 +181,8 @@ pub async fn close_token_account(
     manager: &Keypair,
 ) -> Result<(), TransportError> {
     let mut transaction = Transaction::new_with_payer(
-        &[spl_token::instruction::close_account(
-            &spl_token::id(),
+        &[tpl_token::instruction::close_account(
+            &tpl_token::id(),
             account,
             lamports_destination,
             &manager.pubkey(),
@@ -208,8 +208,8 @@ pub async fn freeze_token_account(
     manager: &Keypair,
 ) -> Result<(), TransportError> {
     let mut transaction = Transaction::new_with_payer(
-        &[spl_token::instruction::freeze_account(
-            &spl_token::id(),
+        &[tpl_token::instruction::freeze_account(
+            &tpl_token::id(),
             account,
             pool_mint,
             &manager.pubkey(),
@@ -236,8 +236,8 @@ pub async fn mint_tokens(
     amount: u64,
 ) -> Result<(), TransportError> {
     let transaction = Transaction::new_signed_with_payer(
-        &[spl_token::instruction::mint_to(
-            &spl_token::id(),
+        &[tpl_token::instruction::mint_to(
+            &tpl_token::id(),
             mint,
             account,
             &mint_authority.pubkey(),
@@ -266,8 +266,8 @@ pub async fn burn_tokens(
     amount: u64,
 ) -> Result<(), TransportError> {
     let transaction = Transaction::new_signed_with_payer(
-        &[spl_token::instruction::burn(
-            &spl_token::id(),
+        &[tpl_token::instruction::burn(
+            &tpl_token::id(),
             account,
             mint,
             &authority.pubkey(),
@@ -288,15 +288,15 @@ pub async fn burn_tokens(
 
 pub async fn get_token_balance(banks_client: &mut BanksClient, token: &Pubkey) -> u64 {
     let token_account = banks_client.get_account(*token).await.unwrap().unwrap();
-    let account_info: spl_token::state::Account =
-        spl_token::state::Account::unpack_from_slice(token_account.data.as_slice()).unwrap();
+    let account_info: tpl_token::state::Account =
+        tpl_token::state::Account::unpack_from_slice(token_account.data.as_slice()).unwrap();
     account_info.amount
 }
 
 pub async fn get_token_supply(banks_client: &mut BanksClient, mint: &Pubkey) -> u64 {
     let mint_account = banks_client.get_account(*mint).await.unwrap().unwrap();
     let account_info =
-        spl_token::state::Mint::unpack_from_slice(mint_account.data.as_slice()).unwrap();
+        tpl_token::state::Mint::unpack_from_slice(mint_account.data.as_slice()).unwrap();
     account_info.supply
 }
 
@@ -310,8 +310,8 @@ pub async fn delegate_tokens(
     amount: u64,
 ) {
     let transaction = Transaction::new_signed_with_payer(
-        &[spl_token::instruction::approve(
-            &spl_token::id(),
+        &[tpl_token::instruction::approve(
+            &tpl_token::id(),
             account,
             delegate,
             &manager.pubkey(),
@@ -380,7 +380,7 @@ pub async fn create_stake_pool(
                 reserve_stake,
                 pool_mint,
                 pool_token_account,
-                &spl_token::id(),
+                &tpl_token::id(),
                 stake_deposit_authority.as_ref().map(|k| k.pubkey()),
                 *epoch_fee,
                 *withdrawal_fee,
@@ -603,7 +603,7 @@ pub struct ValidatorStakeAccount {
     pub stake_pool: Pubkey,
 }
 
-impl ValidatorStakeAccount {
+itpl ValidatorStakeAccount {
     pub fn new(stake_pool: &Pubkey, transient_stake_seed: u64) -> Self {
         let validator = Keypair::new();
         let vote = Keypair::new();
@@ -645,7 +645,7 @@ pub struct StakePoolAccounts {
     pub max_validators: u32,
 }
 
-impl StakePoolAccounts {
+itpl StakePoolAccounts {
     pub fn new() -> Self {
         let stake_pool = Keypair::new();
         let validator_list = Keypair::new();
@@ -837,7 +837,7 @@ impl StakePoolAccounts {
                     &self.pool_fee_account.pubkey(),
                     referrer,
                     &self.pool_mint.pubkey(),
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 )
             } else {
                 instruction::deposit_stake(
@@ -853,7 +853,7 @@ impl StakePoolAccounts {
                     &self.pool_fee_account.pubkey(),
                     referrer,
                     &self.pool_mint.pubkey(),
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 )
             };
         let transaction = Transaction::new_signed_with_payer(
@@ -894,7 +894,7 @@ impl StakePoolAccounts {
                 &self.pool_fee_account.pubkey(),
                 &self.pool_fee_account.pubkey(),
                 &self.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
                 amount,
             )
         } else {
@@ -908,7 +908,7 @@ impl StakePoolAccounts {
                 &self.pool_fee_account.pubkey(),
                 &self.pool_fee_account.pubkey(),
                 &self.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
                 amount,
             )
         };
@@ -952,7 +952,7 @@ impl StakePoolAccounts {
                 pool_account,
                 &self.pool_fee_account.pubkey(),
                 &self.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
                 amount,
             )],
             Some(&payer.pubkey()),
@@ -992,7 +992,7 @@ impl StakePoolAccounts {
                 &user.pubkey(),
                 &self.pool_fee_account.pubkey(),
                 &self.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
                 amount,
             )
         } else {
@@ -1006,7 +1006,7 @@ impl StakePoolAccounts {
                 &user.pubkey(),
                 &self.pool_fee_account.pubkey(),
                 &self.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
                 amount,
             )
         };
@@ -1077,7 +1077,7 @@ impl StakePoolAccounts {
                 &self.reserve_stake.pubkey(),
                 &self.pool_fee_account.pubkey(),
                 &self.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
             )],
             Some(&payer.pubkey()),
             &[payer],
@@ -1145,7 +1145,7 @@ impl StakePoolAccounts {
                     &self.reserve_stake.pubkey(),
                     &self.pool_fee_account.pubkey(),
                     &self.pool_mint.pubkey(),
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 ),
                 instruction::cleanup_removed_validator_entries(
                     &id(),
@@ -1355,7 +1355,7 @@ impl StakePoolAccounts {
             reserve_stake: self.reserve_stake.pubkey(),
             pool_mint: self.pool_mint.pubkey(),
             manager_fee_account: self.pool_fee_account.pubkey(),
-            token_program_id: spl_token::id(),
+            token_program_id: tpl_token::id(),
             total_lamports: 0,
             pool_token_supply: 0,
             last_update_epoch: 0,
@@ -1383,7 +1383,7 @@ impl StakePoolAccounts {
     }
 }
 
-pub async fn simple_add_validator_to_pool(
+pub async fn sitple_add_validator_to_pool(
     banks_client: &mut BanksClient,
     payer: &Keypair,
     recent_blockhash: &Hash,
@@ -1428,7 +1428,7 @@ pub struct DepositStakeAccount {
     pub validator_stake_account: Pubkey,
 }
 
-impl DepositStakeAccount {
+itpl DepositStakeAccount {
     pub fn new_with_vote(
         vote_account: Pubkey,
         validator_stake_account: Pubkey,
@@ -1515,7 +1515,7 @@ impl DepositStakeAccount {
     }
 }
 
-pub async fn simple_deposit_stake(
+pub async fn sitple_deposit_stake(
     banks_client: &mut BanksClient,
     payer: &Keypair,
     recent_blockhash: &Hash,
@@ -1642,7 +1642,7 @@ pub fn add_vote_account(program_test: &mut ProgramTest) -> Pubkey {
     let vote_account = Account::create(
         ACCOUNT_RENT_EXEMPTION,
         bincode::serialize::<VoteStateVersions>(&vote_state).unwrap(),
-        solana_vote_program::id(),
+        trezoa_vote_program::id(),
         false,
         Epoch::default(),
     );
@@ -1783,8 +1783,8 @@ pub fn add_mint_account(
     mint_authority: &Pubkey,
     supply: u64,
 ) {
-    let mut mint_vec = vec![0u8; spl_token::state::Mint::LEN];
-    let mint = spl_token::state::Mint {
+    let mut mint_vec = vec![0u8; tpl_token::state::Mint::LEN];
+    let mint = tpl_token::state::Mint {
         mint_authority: COption::Some(*mint_authority),
         supply,
         decimals: 9,
@@ -1795,7 +1795,7 @@ pub fn add_mint_account(
     let stake_pool_mint = Account::create(
         ACCOUNT_RENT_EXEMPTION,
         mint_vec,
-        spl_token::id(),
+        tpl_token::id(),
         false,
         Epoch::default(),
     );
@@ -1808,13 +1808,13 @@ pub fn add_token_account(
     mint_key: &Pubkey,
     owner: &Pubkey,
 ) {
-    let mut fee_account_vec = vec![0u8; spl_token::state::Account::LEN];
-    let fee_account_data = spl_token::state::Account {
+    let mut fee_account_vec = vec![0u8; tpl_token::state::Account::LEN];
+    let fee_account_data = tpl_token::state::Account {
         mint: *mint_key,
         owner: *owner,
         amount: 0,
         delegate: COption::None,
-        state: spl_token::state::AccountState::Initialized,
+        state: tpl_token::state::AccountState::Initialized,
         is_native: COption::None,
         delegated_amount: 0,
         close_authority: COption::None,
@@ -1823,7 +1823,7 @@ pub fn add_token_account(
     let fee_account = Account::create(
         ACCOUNT_RENT_EXEMPTION,
         fee_account_vec,
-        spl_token::id(),
+        tpl_token::id(),
         false,
         Epoch::default(),
     );

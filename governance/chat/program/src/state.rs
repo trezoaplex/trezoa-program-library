@@ -1,7 +1,7 @@
 //! Program state
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, clock::UnixTimestamp, program_error::ProgramError, pubkey::Pubkey,
 };
 
@@ -50,7 +50,7 @@ pub struct ChatMessage {
     pub body: MessageBody,
 }
 
-impl AccountMaxSize for ChatMessage {
+itpl AccountMaxSize for ChatMessage {
     fn get_max_size(&self) -> Option<usize> {
         let body_size = match &self.body {
             MessageBody::Text(body) => body.len(),

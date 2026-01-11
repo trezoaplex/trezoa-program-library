@@ -1,24 +1,24 @@
 [package]
-name = "spl-feature-proposal-cli"
+name = "tpl-feature-proposal-cli"
 version = "1.2.0"
-description = "SPL Feature Proposal Command-line Utility"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "TPL Feature Proposal Command-line Utility"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 
 [dependencies]
 chrono = "0.4.19"
 clap = "2.33.3"
-solana-clap-utils = "1.10.29"
-solana-cli-config = "1.10.29"
-solana-client = "1.10.29"
-solana-logger = "1.10.29"
-solana-sdk = "1.10.29"
-spl-feature-proposal = { version = "1.0", path = "../program", features = ["no-entrypoint"] }
+trezoa-clap-utils = "1.10.29"
+trezoa-cli-config = "1.10.29"
+trezoa-client = "1.10.29"
+trezoa-logger = "1.10.29"
+trezoa-sdk = "1.10.29"
+tpl-feature-proposal = { version = "1.0", path = "../program", features = ["no-entrypoint"] }
 
 [[bin]]
-name = "spl-feature-proposal"
+name = "tpl-feature-proposal"
 path = "src/main.rs"
 
 [package.metadata.docs.rs]

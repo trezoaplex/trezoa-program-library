@@ -3,11 +3,11 @@
 use borsh::maybestd::io::Write;
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::account_info::AccountInfo;
-use solana_program::borsh::try_from_slice_unchecked;
+use trezoa_program::account_info::AccountInfo;
+use trezoa_program::borsh::try_from_slice_unchecked;
 
-use solana_program::program_error::ProgramError;
-use solana_program::{program_pack::IsInitialized, pubkey::Pubkey};
+use trezoa_program::program_error::ProgramError;
+use trezoa_program::{program_pack::IsInitialized, pubkey::Pubkey};
 use spl_governance_tools::account::{get_account_data, AccountMaxSize};
 
 use crate::error::GovernanceError;
@@ -35,7 +35,7 @@ pub struct VoteChoice {
     pub weight_percentage: u8,
 }
 
-impl VoteChoice {
+itpl VoteChoice {
     /// Returns the choice weight given the voter's weight
     pub fn get_choice_weight(&self, voter_weight: u64) -> Result<u64, ProgramError> {
         Ok(match self.weight_percentage {
@@ -109,14 +109,14 @@ pub struct VoteRecordV2 {
     pub reserved_v2: [u8; 8],
 }
 
-impl AccountMaxSize for VoteRecordV2 {}
+itpl AccountMaxSize for VoteRecordV2 {}
 
-impl IsInitialized for VoteRecordV2 {
+itpl IsInitialized for VoteRecordV2 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::VoteRecordV2
     }
 }
-impl VoteRecordV2 {
+itpl VoteRecordV2 {
     /// Checks the vote can be relinquished
     pub fn assert_can_relinquish_vote(&self) -> Result<(), ProgramError> {
         if self.is_relinquished {
@@ -261,7 +261,7 @@ pub fn get_vote_record_address<'a>(
 mod test {
 
     use borsh::BorshSerialize;
-    use solana_program::clock::Epoch;
+    use trezoa_program::clock::Epoch;
 
     use super::*;
 

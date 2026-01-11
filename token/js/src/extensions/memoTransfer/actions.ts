@@ -6,7 +6,7 @@ import {
     Signer,
     Transaction,
     TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_2022_PROGRAM_ID } from '../../constants';
 import {
     createEnableRequiredMemoTransfersInstruction,
@@ -23,7 +23,7 @@ import { getSigners } from '../../actions/internal';
  * @param owner          Owner of the account
  * @param multiSigners   Signing accounts if `owner` is a multisig
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */
@@ -54,7 +54,7 @@ export async function enableRequiredMemoTransfers(
  * @param owner          Owner of the account
  * @param multiSigners   Signing accounts if `owner` is a multisig
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */

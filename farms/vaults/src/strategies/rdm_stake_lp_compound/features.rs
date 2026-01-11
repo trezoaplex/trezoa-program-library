@@ -2,13 +2,13 @@
 
 use {
     crate::{traits::Features, vault_info::VaultInfo},
-    solana_farm_sdk::{instruction::vault::VaultInstruction, vault::Vault},
-    solana_program::{
+    trezoa_farm_sdk::{instruction::vault::VaultInstruction, vault::Vault},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
 
-impl Features for VaultInstruction {
+itpl Features for VaultInstruction {
     fn set_min_crank_interval(
         _vault: &Vault,
         vault_info: &mut VaultInfo,

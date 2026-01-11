@@ -3,13 +3,13 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::tokio,
-    solana_sdk::{
+    trezoa_program_test::tokio,
+    trezoa_sdk::{
         instruction::InstructionError, pubkey::Pubkey, signature::Signer, signer::keypair::Keypair,
         transaction::TransactionError, transport::TransportError,
     },
-    spl_token_2022::error::TokenError,
-    spl_token_client::token::{ExtensionInitializationParams, TokenError as TokenClientError},
+    tpl_token_2022::error::TokenError,
+    tpl_token_client::token::{ExtensionInitializationParams, TokenError as TokenClientError},
 };
 
 async fn run_basic(context: TestContext) {
@@ -187,7 +187,7 @@ async fn run_burn_and_close_system_or_incinerator(context: TestContext, non_owne
     let error = token
         .close_account(
             &non_owner_account,
-            &solana_program::incinerator::id(),
+            &trezoa_program::incinerator::id(),
             &carlos,
         )
         .await
@@ -223,7 +223,7 @@ async fn run_burn_and_close_system_or_incinerator(context: TestContext, non_owne
     let error = token
         .close_account(
             &non_owner_account,
-            &solana_program::system_program::id(),
+            &trezoa_program::system_program::id(),
             &carlos,
         )
         .await
@@ -240,7 +240,7 @@ async fn run_burn_and_close_system_or_incinerator(context: TestContext, non_owne
     token
         .close_account(
             &non_owner_account,
-            &solana_program::incinerator::id(),
+            &trezoa_program::incinerator::id(),
             &carlos,
         )
         .await
@@ -251,12 +251,12 @@ async fn run_burn_and_close_system_or_incinerator(context: TestContext, non_owne
 async fn burn_and_close_incinerator_tokens() {
     let mut context = TestContext::new().await;
     context.init_token_with_mint(vec![]).await.unwrap();
-    run_burn_and_close_system_or_incinerator(context, &solana_program::incinerator::id()).await;
+    run_burn_and_close_system_or_incinerator(context, &trezoa_program::incinerator::id()).await;
 }
 
 #[tokio::test]
 async fn burn_and_close_system_tokens() {
     let mut context = TestContext::new().await;
     context.init_token_with_mint(vec![]).await.unwrap();
-    run_burn_and_close_system_or_incinerator(context, &solana_program::system_program::id()).await;
+    run_burn_and_close_system_or_incinerator(context, &trezoa_program::system_program::id()).await;
 }

@@ -1,29 +1,29 @@
-# SPL Governance
+# TPL Governance
 
-SPL Governance is a program the chief purpose of which is to provide core building blocks and primitives to create
-Decentralized Autonomous Organizations (DAOs) on Solana blockchain.
+TPL Governance is a program the chief purpose of which is to provide core building blocks and primitives to create
+Decentralized Autonomous Organizations (DAOs) on Trezoa blockchain.
 
 The program is DAO type and asset type agnostic and can be used to build any type of DAOs
 which can own and manage any type of assets.
 
-For example it can be used as an authority provider for mints, token accounts and other forms of access control where
+For exatple it can be used as an authority provider for mints, token accounts and other forms of access control where
 we may want a voting population to vote on disbursement of funds collectively.
 It can also control upgrades of itself and other programs through democratic means.
 
-In the simplest form the program can be used for Multisig control over a shared wallet (treasury account) or as
-a Multisig upgrade authority for Solana programs
+In the sitplest form the program can be used for Multisig control over a shared wallet (treasury account) or as
+a Multisig upgrade authority for Trezoa programs
 
 ## Architecture
 
 The program is modular and uses open/close architecture where individual parts of the program's
 behavior can be customized through external plugins.
 
-For example the default implementation of the program takes deposits of the governance tokens in exchange for
-voting power but it can be swapped with a custom program implementation which can implement any custom requirements
+For exatple the default itplementation of the program takes deposits of the governance tokens in exchange for
+voting power but it can be swapped with a custom program itplementation which can itplement any custom requirements
 like token locking, token escrows, NFT voting or multi token governance structures.
 
-The plugins are ordinary Solana programs and can be written using any supporting technology like Anchor framework
-for example.
+The plugins are ordinary Trezoa programs and can be written using any supporting technology like Trezoa framework
+for exatple.
 
 ## Deployment
 
@@ -35,7 +35,7 @@ When a DAO needs full control over the governance program then it's recommended 
 and put it under the DAO governance.
 This way only the DAO can ever change and upgrade the most important program it uses.
 
-Note: Using your own instance is not the same as forking the source code. It simply means deploying the program's code
+Note: Using your own instance is not the same as forking the source code. It sitply means deploying the program's code
 and transferring its upgrade authority to the DAO.
 
 ### 2) Shared instance
@@ -43,7 +43,7 @@ and transferring its upgrade authority to the DAO.
 In cases where deploying the owned instance is not practical a shared instances of the program can be used.
 There are two instances available for anybody to use on mainnet
 
-`GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw` - default `spl-governance` instance
+`GovER5Lthms3bLBqWub97yVrMmEogzX7xNjdXpPPCVZw` - default `tpl-governance` instance
 
 `GTesTBiEWE32WHXXE2S4XbZvA5CrEc4xs6ZgRe895dP` - test instance which can be used to setup test DAOs
 
@@ -51,25 +51,25 @@ There are two instances available for anybody to use on mainnet
 
 There are two UIs available which showcase the programs capabilities:
 
-- [Realms Explorer](https://github.com/solana-labs/oyster) project (part of Oyster monorepo) provides basic and data
+- [Realms Explorer](https://github.com/trezoa-labs/oyster) trezoa (part of Oyster monorepo) provides basic and data
   oriented UI to create and manage DAOs: [realms-explorer](https://realms-explorer.com/)
 
   It's a good starting point for developers to learn about the program and interact with it
 
-- [Governance UI](https://github.com/solana-labs/governance-ui) project build together
+- [Governance UI](https://github.com/trezoa-labs/governance-ui) trezoa build together
   with the [MNGO](https://mango.markets/) team: [governance-ui](https://realms.today)
 
-  This is advanced, user friendly and tasks oriented UI used by most of the existing DAOs on Solana
+  This is advanced, user friendly and tasks oriented UI used by most of the existing DAOs on Trezoa
 
 ## Client SDK
 
-[@solana/spl-governance](https://www.npmjs.com/package/@solana/spl-governance)
+[@trezoa/tpl-governance](https://www.npmjs.com/package/@trezoa/tpl-governance)
 
 ## Documentation and Help
 
-Program and UI documentation: [spl-governance-docs](https://docs.realms.today)
+Program and UI documentation: [tpl-governance-docs](https://docs.realms.today)
 
-Discord server: [spl-governance-discord](https://discord.gg/VsPbrK2hJk)
+Discord server: [tpl-governance-discord](https://discord.gg/VsPbrK2hJk)
 
 ## Program Accounts
 
@@ -82,7 +82,7 @@ of multiple programs through proposals
 
 Realm account ties Community Token Mint and optional Council Token mint to create a realm
 for any governance pertaining to the community of the token holders.
-For example a trading protocol can issue a governance token and use it to create its governance realm.
+For exatple a trading protocol can issue a governance token and use it to create its governance realm.
 
 Once a realm is created voters can deposit Governing tokens (Community or Council) to the realm and
 use the deposited amount as their voting weight to vote on Proposals within that realm.
@@ -91,7 +91,7 @@ use the deposited amount as their voting weight to vote on Proposals within that
 
 The basic building block of governance to update programs is the ProgramGovernance account.
 It ties a governed Program ID and holds configuration options defining governance rules.
-The governed Program ID is used as the seed for a [Program Derived Address](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses),
+The governed Program ID is used as the seed for a [Program Derived Address](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses),
 and this program derived address is what is used as the address of the Governance account for your Program ID.
 
 What this means is that there can only ever be ONE Governance account for a given Program.
@@ -101,7 +101,7 @@ of the governed program to the Governance PDA at the creation time of the Govern
 
 ### Mint Governance account
 
-A mint governance account allows a mint authority to setup governance over an SPL Mint account.
+A mint governance account allows a mint authority to setup governance over an TPL Mint account.
 The Governance program validates at creation time that the current mint authority signed the transaction to
 create the governance and optionally can transfer the authority to the Governance account.
 Once setup the Mint Governance allows governance participants to create Proposals which execute mint instructions for
@@ -109,7 +109,7 @@ the governed Mint.
 
 ### Token Governance account
 
-A token governance account allows a token account owner to setup governance over an SPL Token account.
+A token governance account allows a token account owner to setup governance over an TPL Token account.
 The Governance program validates at creation time the current owner signed the transaction to
 create the governance and optionally can transfer the owner to the Governance account.
 Once setup the Token Governance allows participants to create Proposals to execute transfer instructions
@@ -123,7 +123,7 @@ Bpf-upgradable-loader allows any signer who has Upgrade authority over a Buffer 
 to upgrade it using its Upgrade command.
 Normally, this is the developer who created and deployed the program, and this creation of the Buffer account containing
 the new program data and overwriting of the existing Program account's data with it is handled in the background for you
-by the Solana program deploy cli command.
+by the Trezoa program deploy cli command.
 However, in order for Governance to be useful, Governance now needs this authority.
 
 In similar fashion for Mint and Token governances the relevant authorities to mint and transfer tokens
@@ -139,7 +139,7 @@ and has a set of executable instructions to it, a name and a description.
 It goes through various states (draft, voting, executing, ...) and users can vote on it
 if they have relevant Community or Council tokens.
 Its rules are determined by the Governance account that it is tied to, and when it executes,
-it is only eligible to use the [Program Derived Address](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses)
+it is only eligible to use the [Program Derived Address](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses)
 authority given by the Governance account.
 So a Proposal for Sushi cannot for instance upgrade the Program for Uniswap.
 
@@ -152,7 +152,7 @@ people holding Community (or Council) tokens may vote on the Proposal.
 Once the Proposal is "tipped" it either enters the Defeated or Succeeded state. If the vote can't be tipped automatically
 during the voting period but still reaches the required Yes vote threshold it can be manually transitioned to Succeeded state
 using FinalizeVote instruction.
-Once all Proposal transactions are executed the Proposal enters Completed state.
+Once all Proposal transactions are executed the Proposal enters Cotpleted state.
 
 In the Executing state an instruction can be run by any one at any time after the `instruction_hold_up_time` period has
 transpired.
@@ -174,16 +174,16 @@ Users can relinquish their vote any time during Proposal lifetime, but once Prop
 ### Community and Councils governing tokens
 
 Each Governance Realm that gets created has the option to also have a Council mint.
-A council mint is simply a separate mint from the Community mint.
+A council mint is sitply a separate mint from the Community mint.
 What this means is that users can submit Proposals that have a different voting population from a different mint
 that can affect the same DAO. A practical application of this policy may be to have a very large population control
-major version bumps of Solana via normal SOL, for instance, but hot fixes be controlled via Council tokens,
+major version bumps of Trezoa via normal TRZ, for instance, but hot fixes be controlled via Council tokens,
 of which there may be only 30, and which may be themselves minted and distributed via proposals by the governing population.
 
 Another important use case is to use the Council for DAO inception. At the beginning of a DAO life
 there are lots of risks and unknowns.
-For example it's not known whether the community of token holders would engage and participate in DAO votes.
-And if it would engage then to what extent. It means it can be difficult for example to decide how many votes are
+For exatple it's not known whether the community of token holders would engage and participate in DAO votes.
+And if it would engage then to what extent. It means it can be difficult for exatple to decide how many votes are
 required for a proposal to be successfully voted on.
 This is why in order to avoid traps and potentially irreversible actions the Council can be used as a safety net
 in a similar way to Multisig to moderate and supervise the voting process at the DAO inception.

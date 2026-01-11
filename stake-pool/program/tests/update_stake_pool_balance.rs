@@ -4,11 +4,11 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         borsh::try_from_slice_unchecked, instruction::InstructionError, pubkey::Pubkey,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::TransactionError,
     },
@@ -36,7 +36,7 @@ async fn setup() -> (
     let mut stake_accounts: Vec<ValidatorStakeAccount> = vec![];
     const STAKE_ACCOUNTS: u64 = 3;
     for _ in 0..STAKE_ACCOUNTS {
-        let validator_stake_account = simple_add_validator_to_pool(
+        let validator_stake_account = sitple_add_validator_to_pool(
             &mut context.banks_client,
             &context.payer,
             &context.last_blockhash,
@@ -44,7 +44,7 @@ async fn setup() -> (
         )
         .await;
 
-        let _deposit_info = simple_deposit_stake(
+        let _deposit_info = sitple_deposit_stake(
             &mut context.banks_client,
             &context.payer,
             &context.last_blockhash,

@@ -6,8 +6,8 @@ use {
     num_enum::TryFromPrimitive,
     serde::{Deserialize, Serialize},
     serde_json::to_string,
-    solana_program::program_error::ProgramError,
-    solana_program::pubkey::Pubkey,
+    trezoa_program::program_error::ProgramError,
+    trezoa_program::pubkey::Pubkey,
 };
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, Eq, PartialEq)]
@@ -234,19 +234,19 @@ pub struct Pool {
     pub route: PoolRoute,
 }
 
-impl Named for Pool {
+itpl Named for Pool {
     fn name(&self) -> ArrayString64 {
         self.name
     }
 }
 
-impl Versioned for Pool {
+itpl Versioned for Pool {
     fn version(&self) -> u16 {
         self.version
     }
 }
 
-impl Pool {
+itpl Pool {
     pub const MAX_LEN: usize = 756;
     pub const RAYDIUM_POOL_LEN: usize = 756;
     pub const SABER_POOL_LEN: usize = 663;
@@ -707,7 +707,7 @@ impl Pool {
     }
 }
 
-impl std::fmt::Display for PoolType {
+itpl std::fmt::Display for PoolType {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match *self {
             PoolType::Amm => write!(f, "Amm"),
@@ -716,7 +716,7 @@ impl std::fmt::Display for PoolType {
     }
 }
 
-impl std::fmt::Display for Pool {
+itpl std::fmt::Display for Pool {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", to_string(&self).unwrap())
     }

@@ -16,7 +16,7 @@ pub struct DefaultAccountState {
     /// Default Account::state in which new Accounts should be initialized
     pub state: PodAccountState,
 }
-impl Extension for DefaultAccountState {
+itpl Extension for DefaultAccountState {
     const TYPE: ExtensionType = ExtensionType::DefaultAccountState;
 }
 

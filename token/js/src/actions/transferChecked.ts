@@ -6,7 +6,7 @@ import {
     Signer,
     Transaction,
     TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { createTransferCheckedInstruction } from '../instructions/index';
 import { getSigners } from './internal';
@@ -24,7 +24,7 @@ import { getSigners } from './internal';
  * @param decimals       Number of decimals in transfer amount
  * @param multiSigners   Signing accounts if `owner` is a multisig
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */

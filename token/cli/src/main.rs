@@ -1,14 +1,14 @@
-#![allow(deprecated)] // TODO: Remove when SPL upgrades to Solana 1.8
+#![allow(deprecated)] // TODO: Remove when TPL upgrades to Trezoa 1.8
 use clap::{
     crate_description, crate_name, crate_version, value_t, value_t_or_exit, App, AppSettings, Arg,
     ArgMatches, SubCommand,
 };
 use serde::Serialize;
-use solana_account_decoder::{
+use trezoa_account_decoder::{
     parse_token::{TokenAccountType, UiAccountState},
     UiAccountData,
 };
-use solana_clap_utils::{
+use trezoa_clap_utils::{
     fee_payer::fee_payer_arg,
     input_parsers::{pubkey_of, pubkey_of_signer, pubkeys_of_multiple_signers, value_of},
     input_validators::{
@@ -21,15 +21,15 @@ use solana_clap_utils::{
     offline::{self, *},
     ArgConstant, DisplayError,
 };
-use solana_cli_output::{
+use trezoa_cli_output::{
     return_signers_data, CliSignOnlyData, CliSignature, OutputFormat, QuietDisplay,
     ReturnSignersConfig, VerboseDisplay,
 };
-use solana_client::{
+use trezoa_client::{
     blockhash_query::BlockhashQuery, rpc_client::RpcClient, rpc_request::TokenAccountsFilter,
 };
-use solana_remote_wallet::remote_wallet::RemoteWalletManager;
-use solana_sdk::{
+use trezoa_remote_wallet::remote_wallet::RemoteWalletManager;
+use trezoa_sdk::{
     commitment_config::CommitmentConfig,
     instruction::Instruction,
     message::Message,
@@ -44,7 +44,7 @@ use solana_sdk::{
 use spl_associated_token_account::{
     get_associated_token_address_with_program_id, instruction::create_associated_token_account,
 };
-use spl_token::{
+use tpl_token::{
     instruction::*,
     native_mint,
     state::{Account, Mint, Multisig},
@@ -183,7 +183,7 @@ pub trait MintArgs {
     fn mint_args(self) -> Self;
 }
 
-impl MintArgs for App<'_, '_> {
+itpl MintArgs for App<'_, '_> {
     fn mint_args(self) -> Self {
         self.arg(mint_address_arg().requires(MINT_DECIMALS_ARG.name))
             .arg(mint_decimals_arg().requires(MINT_ADDRESS_ARG.name))
@@ -532,7 +532,7 @@ fn command_authorize(
         if let Ok(mint) = Mint::unpack(&target_account.data) {
             match authority_type {
                 AuthorityType::AccountOwner | AuthorityType::CloseAccount => Err(format!(
-                    "Authority type `{}` not supported for SPL Token mints",
+                    "Authority type `{}` not supported for TPL Token mints",
                     auth_str
                 )),
                 AuthorityType::MintTokens => Ok(mint.mint_authority),
@@ -561,7 +561,7 @@ fn command_authorize(
 
             match authority_type {
                 AuthorityType::MintTokens | AuthorityType::FreezeAccount => Err(format!(
-                    "Authority type `{}` not supported for SPL Token accounts",
+                    "Authority type `{}` not supported for TPL Token accounts",
                     auth_str
                 )),
                 AuthorityType::AccountOwner => {
@@ -687,7 +687,7 @@ fn command_transfer(
     };
     let (mint_pubkey, decimals) = resolve_mint_info(config, &sender, Some(token), mint_decimals)?;
     let maybe_transfer_balance =
-        ui_amount.map(|ui_amount| spl_token::ui_amount_to_amount(ui_amount, decimals));
+        ui_amount.map(|ui_amount| tpl_token::ui_amount_to_amount(ui_amount, decimals));
     let transfer_balance = if !config.sign_only {
         let sender_token_amount = config
             .rpc_client
@@ -710,7 +710,7 @@ fn command_transfer(
             config,
             format!(
                 "Transfer {} tokens\n  Sender: {}\n  Recipient: {}",
-                spl_token::amount_to_ui_amount(transfer_balance, decimals),
+                tpl_token::amount_to_ui_amount(transfer_balance, decimals),
                 sender,
                 recipient
             ),
@@ -752,12 +752,12 @@ fn command_transfer(
                 && !allow_non_system_account_recipient
             {
                 return Err("Error: The recipient address is not owned by the System Program. \
-                                     Add `--allow-non-system-account-recipient` to complete the transfer. \
+                                     Add `--allow-non-system-account-recipient` to cotplete the transfer. \
                                     ".into());
             }
         } else if recipient_account_info.is_none() && !allow_unfunded_recipient {
             return Err("Error: The recipient address is not funded. \
-                                    Add `--allow-unfunded-recipient` to complete the transfer. \
+                                    Add `--allow-unfunded-recipient` to cotplete the transfer. \
                                    "
             .into());
         }
@@ -816,7 +816,7 @@ fn command_transfer(
                     println_display(
                         config,
                         format!(
-                            "  Funding recipient: {} ({} SOL)",
+                            "  Funding recipient: {} ({} TRZ)",
                             recipient_token_account,
                             lamports_to_sol(minimum_balance_for_rent_exemption)
                         ),
@@ -899,7 +899,7 @@ fn command_burn(
     );
 
     let (mint_pubkey, decimals) = resolve_mint_info(config, &source, mint_address, mint_decimals)?;
-    let amount = spl_token::ui_amount_to_amount(ui_amount, decimals);
+    let amount = tpl_token::ui_amount_to_amount(ui_amount, decimals);
 
     let mut instructions = if use_unchecked_instruction {
         vec![burn(
@@ -963,7 +963,7 @@ fn command_mint(
     );
 
     let (_, decimals) = resolve_mint_info(config, &recipient, None, mint_decimals)?;
-    let amount = spl_token::ui_amount_to_amount(ui_amount, decimals);
+    let amount = tpl_token::ui_amount_to_amount(ui_amount, decimals);
 
     let instructions = if use_unchecked_instruction {
         vec![mint_to(
@@ -1086,17 +1086,17 @@ fn command_thaw(
 
 fn command_wrap(
     config: &Config,
-    sol: f64,
+    trz: f64,
     wallet_address: Pubkey,
     wrapped_sol_account: Option<Pubkey>,
     bulk_signers: BulkSigners,
 ) -> CommandResult {
-    let lamports = sol_to_lamports(sol);
+    let lamports = sol_to_lamports(trz);
 
     let instructions = if let Some(wrapped_sol_account) = wrapped_sol_account {
         println_display(
             config,
-            format!("Wrapping {} SOL into {}", sol, wrapped_sol_account),
+            format!("Wrapping {} TRZ into {}", trz, wrapped_sol_account),
         );
         vec![
             system_instruction::create_account(
@@ -1132,7 +1132,7 @@ fn command_wrap(
             }
         }
 
-        println_display(config, format!("Wrapping {} SOL into {}", sol, account));
+        println_display(config, format!("Wrapping {} TRZ into {}", trz, account));
         vec![
             system_instruction::transfer(&wallet_address, &account, lamports),
             create_associated_token_account(
@@ -1184,14 +1184,14 @@ fn command_unwrap(
         let lamports = config.rpc_client.get_balance(&address)?;
         if lamports == 0 {
             if use_associated_account {
-                return Err("No wrapped SOL in associated account; did you mean to specify an auxiliary address?".to_string().into());
+                return Err("No wrapped TRZ in associated account; did you mean to specify an auxiliary address?".to_string().into());
             } else {
-                return Err(format!("No wrapped SOL in {}", address).into());
+                return Err(format!("No wrapped TRZ in {}", address).into());
             }
         }
         println_display(
             config,
-            format!("  Amount: {} SOL", lamports_to_sol(lamports)),
+            format!("  Amount: {} TRZ", lamports_to_sol(lamports)),
         );
     }
     println_display(config, format!("  Recipient: {}", &wallet_address));
@@ -1243,7 +1243,7 @@ fn command_approve(
     );
 
     let (mint_pubkey, decimals) = resolve_mint_info(config, &account, mint_address, mint_decimals)?;
-    let amount = spl_token::ui_amount_to_amount(ui_amount, decimals);
+    let amount = tpl_token::ui_amount_to_amount(ui_amount, decimals);
 
     let instructions = if use_unchecked_instruction {
         vec![approve(
@@ -1539,7 +1539,7 @@ fn command_gc(
 
     for keyed_account in accounts {
         if let UiAccountData::Json(parsed_account) = keyed_account.account.data {
-            if parsed_account.program == "spl-token" {
+            if parsed_account.program == "tpl-token" {
                 if let Ok(TokenAccountType::Account(ui_token_account)) =
                     serde_json::from_value(parsed_account.parsed)
                 {
@@ -1706,28 +1706,28 @@ fn command_sync_native(
 }
 
 struct SignOnlyNeedsFullMintSpec {}
-impl offline::ArgsConfig for SignOnlyNeedsFullMintSpec {
+itpl offline::ArgsConfig for SignOnlyNeedsFullMintSpec {
     fn sign_only_arg<'a, 'b>(&self, arg: Arg<'a, 'b>) -> Arg<'a, 'b> {
         arg.requires_all(&[MINT_ADDRESS_ARG.name, MINT_DECIMALS_ARG.name])
     }
 }
 
 struct SignOnlyNeedsMintDecimals {}
-impl offline::ArgsConfig for SignOnlyNeedsMintDecimals {
+itpl offline::ArgsConfig for SignOnlyNeedsMintDecimals {
     fn sign_only_arg<'a, 'b>(&self, arg: Arg<'a, 'b>) -> Arg<'a, 'b> {
         arg.requires_all(&[MINT_DECIMALS_ARG.name])
     }
 }
 
 struct SignOnlyNeedsMintAddress {}
-impl offline::ArgsConfig for SignOnlyNeedsMintAddress {
+itpl offline::ArgsConfig for SignOnlyNeedsMintAddress {
     fn sign_only_arg<'a, 'b>(&self, arg: Arg<'a, 'b>) -> Arg<'a, 'b> {
         arg.requires_all(&[MINT_ADDRESS_ARG.name])
     }
 }
 
 struct SignOnlyNeedsDelegateAddress {}
-impl offline::ArgsConfig for SignOnlyNeedsDelegateAddress {
+itpl offline::ArgsConfig for SignOnlyNeedsDelegateAddress {
     fn sign_only_arg<'a, 'b>(&self, arg: Arg<'a, 'b>) -> Arg<'a, 'b> {
         arg.requires_all(&[DELEGATE_ADDRESS_ARG.name])
     }
@@ -1765,7 +1765,7 @@ fn app<'a, 'b>(
                 .takes_value(true)
                 .global(true)
                 .help("Configuration file to use");
-            if let Some(ref config_file) = *solana_cli_config::CONFIG_FILE {
+            if let Some(ref config_file) = *trezoa_cli_config::CONFIG_FILE {
                 arg.default_value(config_file)
             } else {
                 arg
@@ -1797,7 +1797,7 @@ fn app<'a, 'b>(
                 .global(true)
                 .default_value(default_program_id)
                 .validator(is_valid_pubkey)
-                .help("SPL Token program id"),
+                .help("TPL Token program id"),
         )
         .arg(
             Arg::with_name("json_rpc_url")
@@ -1808,7 +1808,7 @@ fn app<'a, 'b>(
                 .global(true)
                 .validator(is_url_or_moniker)
                 .help(
-                    "URL for Solana's JSON RPC or moniker (or their first letter): \
+                    "URL for Trezoa's JSON RPC or moniker (or their first letter): \
                        [mainnet-beta, testnet, devnet, localhost] \
                     Default from the configuration file."
                 ),
@@ -2048,7 +2048,7 @@ fn app<'a, 'b>(
                     Arg::with_name("allow_unfunded_recipient")
                         .long("allow-unfunded-recipient")
                         .takes_value(false)
-                        .help("Complete the transfer even if the recipient address is not funded")
+                        .help("Cotplete the transfer even if the recipient address is not funded")
                 )
                 .arg(
                     Arg::with_name("allow_empty_recipient")
@@ -2230,7 +2230,7 @@ fn app<'a, 'b>(
         )
         .subcommand(
             SubCommand::with_name(CommandName::Wrap.into())
-                .about("Wrap native SOL in a SOL token account")
+                .about("Wrap native TRZ in a TRZ token account")
                 .arg(
                     Arg::with_name("amount")
                         .validator(is_amount)
@@ -2238,7 +2238,7 @@ fn app<'a, 'b>(
                         .takes_value(true)
                         .index(1)
                         .required(true)
-                        .help("Amount of SOL to wrap"),
+                        .help("Amount of TRZ to wrap"),
                 )
                 .arg(
                     Arg::with_name("wallet_keypair")
@@ -2247,8 +2247,8 @@ fn app<'a, 'b>(
                         .validator(is_valid_signer)
                         .takes_value(true)
                         .help(
-                            "Specify the keypair for the wallet which will have its native SOL wrapped. \
-                             This wallet will be assigned as the owner of the wrapped SOL token account. \
+                            "Specify the keypair for the wallet which will have its native TRZ wrapped. \
+                             This wallet will be assigned as the owner of the wrapped TRZ token account. \
                              This may be a keypair file or the ASK keyword. \
                              Defaults to the client keypair."
                         ),
@@ -2257,14 +2257,14 @@ fn app<'a, 'b>(
                     Arg::with_name("create_aux_account")
                         .takes_value(false)
                         .long("create-aux-account")
-                        .help("Wrap SOL in an auxiliary account instead of associated token account"),
+                        .help("Wrap TRZ in an auxiliary account instead of associated token account"),
                 )
                 .nonce_args(true)
                 .offline_args(),
         )
         .subcommand(
             SubCommand::with_name(CommandName::Unwrap.into())
-                .about("Unwrap a SOL token account")
+                .about("Unwrap a TRZ token account")
                 .arg(
                     Arg::with_name("address")
                         .validator(is_valid_pubkey)
@@ -2281,8 +2281,8 @@ fn app<'a, 'b>(
                         .validator(is_valid_signer)
                         .takes_value(true)
                         .help(
-                            "Specify the keypair for the wallet which owns the wrapped SOL. \
-                             This wallet will receive the unwrapped SOL. \
+                            "Specify the keypair for the wallet which owns the wrapped TRZ. \
+                             This wallet will receive the unwrapped TRZ. \
                              This may be a keypair file or the ASK keyword. \
                              Defaults to the client keypair."
                         ),
@@ -2367,7 +2367,7 @@ fn app<'a, 'b>(
                         .validator(is_valid_pubkey)
                         .value_name("REFUND_ACCOUNT_ADDRESS")
                         .takes_value(true)
-                        .help("The address of the account to receive remaining SOL [default: --owner]"),
+                        .help("The address of the account to receive remaining TRZ [default: --owner]"),
                 )
                 .arg(
                     Arg::with_name("close_authority")
@@ -2469,7 +2469,7 @@ fn app<'a, 'b>(
         )
         .subcommand(
             SubCommand::with_name(CommandName::AccountInfo.into())
-                .about("Query details of an SPL Token account by address")
+                .about("Query details of an TPL Token account by address")
                 .arg(
                     Arg::with_name("token")
                         .validator(is_valid_pubkey)
@@ -2501,7 +2501,7 @@ fn app<'a, 'b>(
         )
         .subcommand(
             SubCommand::with_name(CommandName::MultisigInfo.into())
-                .about("Query details about and SPL Token multisig account by address")
+                .about("Query details about and TPL Token multisig account by address")
                 .arg(
                     Arg::with_name("address")
                     .validator(is_valid_pubkey)
@@ -2509,7 +2509,7 @@ fn app<'a, 'b>(
                     .takes_value(true)
                     .index(1)
                     .required(true)
-                    .help("The address of the SPL Token multisig account to query"),
+                    .help("The address of the TPL Token multisig account to query"),
                 ),
         )
         .subcommand(
@@ -2520,12 +2520,12 @@ fn app<'a, 'b>(
                     Arg::with_name("close_empty_associated_accounts")
                     .long("close-empty-associated-accounts")
                     .takes_value(false)
-                    .help("close all empty associated token accounts (to get SOL back)")
+                    .help("close all empty associated token accounts (to get TRZ back)")
                 )
         )
         .subcommand(
             SubCommand::with_name(CommandName::SyncNative.into())
-                .about("Sync a native SOL token account to its underlying lamports")
+                .about("Sync a native TRZ token account to its underlying lamports")
                 .arg(
                     owner_address_arg()
                         .index(1)
@@ -2548,7 +2548,7 @@ fn app<'a, 'b>(
 
 fn main() -> Result<(), Error> {
     let default_decimals = format!("{}", native_mint::DECIMALS);
-    let default_program_id = spl_token::id().to_string();
+    let default_program_id = tpl_token::id().to_string();
     let minimum_signers_help = minimum_signers_help_string();
     let multisig_member_help = multisig_member_help_string();
     let app_matches = app(
@@ -2569,19 +2569,19 @@ fn main() -> Result<(), Error> {
 
     let config = {
         let cli_config = if let Some(config_file) = matches.value_of("config_file") {
-            solana_cli_config::Config::load(config_file).unwrap_or_else(|_| {
+            trezoa_cli_config::Config::load(config_file).unwrap_or_else(|_| {
                 eprintln!("error: Could not find config file `{}`", config_file);
                 exit(1);
             })
         } else {
-            solana_cli_config::Config::default()
+            trezoa_cli_config::Config::default()
         };
         let json_rpc_url = normalize_to_url_if_moniker(
             matches
                 .value_of("json_rpc_url")
                 .unwrap_or(&cli_config.json_rpc_url),
         );
-        let websocket_url = solana_cli_config::Config::compute_websocket_url(&json_rpc_url);
+        let websocket_url = trezoa_cli_config::Config::compute_websocket_url(&json_rpc_url);
 
         let (signer, fee_payer) = signer_from_path(
             matches,
@@ -2681,7 +2681,7 @@ fn main() -> Result<(), Error> {
         }
     };
 
-    solana_logger::setup_with_default("solana=info");
+    trezoa_logger::setup_with_default("trezoa=info");
     let result = process_command(&sub_command, matches, &config, wallet_manager, bulk_signers)
         .map_err::<Error, _>(|err| DisplayError::new_as_boxed(err).into())?;
     println!("{}", result);
@@ -3059,7 +3059,7 @@ fn process_command(
             match config.output_format {
                 OutputFormat::Json | OutputFormat::JsonCompact => {
                     eprintln!(
-                        "`spl-token gc` does not support the `--ouput` parameter at this time"
+                        "`tpl-token gc` does not support the `--ouput` parameter at this time"
                     );
                     exit(1);
                 }
@@ -3170,12 +3170,12 @@ fn handle_tx(
 mod tests {
     use {
         super::*,
-        solana_client::blockhash_query::Source,
-        solana_sdk::{
+        trezoa_client::blockhash_query::Source,
+        trezoa_sdk::{
             bpf_loader,
             signature::{Keypair, Signer},
         },
-        solana_test_validator::{ProgramInfo, TestValidator, TestValidatorGenesis},
+        trezoa_test_validator::{ProgramInfo, TestValidator, TestValidatorGenesis},
         std::path::PathBuf,
     };
 
@@ -3184,13 +3184,13 @@ mod tests {
     }
 
     fn validator_for_test() -> (TestValidator, Keypair) {
-        solana_logger::setup();
+        trezoa_logger::setup();
         let mut test_validator_genesis = TestValidatorGenesis::default();
         test_validator_genesis.add_programs_with_path(&[
             ProgramInfo {
-                program_id: spl_token::id(),
+                program_id: tpl_token::id(),
                 loader: bpf_loader::id(),
-                program_path: PathBuf::from("../../target/deploy/spl_token.so"),
+                program_path: PathBuf::from("../../target/deploy/tpl_token.so"),
             },
             ProgramInfo {
                 program_id: spl_associated_token_account::id(),
@@ -3281,7 +3281,7 @@ mod tests {
 
     fn process_test_command(config: &Config, payer: &Keypair, args: &[&str]) -> CommandResult {
         let default_decimals = format!("{}", native_mint::DECIMALS);
-        let default_program_id = spl_token::id().to_string();
+        let default_program_id = tpl_token::id().to_string();
         let minimum_signers_help = minimum_signers_help_string();
         let multisig_member_help = multisig_member_help_string();
 
@@ -3304,27 +3304,27 @@ mod tests {
     #[test]
     fn create_token_default() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::CreateToken.into()],
+            &["tpl-token", CommandName::CreateToken.into()],
         );
         let value: serde_json::Value = serde_json::from_str(&result.unwrap()).unwrap();
         let mint = Pubkey::from_str(value["commandOutput"]["address"].as_str().unwrap()).unwrap();
         let account = config.rpc_client.get_account(&mint).unwrap();
-        assert_eq!(account.owner, spl_token::id());
+        assert_eq!(account.owner, tpl_token::id());
     }
 
     #[test]
     fn supply() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Supply.into(), &token.to_string()],
+            &["tpl-token", CommandName::Supply.into(), &token.to_string()],
         );
         let value: serde_json::Value = serde_json::from_str(&result.unwrap()).unwrap();
         assert_eq!(value["amount"], "0");
@@ -3334,13 +3334,13 @@ mod tests {
     #[test]
     fn create_account_default() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let result = process_test_command(
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::CreateAccount.into(),
                 &token.to_string(),
             ],
@@ -3351,14 +3351,14 @@ mod tests {
     #[test]
     fn account_info() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let _account = create_associated_account(&config, &payer, token);
         let result = process_test_command(
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::AccountInfo.into(),
                 &token.to_string(),
             ],
@@ -3380,13 +3380,13 @@ mod tests {
     #[test]
     fn balance() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let _account = create_associated_account(&config, &payer, token);
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Balance.into(), &token.to_string()],
+            &["tpl-token", CommandName::Balance.into(), &token.to_string()],
         );
         let value: serde_json::Value = serde_json::from_str(&result.unwrap()).unwrap();
         assert_eq!(value["amount"], "0");
@@ -3396,14 +3396,14 @@ mod tests {
     #[test]
     fn mint() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let account = create_associated_account(&config, &payer, token);
         let result = process_test_command(
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Mint.into(),
                 &token.to_string(),
                 "100",
@@ -3423,7 +3423,7 @@ mod tests {
     #[test]
     fn balance_after_mint() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let account = create_associated_account(&config, &payer, token);
         let ui_amount = 100.0;
@@ -3431,7 +3431,7 @@ mod tests {
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Balance.into(), &token.to_string()],
+            &["tpl-token", CommandName::Balance.into(), &token.to_string()],
         );
         let value: serde_json::Value = serde_json::from_str(&result.unwrap()).unwrap();
         assert_eq!(value["amount"], format!("{}", ui_amount));
@@ -3441,7 +3441,7 @@ mod tests {
     #[test]
     fn accounts() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token1 = create_token(&config, &payer);
         let _account1 = create_associated_account(&config, &payer, token1);
         let token2 = create_token(&config, &payer);
@@ -3450,7 +3450,7 @@ mod tests {
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Accounts.into()],
+            &["tpl-token", CommandName::Accounts.into()],
         )
         .unwrap();
         assert!(result.contains(&token1.to_string()));
@@ -3461,11 +3461,11 @@ mod tests {
     #[test]
     fn wrap() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let _result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Wrap.into(), "0.5"],
+            &["tpl-token", CommandName::Wrap.into(), "0.5"],
         )
         .unwrap();
         let account = get_associated_token_address_with_program_id(
@@ -3485,7 +3485,7 @@ mod tests {
     #[test]
     fn unwrap() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let bulk_signers: Vec<Box<dyn Signer>> = vec![Box::new(clone_keypair(&payer))];
         command_wrap(&config, 0.5, payer.pubkey(), None, bulk_signers).unwrap();
         let account = get_associated_token_address_with_program_id(
@@ -3497,7 +3497,7 @@ mod tests {
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Unwrap.into(),
                 &account.to_string(),
             ],
@@ -3509,7 +3509,7 @@ mod tests {
     #[test]
     fn transfer() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
 
         let token = create_token(&config, &payer);
         let source = create_associated_account(&config, &payer, token);
@@ -3520,7 +3520,7 @@ mod tests {
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Transfer.into(),
                 &token.to_string(),
                 "10",
@@ -3546,7 +3546,7 @@ mod tests {
     #[test]
     fn transfer_fund_recipient() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
 
         let token = create_token(&config, &payer);
         let source = create_associated_account(&config, &payer, token);
@@ -3557,7 +3557,7 @@ mod tests {
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Transfer.into(),
                 "--fund-recipient",
                 "--allow-unfunded-recipient",
@@ -3579,7 +3579,7 @@ mod tests {
     #[test]
     fn failing_to_allow_non_system_account_recipient() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
 
         let token = create_token(&config, &payer);
         let source = create_associated_account(&config, &payer, token);
@@ -3590,7 +3590,7 @@ mod tests {
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Transfer.into(),
                 "--fund-recipient",
                 &token.to_string(),
@@ -3604,7 +3604,7 @@ mod tests {
     #[test]
     fn allow_non_system_account_recipient() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
 
         let token = create_token(&config, &payer);
         let source = create_associated_account(&config, &payer, token);
@@ -3615,7 +3615,7 @@ mod tests {
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Transfer.into(),
                 "--fund-recipient",
                 "--allow-non-system-account-recipient",
@@ -3638,14 +3638,14 @@ mod tests {
     #[test]
     fn disable_mint_authority() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
 
         let token = create_token(&config, &payer);
         let result = process_test_command(
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Authorize.into(),
                 &token.to_string(),
                 "mint",
@@ -3662,7 +3662,7 @@ mod tests {
     #[test]
     fn gc() {
         let (test_validator, payer) = validator_for_test();
-        let mut config = test_config(&test_validator, &payer, &spl_token::id());
+        let mut config = test_config(&test_validator, &payer, &tpl_token::id());
 
         let token = create_token(&config, &payer);
         let _account = create_associated_account(&config, &payer, token);
@@ -3672,19 +3672,19 @@ mod tests {
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Accounts.into()],
+            &["tpl-token", CommandName::Accounts.into()],
         )
         .unwrap();
         let value: serde_json::Value = serde_json::from_str(&result).unwrap();
         assert_eq!(value["accounts"].as_array().unwrap().len(), 4);
         config.output_format = OutputFormat::Display; // fixup eventually?
         let _result =
-            process_test_command(&config, &payer, &["spl-token", CommandName::Gc.into()]).unwrap();
+            process_test_command(&config, &payer, &["tpl-token", CommandName::Gc.into()]).unwrap();
         config.output_format = OutputFormat::JsonCompact;
         let result = process_test_command(
             &config,
             &payer,
-            &["spl-token", CommandName::Accounts.into()],
+            &["tpl-token", CommandName::Accounts.into()],
         )
         .unwrap();
         let value: serde_json::Value = serde_json::from_str(&result).unwrap();
@@ -3694,7 +3694,7 @@ mod tests {
     #[test]
     fn set_owner() {
         let (test_validator, payer) = validator_for_test();
-        let config = test_config(&test_validator, &payer, &spl_token::id());
+        let config = test_config(&test_validator, &payer, &tpl_token::id());
         let token = create_token(&config, &payer);
         let aux = create_auxiliary_account(&config, &payer, token);
         let aux_string = aux.to_string();
@@ -3702,7 +3702,7 @@ mod tests {
             &config,
             &payer,
             &[
-                "spl-token",
+                "tpl-token",
                 CommandName::Authorize.into(),
                 &aux_string,
                 "owner",

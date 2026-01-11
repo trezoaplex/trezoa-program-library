@@ -3,11 +3,11 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::{
+    trezoa_program_test::{
         tokio::{self, sync::Mutex},
         ProgramTestContext,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         instruction::InstructionError,
         pubkey::Pubkey,
         signature::Signer,
@@ -15,11 +15,11 @@ use {
         transaction::{Transaction, TransactionError},
         transport::TransportError,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         error::TokenError,
         extension::{memo_transfer::MemoTransfer, ExtensionType},
     },
-    spl_token_client::token::TokenError as TokenClientError,
+    tpl_token_client::token::TokenError as TokenClientError,
     std::sync::Arc,
 };
 
@@ -79,8 +79,8 @@ async fn test_memo_transfers(
         let instructions = vec![
             memo_ix.clone(),
             system_instruction::transfer(&ctx.payer.pubkey(), &alice.pubkey(), 42),
-            spl_token_2022::instruction::transfer(
-                &spl_token_2022::id(),
+            tpl_token_2022::instruction::transfer(
+                &tpl_token_2022::id(),
                 &alice_account,
                 &bob_account,
                 &alice.pubkey(),
@@ -130,8 +130,8 @@ async fn test_memo_transfers(
     #[allow(deprecated)]
     let instructions = vec![
         memo_ix,
-        spl_token_2022::instruction::transfer(
-            &spl_token_2022::id(),
+        tpl_token_2022::instruction::transfer(
+            &tpl_token_2022::id(),
             &alice_account,
             &bob_account,
             &alice.pubkey(),

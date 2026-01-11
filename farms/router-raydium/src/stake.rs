@@ -1,12 +1,12 @@
 //! Stake LP tokens to a Raydium farm instruction
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         instruction::raydium::RaydiumStake,
         program::{account, protocol::raydium},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction},
@@ -33,7 +33,7 @@ pub fn stake(accounts: &[AccountInfo], amount: u64, harvest: bool) -> ProgramRes
         farm_reward_token_a_account,
         farm_reward_token_b_account,
         clock_id,
-        spl_token_id,
+        tpl_token_id,
         farm_id,
         farm_authority
         ] = accounts
@@ -60,7 +60,7 @@ pub fn stake(accounts: &[AccountInfo], amount: u64, harvest: bool) -> ProgramRes
         raydium_accounts.push(AccountMeta::new(*user_reward_token_a_account.key, false));
         raydium_accounts.push(AccountMeta::new(*farm_reward_token_a_account.key, false));
         raydium_accounts.push(AccountMeta::new_readonly(*clock_id.key, false));
-        raydium_accounts.push(AccountMeta::new_readonly(*spl_token_id.key, false));
+        raydium_accounts.push(AccountMeta::new_readonly(*tpl_token_id.key, false));
         if dual_rewards {
             raydium_accounts.push(AccountMeta::new(*user_reward_token_b_account.key, false));
             raydium_accounts.push(AccountMeta::new(*farm_reward_token_b_account.key, false));
@@ -106,6 +106,6 @@ pub fn stake(accounts: &[AccountInfo], amount: u64, harvest: bool) -> ProgramRes
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Stake complete");
+    msg!("AmmInstruction::Stake cotplete");
     Ok(())
 }

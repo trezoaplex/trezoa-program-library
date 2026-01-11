@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
-use solana_program::bpf_loader_upgradeable;
-use solana_program_test::*;
-use solana_sdk::{
+use trezoa_program::bpf_loader_upgradeable;
+use trezoa_program_test::*;
+use trezoa_sdk::{
     account::Account,
     bpf_loader_upgradeable::UpgradeableLoaderState,
     pubkey::Pubkey,
@@ -18,7 +18,7 @@ pub struct Base64Account {
     pub executable: bool,
 }
 
-impl From<Account> for Base64Account {
+itpl From<Account> for Base64Account {
     fn from(account: Account) -> Self {
         Self {
             owner: account.owner.to_string(),
@@ -32,7 +32,7 @@ impl From<Account> for Base64Account {
 #[derive(Default)]
 pub struct GenesisAccounts(HashMap<String, Base64Account>);
 
-impl GenesisAccounts {
+itpl GenesisAccounts {
     pub fn insert_upgradeable_program(&mut self, program_id: Pubkey, filename: &str) {
         let program_file =
             find_file(filename).unwrap_or_else(|| panic!("couldn't find {}", filename));

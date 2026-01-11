@@ -1,8 +1,8 @@
 use {
     async_trait::async_trait,
-    solana_client::nonblocking::rpc_client::RpcClient,
-    solana_program_test::{tokio::sync::Mutex, BanksClient, ProgramTestContext},
-    solana_sdk::{
+    trezoa_client::nonblocking::rpc_client::RpcClient,
+    trezoa_program_test::{tokio::sync::Mutex, BanksClient, ProgramTestContext},
+    trezoa_sdk::{
         account::Account, hash::Hash, pubkey::Pubkey, signature::Signature,
         transaction::Transaction,
     },
@@ -30,11 +30,11 @@ pub trait SendTransactionBanksClient: SendTransaction {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct ProgramBanksClientProcessTransaction;
 
-impl SendTransaction for ProgramBanksClientProcessTransaction {
+itpl SendTransaction for ProgramBanksClientProcessTransaction {
     type Output = ();
 }
 
-impl SendTransactionBanksClient for ProgramBanksClientProcessTransaction {
+itpl SendTransactionBanksClient for ProgramBanksClientProcessTransaction {
     fn send<'a>(
         &self,
         client: &'a mut BanksClient,
@@ -62,11 +62,11 @@ pub trait SendTransactionRpc: SendTransaction {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct ProgramRpcClientSendTransaction;
 
-impl SendTransaction for ProgramRpcClientSendTransaction {
+itpl SendTransaction for ProgramRpcClientSendTransaction {
     type Output = Signature;
 }
 
-impl SendTransactionRpc for ProgramRpcClientSendTransaction {
+itpl SendTransactionRpc for ProgramRpcClientSendTransaction {
     fn send<'a>(
         &self,
         client: &'a RpcClient,
@@ -108,19 +108,19 @@ enum ProgramBanksClientContext {
     Context(Arc<Mutex<ProgramTestContext>>),
 }
 
-/// Program client for `BanksClient` from crate `solana-program-test`.
+/// Program client for `BanksClient` from crate `trezoa-program-test`.
 pub struct ProgramBanksClient<ST> {
     context: ProgramBanksClientContext,
     send: ST,
 }
 
-impl<ST> fmt::Debug for ProgramBanksClient<ST> {
+itpl<ST> fmt::Debug for ProgramBanksClient<ST> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("ProgramBanksClient").finish()
     }
 }
 
-impl<ST> ProgramBanksClient<ST> {
+itpl<ST> ProgramBanksClient<ST> {
     fn new(context: ProgramBanksClientContext, send: ST) -> Self {
         Self { context, send }
     }
@@ -151,7 +151,7 @@ impl<ST> ProgramBanksClient<ST> {
 }
 
 #[async_trait]
-impl<ST> ProgramClient<ST> for ProgramBanksClient<ST>
+itpl<ST> ProgramClient<ST> for ProgramBanksClient<ST>
 where
     ST: SendTransactionBanksClient + Send + Sync,
 {
@@ -191,26 +191,26 @@ where
     }
 }
 
-/// Program client for `RpcClient` from crate `solana-client`.
+/// Program client for `RpcClient` from crate `trezoa-client`.
 pub struct ProgramRpcClient<ST> {
     client: Arc<RpcClient>,
     send: ST,
 }
 
-impl<ST> fmt::Debug for ProgramRpcClient<ST> {
+itpl<ST> fmt::Debug for ProgramRpcClient<ST> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("ProgramRpcClient").finish()
     }
 }
 
-impl<ST> ProgramRpcClient<ST> {
+itpl<ST> ProgramRpcClient<ST> {
     pub fn new(client: Arc<RpcClient>, send: ST) -> Self {
         Self { client, send }
     }
 }
 
 #[async_trait]
-impl<ST> ProgramClient<ST> for ProgramRpcClient<ST>
+itpl<ST> ProgramClient<ST> for ProgramRpcClient<ST>
 where
     ST: SendTransactionRpc + Send + Sync,
 {

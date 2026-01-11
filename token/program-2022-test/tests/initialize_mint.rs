@@ -3,8 +3,8 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::tokio,
-    solana_sdk::{
+    trezoa_program_test::tokio,
+    trezoa_sdk::{
         instruction::InstructionError,
         program_option::COption,
         program_pack::Pack,
@@ -14,13 +14,13 @@ use {
         system_instruction,
         transaction::{Transaction, TransactionError},
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         error::TokenError,
         extension::{mint_close_authority::MintCloseAuthority, transfer_fee, ExtensionType},
         instruction, native_mint,
         state::Mint,
     },
-    spl_token_client::token::ExtensionInitializationParams,
+    tpl_token_client::token::ExtensionInitializationParams,
     std::convert::TryInto,
 };
 
@@ -61,16 +61,16 @@ async fn fail_extension_no_space() {
             &mint_account.pubkey(),
             rent.minimum_balance(space),
             space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint_close_authority(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             Some(&mint_authority_pubkey),
         )
         .unwrap(),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -114,10 +114,10 @@ async fn fail_extension_after_mint_init() {
             &mint_account.pubkey(),
             rent.minimum_balance(space),
             space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -125,7 +125,7 @@ async fn fail_extension_after_mint_init() {
         )
         .unwrap(),
         instruction::initialize_mint_close_authority(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             Some(&mint_authority_pubkey),
         )
@@ -200,10 +200,10 @@ async fn fail_init_overallocated_mint() {
             &mint_account.pubkey(),
             rent.minimum_balance(space),
             space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -250,10 +250,10 @@ async fn fail_account_init_after_mint_extension() {
             &mint_account.pubkey(),
             rent.minimum_balance(mint_space),
             mint_space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -265,16 +265,16 @@ async fn fail_account_init_after_mint_extension() {
             &token_account.pubkey(),
             rent.minimum_balance(account_space),
             account_space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint_close_authority(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &token_account.pubkey(),
             Some(&mint_authority_pubkey),
         )
         .unwrap(),
         instruction::initialize_account(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &token_account.pubkey(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
@@ -320,10 +320,10 @@ async fn fail_account_init_after_mint_init() {
             &mint_account.pubkey(),
             rent.minimum_balance(mint_space),
             mint_space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -331,7 +331,7 @@ async fn fail_account_init_after_mint_init() {
         )
         .unwrap(),
         instruction::initialize_account(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
@@ -374,16 +374,16 @@ async fn fail_account_init_after_mint_init_with_extension() {
             &mint_account.pubkey(),
             rent.minimum_balance(mint_space),
             mint_space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint_close_authority(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             Some(&mint_authority_pubkey),
         )
         .unwrap(),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -391,7 +391,7 @@ async fn fail_account_init_after_mint_init_with_extension() {
         )
         .unwrap(),
         instruction::initialize_account(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
@@ -434,10 +434,10 @@ async fn fail_fee_init_after_mint_init() {
             &mint_account.pubkey(),
             rent.minimum_balance(space),
             space as u64,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         ),
         instruction::initialize_mint(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             &mint_authority_pubkey,
             None,
@@ -445,7 +445,7 @@ async fn fail_fee_init_after_mint_init() {
         )
         .unwrap(),
         transfer_fee::instruction::initialize_transfer_fee_config(
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             &mint_account.pubkey(),
             Some(&Pubkey::new_unique()),
             Some(&Pubkey::new_unique()),

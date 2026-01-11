@@ -1,8 +1,8 @@
 use crate::{config::Config, sort::UnsupportedAccount};
 use console::Emoji;
 use serde::{Deserialize, Serialize, Serializer};
-use solana_account_decoder::parse_token::{UiAccountState, UiTokenAccount, UiTokenAmount};
-use solana_cli_output::{display::writeln_name_value, OutputFormat, QuietDisplay, VerboseDisplay};
+use trezoa_account_decoder::parse_token::{UiAccountState, UiTokenAccount, UiTokenAmount};
+use trezoa_cli_output::{display::writeln_name_value, OutputFormat, QuietDisplay, VerboseDisplay};
 use std::fmt::{self, Display};
 
 pub(crate) trait Output: Serialize + fmt::Display + QuietDisplay + VerboseDisplay {}
@@ -19,7 +19,7 @@ where
     pub(crate) command_output: T,
 }
 
-impl<T> Display for CommandOutput<T>
+itpl<T> Display for CommandOutput<T>
 where
     T: Serialize + Display + QuietDisplay + VerboseDisplay,
 {
@@ -28,7 +28,7 @@ where
     }
 }
 
-impl<T> QuietDisplay for CommandOutput<T>
+itpl<T> QuietDisplay for CommandOutput<T>
 where
     T: Serialize + Display + QuietDisplay + VerboseDisplay,
 {
@@ -37,7 +37,7 @@ where
     }
 }
 
-impl<T> VerboseDisplay for CommandOutput<T>
+itpl<T> VerboseDisplay for CommandOutput<T>
 where
     T: Serialize + Display + QuietDisplay + VerboseDisplay,
 {
@@ -67,7 +67,7 @@ where
     pub(crate) transaction_data: T,
 }
 
-impl<T> Display for CliMint<T>
+itpl<T> Display for CliMint<T>
 where
     T: Serialize + Display + QuietDisplay + VerboseDisplay,
 {
@@ -78,7 +78,7 @@ where
         Display::fmt(&self.transaction_data, f)
     }
 }
-impl<T> QuietDisplay for CliMint<T>
+itpl<T> QuietDisplay for CliMint<T>
 where
     T: Serialize + Display + QuietDisplay + VerboseDisplay,
 {
@@ -89,7 +89,7 @@ where
         QuietDisplay::write_str(&self.transaction_data, w)
     }
 }
-impl<T> VerboseDisplay for CliMint<T>
+itpl<T> VerboseDisplay for CliMint<T>
 where
     T: Serialize + Display + QuietDisplay + VerboseDisplay,
 {
@@ -108,8 +108,8 @@ pub(crate) struct CliTokenAmount {
     pub(crate) amount: UiTokenAmount,
 }
 
-impl QuietDisplay for CliTokenAmount {}
-impl VerboseDisplay for CliTokenAmount {
+itpl QuietDisplay for CliTokenAmount {}
+itpl VerboseDisplay for CliTokenAmount {
     fn write_str(&self, w: &mut dyn fmt::Write) -> fmt::Result {
         writeln!(w, "ui amount: {}", self.amount.real_number_string_trimmed())?;
         writeln!(w, "decimals: {}", self.amount.decimals)?;
@@ -117,7 +117,7 @@ impl VerboseDisplay for CliTokenAmount {
     }
 }
 
-impl fmt::Display for CliTokenAmount {
+itpl fmt::Display for CliTokenAmount {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         writeln!(f, "{}", self.amount.real_number_string_trimmed())
     }
@@ -131,10 +131,10 @@ pub(crate) struct CliWalletAddress {
     pub(crate) associated_token_address: Option<String>,
 }
 
-impl QuietDisplay for CliWalletAddress {}
-impl VerboseDisplay for CliWalletAddress {}
+itpl QuietDisplay for CliWalletAddress {}
+itpl VerboseDisplay for CliWalletAddress {}
 
-impl fmt::Display for CliWalletAddress {
+itpl fmt::Display for CliWalletAddress {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         writeln!(f, "Wallet address: {}", self.wallet_address)?;
         if let Some(associated_token_address) = &self.associated_token_address {
@@ -153,10 +153,10 @@ pub(crate) struct CliMultisig {
     pub(crate) signers: Vec<String>,
 }
 
-impl QuietDisplay for CliMultisig {}
-impl VerboseDisplay for CliMultisig {}
+itpl QuietDisplay for CliMultisig {}
+itpl VerboseDisplay for CliMultisig {}
 
-impl fmt::Display for CliMultisig {
+itpl fmt::Display for CliMultisig {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         writeln!(f)?;
         writeln_name_value(f, "Address:", &self.address)?;
@@ -181,10 +181,10 @@ pub(crate) struct CliTokenAccount {
     pub(crate) account: UiTokenAccount,
 }
 
-impl QuietDisplay for CliTokenAccount {}
-impl VerboseDisplay for CliTokenAccount {}
+itpl QuietDisplay for CliTokenAccount {}
+itpl VerboseDisplay for CliTokenAccount {}
 
-impl fmt::Display for CliTokenAccount {
+itpl fmt::Display for CliTokenAccount {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         writeln!(f)?;
         if self.is_associated {
@@ -227,7 +227,7 @@ impl fmt::Display for CliTokenAccount {
         )?;
         if !self.is_associated {
             writeln!(f)?;
-            writeln!(f, "* Please run `spl-token gc` to clean up Aux accounts")?;
+            writeln!(f, "* Please run `tpl-token gc` to clean up Aux accounts")?;
         }
         Ok(())
     }
@@ -248,8 +248,8 @@ pub(crate) struct CliTokenAccounts {
     pub(crate) token_is_some: bool,
 }
 
-impl QuietDisplay for CliTokenAccounts {}
-impl VerboseDisplay for CliTokenAccounts {
+itpl QuietDisplay for CliTokenAccounts {}
+itpl VerboseDisplay for CliTokenAccounts {
     fn write_str(&self, w: &mut dyn fmt::Write) -> fmt::Result {
         let mut gc_alert = false;
         if self.token_is_some {
@@ -321,13 +321,13 @@ impl VerboseDisplay for CliTokenAccounts {
         }
         if gc_alert {
             writeln!(w)?;
-            writeln!(w, "* Please run `spl-token gc` to clean up Aux accounts")?;
+            writeln!(w, "* Please run `tpl-token gc` to clean up Aux accounts")?;
         }
         Ok(())
     }
 }
 
-impl fmt::Display for CliTokenAccounts {
+itpl fmt::Display for CliTokenAccounts {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let mut gc_alert = false;
         if self.token_is_some {
@@ -393,7 +393,7 @@ impl fmt::Display for CliTokenAccounts {
         }
         if gc_alert {
             writeln!(f)?;
-            writeln!(f, "* Please run `spl-token gc` to clean up Aux accounts")?;
+            writeln!(f, "* Please run `tpl-token gc` to clean up Aux accounts")?;
         }
         Ok(())
     }

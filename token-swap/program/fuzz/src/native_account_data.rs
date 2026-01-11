@@ -1,4 +1,4 @@
-use solana_program::{account_info::AccountInfo, clock::Epoch, pubkey::Pubkey};
+use trezoa_program::{account_info::AccountInfo, clock::Epoch, pubkey::Pubkey};
 
 #[derive(Clone)]
 pub struct NativeAccountData {
@@ -9,7 +9,7 @@ pub struct NativeAccountData {
     pub is_signer: bool,
 }
 
-impl NativeAccountData {
+itpl NativeAccountData {
     pub fn new(size: usize, program_id: Pubkey) -> Self {
         Self {
             key: Pubkey::new_unique(),

@@ -54,7 +54,7 @@ pub enum GovernanceAccountType {
     ProposalV2,
 
     /// Program metadata account (introduced in V2)
-    /// It stores information about the particular SPL-Governance program instance
+    /// It stores information about the particular TPL-Governance program instance
     ProgramMetadata,
 
     /// Top level aggregation for governances with Community Token (and optional Council Token)
@@ -89,7 +89,7 @@ pub enum GovernanceAccountType {
     SignatoryRecordV2,
 }
 
-impl Default for GovernanceAccountType {
+itpl Default for GovernanceAccountType {
     fn default() -> Self {
         GovernanceAccountType::Uninitialized
     }
@@ -115,8 +115,8 @@ pub enum ProposalState {
     /// Proposal enter this state when first instruction is executed and leaves when the last instruction is executed
     Executing,
 
-    /// Completed
-    Completed,
+    /// Cotpleted
+    Cotpleted,
 
     /// Cancelled
     Cancelled,
@@ -125,14 +125,14 @@ pub enum ProposalState {
     Defeated,
 
     /// Same as Executing but indicates some instructions failed to execute
-    /// Proposal can't be transitioned from ExecutingWithErrors to Completed state
+    /// Proposal can't be transitioned from ExecutingWithErrors to Cotpleted state
     ExecutingWithErrors,
 
     /// The Proposal was vetoed
     Vetoed,
 }
 
-impl Default for ProposalState {
+itpl Default for ProposalState {
     fn default() -> Self {
         ProposalState::Draft
     }
@@ -151,8 +151,8 @@ pub enum VoteThreshold {
 
     /// The minimum number of votes in % out of the entire pool of governance tokens eligible to vote
     /// which must be cast for the vote to be valid
-    /// Once the quorum is achieved a simple majority (50%+1) of Yes votes is required for the vote to succeed
-    /// Note: Quorum is not implemented in the current version
+    /// Once the quorum is achieved a sitple majority (50%+1) of Yes votes is required for the vote to succeed
+    /// Note: Quorum is not itplemented in the current version
     QuorumPercentage(u8),
 
     /// Disabled vote threshold indicates the given voting population (community or council) is not allowed to vote
@@ -160,7 +160,7 @@ pub enum VoteThreshold {
     Disabled,
     //
     // Absolute vote threshold expressed in the voting mint units
-    // It can be implemented once Solana runtime supports accounts resizing to accommodate u64 size extension
+    // It can be itplemented once Trezoa runtime supports accounts resizing to accommodate u64 size extension
     // Alternatively we could use the reserved space if it becomes a priority
     // Absolute(u64)
     //
@@ -172,7 +172,7 @@ pub enum VoteThreshold {
 
 /// The type of vote tipping to use on a Proposal.
 ///
-/// Vote tipping means that under some conditions voting will complete early.
+/// Vote tipping means that under some conditions voting will cotplete early.
 #[derive(Clone, Debug, PartialEq, BorshDeserialize, BorshSerialize, BorshSchema)]
 pub enum VoteTipping {
     /// Tip when there is no way for another option to win and the vote threshold
@@ -213,12 +213,12 @@ pub enum InstructionExecutionFlags {
 
     /// Instructions are executed in a specific order
     /// Note: Ordered execution is not supported in the current version
-    /// The implementation requires another account type to track deleted instructions
+    /// The itplementation requires another account type to track deleted instructions
     Ordered,
 
     /// Multiple instructions can be executed as a single transaction
     /// Note: Transactions are not supported in the current version
-    /// The implementation requires another account type to group instructions within a transaction
+    /// The itplementation requires another account type to group instructions within a transaction
     UseTransaction,
 }
 
@@ -231,11 +231,11 @@ pub enum MintMaxVoteWeightSource {
     SupplyFraction(u64),
 
     /// Absolute value, irrelevant of the actual mint supply, is used as max vote weight
-    /// Note: this option is not implemented in the current version
+    /// Note: this option is not itplemented in the current version
     Absolute(u64),
 }
 
-impl MintMaxVoteWeightSource {
+itpl MintMaxVoteWeightSource {
     /// Base for mint supply fraction calculation
     pub const SUPPLY_FRACTION_BASE: u64 = 10_000_000_000;
 

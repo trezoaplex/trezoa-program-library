@@ -2,17 +2,17 @@ use std::borrow::Borrow;
 
 use borsh::BorshDeserialize;
 use cookies::{TokenAccountCookie, WalletCookie};
-use solana_program::{
+use trezoa_program::{
     borsh::try_from_slice_unchecked, clock::Clock, instruction::Instruction,
     program_error::ProgramError, program_pack::Pack, pubkey::Pubkey, rent::Rent,
     system_instruction, system_program, sysvar,
 };
-use solana_program_test::{ProgramTest, ProgramTestContext};
-use solana_sdk::{account::Account, signature::Keypair, signer::Signer, transaction::Transaction};
+use trezoa_program_test::{ProgramTest, ProgramTestContext};
+use trezoa_sdk::{account::Account, signature::Keypair, signer::Signer, transaction::Transaction};
 
 use bincode::deserialize;
 
-use spl_token::instruction::{set_authority, AuthorityType};
+use tpl_token::instruction::{set_authority, AuthorityType};
 use tools::clone_keypair;
 
 use crate::tools::map_transaction_error;
@@ -29,7 +29,7 @@ pub struct ProgramTestBench {
     pub next_id: u8,
 }
 
-impl ProgramTestBench {
+itpl ProgramTestBench {
     /// Create new bench given a ProgramTest instance populated with all of the
     /// desired programs.
     pub async fn start_new(program_test: ProgramTest) -> Self {
@@ -120,18 +120,18 @@ impl ProgramTestBench {
         mint_authority: &Pubkey,
         freeze_authority: Option<&Pubkey>,
     ) {
-        let mint_rent = self.rent.minimum_balance(spl_token::state::Mint::LEN);
+        let mint_rent = self.rent.minimum_balance(tpl_token::state::Mint::LEN);
 
         let instructions = [
             system_instruction::create_account(
                 &self.context.payer.pubkey(),
                 &mint_keypair.pubkey(),
                 mint_rent,
-                spl_token::state::Mint::LEN as u64,
-                &spl_token::id(),
+                tpl_token::state::Mint::LEN as u64,
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 &mint_keypair.pubkey(),
                 mint_authority,
                 freeze_authority,
@@ -145,8 +145,8 @@ impl ProgramTestBench {
             .unwrap();
     }
 
-    /// Sets spl-token program account (Mint or TokenAccount) authority
-    pub async fn set_spl_token_account_authority(
+    /// Sets tpl-token program account (Mint or TokenAccount) authority
+    pub async fn set_tpl_token_account_authority(
         &mut self,
         account: &Pubkey,
         account_authority: &Keypair,
@@ -154,7 +154,7 @@ impl ProgramTestBench {
         authority_type: AuthorityType,
     ) {
         let set_authority_ix = set_authority(
-            &spl_token::id(),
+            &tpl_token::id(),
             account,
             new_authority,
             authority_type,
@@ -179,13 +179,13 @@ impl ProgramTestBench {
             &self.context.payer.pubkey(),
             &token_account_keypair.pubkey(),
             self.rent
-                .minimum_balance(spl_token::state::Account::get_packed_len()),
-            spl_token::state::Account::get_packed_len() as u64,
-            &spl_token::id(),
+                .minimum_balance(tpl_token::state::Account::get_packed_len()),
+            tpl_token::state::Account::get_packed_len() as u64,
+            &tpl_token::id(),
         );
 
-        let initialize_account_instruction = spl_token::instruction::initialize_account(
-            &spl_token::id(),
+        let initialize_account_instruction = tpl_token::instruction::initialize_account(
+            &tpl_token::id(),
             &token_account_keypair.pubkey(),
             token_mint,
             owner,
@@ -241,8 +241,8 @@ impl ProgramTestBench {
         token_account: &Pubkey,
         amount: u64,
     ) {
-        let mint_instruction = spl_token::instruction::mint_to(
-            &spl_token::id(),
+        let mint_instruction = tpl_token::instruction::mint_to(
+            &tpl_token::id(),
             token_mint,
             token_account,
             &token_mint_authority.pubkey(),
@@ -270,21 +270,21 @@ impl ProgramTestBench {
             &self.context.payer.pubkey(),
             &token_account_keypair.pubkey(),
             self.rent
-                .minimum_balance(spl_token::state::Account::get_packed_len()),
-            spl_token::state::Account::get_packed_len() as u64,
-            &spl_token::id(),
+                .minimum_balance(tpl_token::state::Account::get_packed_len()),
+            tpl_token::state::Account::get_packed_len() as u64,
+            &tpl_token::id(),
         );
 
-        let initialize_account_instruction = spl_token::instruction::initialize_account(
-            &spl_token::id(),
+        let initialize_account_instruction = tpl_token::instruction::initialize_account(
+            &tpl_token::id(),
             &token_account_keypair.pubkey(),
             token_mint,
             &owner.pubkey(),
         )
         .unwrap();
 
-        let mint_instruction = spl_token::instruction::mint_to(
-            &spl_token::id(),
+        let mint_instruction = tpl_token::instruction::mint_to(
+            &tpl_token::id(),
             token_mint,
             &token_account_keypair.pubkey(),
             &token_mint_authority.pubkey(),
@@ -293,8 +293,8 @@ impl ProgramTestBench {
         )
         .unwrap();
 
-        let approve_instruction = spl_token::instruction::approve(
-            &spl_token::id(),
+        let approve_instruction = tpl_token::instruction::approve(
+            &tpl_token::id(),
             &token_account_keypair.pubkey(),
             transfer_authority,
             &owner.pubkey(),

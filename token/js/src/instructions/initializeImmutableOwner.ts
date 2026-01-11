@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { AccountMeta, PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { AccountMeta, PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import {
     TokenInvalidInstructionDataError,
     TokenInvalidInstructionKeysError,
@@ -22,7 +22,7 @@ export const initializeImmutableOwnerInstructionData = struct<InitializeImmutabl
  * Construct an InitializeImmutableOwner instruction
  *
  * @param account           Immutable Owner Account
- * @param programId         SPL Token program account
+ * @param programId         TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -58,7 +58,7 @@ export interface DecodedInitializeImmutableOwnerInstruction {
  * Decode an InitializeImmutableOwner instruction and validate it
  *
  * @param instruction InitializeImmutableOwner instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

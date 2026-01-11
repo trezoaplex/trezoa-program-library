@@ -1,12 +1,12 @@
 use {
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         msg,
         program::{invoke, invoke_signed},
         pubkey::Pubkey,
     },
-    spl_token::instruction::{
+    tpl_token::instruction::{
         approve_checked, burn, initialize_account, initialize_mint, mint_to, set_authority,
         transfer, AuthorityType,
     },
@@ -177,7 +177,7 @@ pub fn spl_mint_to<'a>(
     Ok(())
 }
 
-pub fn spl_token_transfer<'a>(
+pub fn tpl_token_transfer<'a>(
     token_program: &AccountInfo<'a>,
     source: &AccountInfo<'a>,
     destination: &AccountInfo<'a>,
@@ -206,7 +206,7 @@ pub fn spl_token_transfer<'a>(
     Ok(())
 }
 
-pub fn spl_token_transfer_signed<'a>(
+pub fn tpl_token_transfer_signed<'a>(
     token_program: &AccountInfo<'a>,
     source: &AccountInfo<'a>,
     destination: &AccountInfo<'a>,

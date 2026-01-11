@@ -1,11 +1,11 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program::{
+use trezoa_program::{
     instruction::{AccountMeta, Instruction, InstructionError},
     pubkey::Pubkey,
 };
-use solana_program_test::*;
-use solana_sdk::{
+use trezoa_program_test::*;
+use trezoa_sdk::{
     signature::{Keypair, Signer},
     transaction::{Transaction, TransactionError},
 };
@@ -23,7 +23,7 @@ async fn test_memo_signing() {
     let keypairs = vec![Keypair::new(), Keypair::new(), Keypair::new()];
     let pubkeys: Vec<Pubkey> = keypairs.iter().map(|keypair| keypair.pubkey()).collect();
 
-    // Test complete signing
+    // Test cotplete signing
     let signer_key_refs: Vec<&Pubkey> = pubkeys.iter().collect();
     let mut transaction =
         Transaction::new_with_payer(&[build_memo(memo, &signer_key_refs)], Some(&payer.pubkey()));
@@ -141,11 +141,11 @@ async fn test_memo_compute_limits() {
         .await
         .unwrap_err()
         .unwrap();
-    let failed_to_complete =
-        TransactionError::InstructionError(0, InstructionError::ProgramFailedToComplete);
+    let failed_to_cotplete =
+        TransactionError::InstructionError(0, InstructionError::ProgramFailedToCotplete);
     let computational_budget_exceeded =
         TransactionError::InstructionError(0, InstructionError::ComputationalBudgetExceeded);
-    assert!(err == failed_to_complete || err == computational_budget_exceeded);
+    assert!(err == failed_to_cotplete || err == computational_budget_exceeded);
 
     let mut memo = vec![];
     for _ in 0..100 {
@@ -166,7 +166,7 @@ async fn test_memo_compute_limits() {
         .await
         .unwrap_err()
         .unwrap();
-    assert!(err == failed_to_complete || err == computational_budget_exceeded);
+    assert!(err == failed_to_cotplete || err == computational_budget_exceeded);
 
     // Test num signers with 32-byte memo
     let memo = Pubkey::new_unique().to_bytes();
@@ -202,5 +202,5 @@ async fn test_memo_compute_limits() {
         .await
         .unwrap_err()
         .unwrap();
-    assert!(err == failed_to_complete || err == computational_budget_exceeded);
+    assert!(err == failed_to_cotplete || err == computational_budget_exceeded);
 }

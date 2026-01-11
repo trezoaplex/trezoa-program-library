@@ -1,6 +1,6 @@
 //! Initialize a new user for a Saber farm instruction
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     entrypoint::ProgramResult,
     hash::Hasher,
@@ -21,7 +21,7 @@ pub fn user_init(accounts: &[AccountInfo]) -> ProgramResult {
         user_account,
         farm_program_id,
         lp_token_mint,
-        _spl_token_id,
+        _tpl_token_id,
         _system_program,
         miner,
         miner_vault,
@@ -62,7 +62,7 @@ pub fn user_init(accounts: &[AccountInfo]) -> ProgramResult {
             AccountMeta::new_readonly(*user_account.key, true),
             AccountMeta::new(*lp_token_mint.key, false),
             AccountMeta::new(*miner_vault.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
         ];
 
         let instruction = Instruction {
@@ -76,6 +76,6 @@ pub fn user_init(accounts: &[AccountInfo]) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::UserInit complete");
+    msg!("AmmInstruction::UserInit cotplete");
     Ok(())
 }

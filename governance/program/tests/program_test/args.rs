@@ -1,4 +1,4 @@
-use solana_program::pubkey::Pubkey;
+use trezoa_program::pubkey::Pubkey;
 use spl_governance::state::{enums::MintMaxVoteWeightSource, realm::RealmConfigArgs};
 
 #[derive(Clone, Debug, PartialEq)]
@@ -8,7 +8,7 @@ pub struct SetRealmConfigArgs {
     pub max_community_voter_weight_addin: Option<Pubkey>,
 }
 
-impl Default for SetRealmConfigArgs {
+itpl Default for SetRealmConfigArgs {
     fn default() -> Self {
         let realm_config_args = RealmConfigArgs {
             use_council_mint: true,

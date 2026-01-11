@@ -1,4 +1,4 @@
-import { Keypair, PublicKey } from '@solana/web3.js';
+import { Keypair, PublicKey } from '@trezoa/web3.js';
 import chai, { expect } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import {
@@ -20,7 +20,7 @@ import {
 
 chai.use(chaiAsPromised);
 
-describe('spl-token instructions', () => {
+describe('tpl-token instructions', () => {
     it('TransferChecked', () => {
         const ix = createTransferCheckedInstruction(
             Keypair.generate().publicKey,
@@ -67,7 +67,7 @@ describe('spl-token instructions', () => {
     });
 });
 
-describe('spl-token-2022 instructions', () => {
+describe('tpl-token-2022 instructions', () => {
     it('TransferChecked', () => {
         const ix = createTransferCheckedInstruction(
             Keypair.generate().publicKey,

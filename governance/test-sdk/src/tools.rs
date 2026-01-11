@@ -1,9 +1,9 @@
 use std::convert::TryFrom;
 
-use solana_program::{instruction::InstructionError, program_error::ProgramError};
-use solana_sdk::{signature::Keypair, transaction::TransactionError, transport::TransportError};
+use trezoa_program::{instruction::InstructionError, program_error::ProgramError};
+use trezoa_sdk::{signature::Keypair, transaction::TransactionError, transport::TransportError};
 
-/// TODO: Add to Solana SDK
+/// TODO: Add to Trezoa SDK
 /// Instruction errors not mapped in the sdk
 pub enum ProgramInstructionError {
     /// Incorrect authority provided
@@ -13,7 +13,7 @@ pub enum ProgramInstructionError {
     PrivilegeEscalation,
 }
 
-impl From<ProgramInstructionError> for ProgramError {
+itpl From<ProgramInstructionError> for ProgramError {
     fn from(e: ProgramInstructionError) -> Self {
         ProgramError::Custom(e as u32)
     }

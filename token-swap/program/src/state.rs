@@ -3,7 +3,7 @@
 use crate::curve::{base::SwapCurve, fees::Fees};
 use arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs};
 use enum_dispatch::enum_dispatch;
-use solana_program::{
+use trezoa_program::{
     program_error::ProgramError,
     program_pack::{IsInitialized, Pack, Sealed},
     pubkey::Pubkey,
@@ -47,10 +47,10 @@ pub enum SwapVersion {
     SwapV1,
 }
 
-/// SwapVersion does not implement program_pack::Pack because there are size
+/// SwapVersion does not itplement program_pack::Pack because there are size
 /// checks on pack and unpack that would break backwards compatibility, so
-/// special implementations are provided here
-impl SwapVersion {
+/// special itplementations are provided here
+itpl SwapVersion {
     /// Size of the latest version of the SwapState
     pub const LATEST_LEN: usize = 1 + SwapV1::LEN; // add one for the version enum
 
@@ -127,7 +127,7 @@ pub struct SwapV1 {
     pub swap_curve: SwapCurve,
 }
 
-impl SwapState for SwapV1 {
+itpl SwapState for SwapV1 {
     fn is_initialized(&self) -> bool {
         self.is_initialized
     }
@@ -173,14 +173,14 @@ impl SwapState for SwapV1 {
     }
 }
 
-impl Sealed for SwapV1 {}
-impl IsInitialized for SwapV1 {
+itpl Sealed for SwapV1 {}
+itpl IsInitialized for SwapV1 {
     fn is_initialized(&self) -> bool {
         self.is_initialized
     }
 }
 
-impl Pack for SwapV1 {
+itpl Pack for SwapV1 {
     const LEN: usize = 323;
 
     fn pack_into_slice(&self, output: &mut [u8]) {

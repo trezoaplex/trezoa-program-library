@@ -1,10 +1,10 @@
 #![cfg(feature = "test-bpf")]
 mod program_test;
 
-use solana_program_test::*;
+use trezoa_program_test::*;
 
 use program_test::*;
-use solana_sdk::signature::Keypair;
+use trezoa_sdk::signature::Keypair;
 use spl_governance::{error::GovernanceError, state::enums::VoteThreshold};
 use spl_governance_tools::error::GovernanceToolsError;
 
@@ -214,7 +214,7 @@ async fn test_create_governance_using_realm_authority() {
 
     // Act
     let governance_cookie = governance_test
-        .with_governance_impl(
+        .with_governance_itpl(
             &realm_cookie,
             &governed_account_cookie,
             None,
@@ -247,7 +247,7 @@ async fn test_create_governance_using_realm_authority_with_authority_must_sign_e
 
     // Act
     let err = governance_test
-        .with_governance_impl(
+        .with_governance_itpl(
             &realm_cookie,
             &governed_account_cookie,
             None,
@@ -282,7 +282,7 @@ async fn test_create_governance_using_realm_authority_with_wrong_authority_sign_
 
     // Act
     let err = governance_test
-        .with_governance_impl(
+        .with_governance_itpl(
             &realm_cookie,
             &governed_account_cookie,
             Some(&token_owner_record_cookie.address),

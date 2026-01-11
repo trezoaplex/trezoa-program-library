@@ -1,6 +1,6 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { u64 } from '@solana/buffer-layout-utils';
-import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { u64 } from '@trezoa/buffer-layout-utils';
+import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -28,7 +28,7 @@ export const approveInstructionData = struct<ApproveInstructionData>([u8('instru
  * @param owner        Owner of the account
  * @param amount       Maximum number of tokens the delegate may transfer
  * @param multiSigners Signing accounts if `owner` is a multisig
- * @param programId    SPL Token program account
+ * @param programId    TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -80,7 +80,7 @@ export interface DecodedApproveInstruction {
  * Decode an Approve instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

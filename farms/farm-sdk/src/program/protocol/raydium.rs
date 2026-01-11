@@ -11,7 +11,7 @@ use {
         program::account,
     },
     arrayref::{array_ref, array_refs},
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction},
@@ -23,23 +23,23 @@ use {
 };
 
 pub mod raydium_v2 {
-    solana_program::declare_id!("RVKd61ztZW9GUwhRbbLoYVRE5Xf1B2tVscKqwZqXgEr");
+    trezoa_program::declare_id!("RVKd61ztZW9GUwhRbbLoYVRE5Xf1B2tVscKqwZqXgEr");
 }
 pub mod raydium_v3 {
-    solana_program::declare_id!("27haf8L6oxUeXrHrgEgsexjSY5hbVUWEmvv9Nyxg8vQv");
+    trezoa_program::declare_id!("27haf8L6oxUeXrHrgEgsexjSY5hbVUWEmvv9Nyxg8vQv");
 }
 pub mod raydium_v4 {
-    solana_program::declare_id!("675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8");
+    trezoa_program::declare_id!("675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8");
 }
 
 pub mod raydium_stake {
-    solana_program::declare_id!("EhhTKczWMGQt46ynNeRX1WfeagwwJd7ufHvCDjRxjo5Q");
+    trezoa_program::declare_id!("EhhTKczWMGQt46ynNeRX1WfeagwwJd7ufHvCDjRxjo5Q");
 }
 pub mod raydium_stake_v4 {
-    solana_program::declare_id!("CBuCnLe26faBpcBP2fktp4rp8abpcAnTWft6ZrP5Q4T");
+    trezoa_program::declare_id!("CBuCnLe26faBpcBP2fktp4rp8abpcAnTWft6ZrP5Q4T");
 }
 pub mod raydium_stake_v5 {
-    solana_program::declare_id!("9KEPoZmtHUrBbhWN1v1KWLMkkvwY6WLtAVUCPRtRjP4z");
+    trezoa_program::declare_id!("9KEPoZmtHUrBbhWN1v1KWLMkkvwY6WLtAVUCPRtRjP4z");
 }
 
 pub const RAYDIUM_FEE: f64 = 0.0025;
@@ -63,7 +63,7 @@ pub struct RaydiumUserStakeInfoV4 {
     pub reward_debt_b: u64,
 }
 
-impl RaydiumUserStakeInfo {
+itpl RaydiumUserStakeInfo {
     pub const LEN: usize = 88;
 
     pub fn get_size(&self) -> usize {
@@ -88,7 +88,7 @@ impl RaydiumUserStakeInfo {
     }
 }
 
-impl RaydiumUserStakeInfoV4 {
+itpl RaydiumUserStakeInfoV4 {
     pub const LEN: usize = 96;
 
     pub fn get_size(&self) -> usize {
@@ -167,7 +167,7 @@ pub struct AmmInfoV4 {
     pub pnl_owner: Pubkey,
 }
 
-impl AmmInfoV4 {
+itpl AmmInfoV4 {
     pub const LEN: usize = 752;
 
     pub fn get_size(&self) -> usize {
@@ -536,14 +536,14 @@ pub fn add_liquidity(
     max_coin_token_amount: u64,
     max_pc_token_amount: u64,
 ) -> ProgramResult {
-    if let [user_account, user_token_a_account, user_token_b_account, user_lp_token_account, pool_program_id, pool_coin_token_account, pool_pc_token_account, lp_token_mint, spl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market] =
+    if let [user_account, user_token_a_account, user_token_b_account, user_lp_token_account, pool_program_id, pool_coin_token_account, pool_pc_token_account, lp_token_mint, tpl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market] =
         accounts
     {
         if !check_pool_program_id(pool_program_id.key) {
             return Err(ProgramError::IncorrectProgramId);
         }
         let raydium_accounts = vec![
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
             AccountMeta::new(*amm_id.key, false),
             AccountMeta::new_readonly(*amm_authority.key, false),
             AccountMeta::new_readonly(*amm_open_orders.key, false),
@@ -581,14 +581,14 @@ pub fn add_liquidity_with_seeds(
     max_coin_token_amount: u64,
     max_pc_token_amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_coin_token_account, pool_pc_token_account, lp_token_mint, spl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market] =
+    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_coin_token_account, pool_pc_token_account, lp_token_mint, tpl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market] =
         accounts
     {
         if !check_pool_program_id(pool_program_id.key) {
             return Err(ProgramError::IncorrectProgramId);
         }
         let raydium_accounts = vec![
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
             AccountMeta::new(*amm_id.key, false),
             AccountMeta::new_readonly(*amm_authority.key, false),
             AccountMeta::new_readonly(*amm_open_orders.key, false),
@@ -626,14 +626,14 @@ pub fn remove_liquidity_with_seeds(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_withdraw_queue, pool_temp_lp_token_account, pool_coin_token_account, pool_pc_token_account, lp_token_mint, spl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market, serum_program_id, serum_coin_vault_account, serum_pc_vault_account, serum_vault_signer] =
+    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_withdraw_queue, pool_temp_lp_token_account, pool_coin_token_account, pool_pc_token_account, lp_token_mint, tpl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market, serum_program_id, serum_coin_vault_account, serum_pc_vault_account, serum_vault_signer] =
         accounts
     {
         if !check_pool_program_id(pool_program_id.key) {
             return Err(ProgramError::IncorrectProgramId);
         }
         let raydium_accounts = vec![
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
             AccountMeta::new(*amm_id.key, false),
             AccountMeta::new_readonly(*amm_authority.key, false),
             AccountMeta::new(*amm_open_orders.key, false),
@@ -679,7 +679,7 @@ pub fn stake_with_seeds(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, stake_info_account, lp_token_custody_account, token_a_custody_account, token_b_custody_account, pool_program_id, farm_lp_token_account, farm_reward_token_a_account, farm_reward_token_b_account, clock_id, spl_token_id, farm_id, farm_authority] =
+    if let [authority_account, stake_info_account, lp_token_custody_account, token_a_custody_account, token_b_custody_account, pool_program_id, farm_lp_token_account, farm_reward_token_a_account, farm_reward_token_b_account, clock_id, tpl_token_id, farm_id, farm_authority] =
         accounts
     {
         if !check_stake_program_id(pool_program_id.key) {
@@ -695,7 +695,7 @@ pub fn stake_with_seeds(
             AccountMeta::new(*token_a_custody_account.key, false),
             AccountMeta::new(*farm_reward_token_a_account.key, false),
             AccountMeta::new_readonly(*clock_id.key, false),
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
         ];
         if *farm_reward_token_b_account.key != zero::id() {
             raydium_accounts.push(AccountMeta::new(*token_b_custody_account.key, false));
@@ -724,14 +724,14 @@ pub fn swap_with_seeds(
     amount_in: u64,
     min_amount_out: u64,
 ) -> ProgramResult {
-    if let [authority_account, token_a_custody_account, token_b_custody_account, pool_program_id, pool_coin_token_account, pool_pc_token_account, spl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market, serum_program_id, serum_bids, serum_asks, serum_event_queue, serum_coin_vault_account, serum_pc_vault_account, serum_vault_signer] =
+    if let [authority_account, token_a_custody_account, token_b_custody_account, pool_program_id, pool_coin_token_account, pool_pc_token_account, tpl_token_id, amm_id, amm_authority, amm_open_orders, amm_target, serum_market, serum_program_id, serum_bids, serum_asks, serum_event_queue, serum_coin_vault_account, serum_pc_vault_account, serum_vault_signer] =
         accounts
     {
         if !check_pool_program_id(pool_program_id.key) {
             return Err(ProgramError::IncorrectProgramId);
         }
         let raydium_accounts = vec![
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
             AccountMeta::new(*amm_id.key, false),
             AccountMeta::new_readonly(*amm_authority.key, false),
             AccountMeta::new(*amm_open_orders.key, false),
@@ -773,7 +773,7 @@ pub fn unstake_with_seeds(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, stake_info_account, lp_token_custody_account, token_a_custody_account, token_b_custody_account, pool_program_id, farm_lp_token_account, farm_reward_token_a_account, farm_reward_token_b_account, clock_id, spl_token_id, farm_id, farm_authority] =
+    if let [authority_account, stake_info_account, lp_token_custody_account, token_a_custody_account, token_b_custody_account, pool_program_id, farm_lp_token_account, farm_reward_token_a_account, farm_reward_token_b_account, clock_id, tpl_token_id, farm_id, farm_authority] =
         accounts
     {
         if !check_stake_program_id(pool_program_id.key) {
@@ -789,7 +789,7 @@ pub fn unstake_with_seeds(
             AccountMeta::new(*token_a_custody_account.key, false),
             AccountMeta::new(*farm_reward_token_a_account.key, false),
             AccountMeta::new_readonly(*clock_id.key, false),
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
         ];
         if *farm_reward_token_b_account.key != zero::id() {
             raydium_accounts.push(AccountMeta::new(*token_b_custody_account.key, false));

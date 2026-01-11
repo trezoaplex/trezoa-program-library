@@ -1,6 +1,6 @@
 //! RealmConfig account
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, program_error::ProgramError, program_pack::IsInitialized,
     pubkey::Pubkey,
 };
@@ -24,28 +24,28 @@ pub struct RealmConfigAccount {
     pub community_voter_weight_addin: Option<Pubkey>,
 
     /// Addin providing max vote weight for community token
-    /// Note: This field is not implemented in the current version
+    /// Note: This field is not itplemented in the current version
     pub max_community_voter_weight_addin: Option<Pubkey>,
 
     /// Addin providing voter weights for council token
-    /// Note: This field is not implemented in the current version
+    /// Note: This field is not itplemented in the current version
     pub council_voter_weight_addin: Option<Pubkey>,
 
     /// Addin providing max vote weight for council token
-    /// Note: This field is not implemented in the current version
+    /// Note: This field is not itplemented in the current version
     pub council_max_vote_weight_addin: Option<Pubkey>,
 
     /// Reserved
     pub reserved: [u8; 128],
 }
 
-impl AccountMaxSize for RealmConfigAccount {
+itpl AccountMaxSize for RealmConfigAccount {
     fn get_max_size(&self) -> Option<usize> {
         Some(1 + 32 + 33 * 4 + 128)
     }
 }
 
-impl IsInitialized for RealmConfigAccount {
+itpl IsInitialized for RealmConfigAccount {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::RealmConfig
     }

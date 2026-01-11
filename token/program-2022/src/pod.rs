@@ -1,7 +1,7 @@
-//! Solana program utilities for Plain Old Data types
+//! Trezoa program utilities for Plain Old Data types
 use {
     bytemuck::{Pod, Zeroable},
-    solana_program::{program_error::ProgramError, program_option::COption, pubkey::Pubkey},
+    trezoa_program::{program_error::ProgramError, program_option::COption, pubkey::Pubkey},
     std::convert::TryFrom,
 };
 
@@ -10,7 +10,7 @@ use {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct OptionalNonZeroPubkey(Pubkey);
-impl TryFrom<Option<Pubkey>> for OptionalNonZeroPubkey {
+itpl TryFrom<Option<Pubkey>> for OptionalNonZeroPubkey {
     type Error = ProgramError;
     fn try_from(p: Option<Pubkey>) -> Result<Self, Self::Error> {
         match p {
@@ -25,7 +25,7 @@ impl TryFrom<Option<Pubkey>> for OptionalNonZeroPubkey {
         }
     }
 }
-impl TryFrom<COption<Pubkey>> for OptionalNonZeroPubkey {
+itpl TryFrom<COption<Pubkey>> for OptionalNonZeroPubkey {
     type Error = ProgramError;
     fn try_from(p: COption<Pubkey>) -> Result<Self, Self::Error> {
         match p {
@@ -40,7 +40,7 @@ impl TryFrom<COption<Pubkey>> for OptionalNonZeroPubkey {
         }
     }
 }
-impl From<OptionalNonZeroPubkey> for Option<Pubkey> {
+itpl From<OptionalNonZeroPubkey> for Option<Pubkey> {
     fn from(p: OptionalNonZeroPubkey) -> Self {
         if p.0 == Pubkey::default() {
             None
@@ -49,7 +49,7 @@ impl From<OptionalNonZeroPubkey> for Option<Pubkey> {
         }
     }
 }
-impl From<OptionalNonZeroPubkey> for COption<Pubkey> {
+itpl From<OptionalNonZeroPubkey> for COption<Pubkey> {
     fn from(p: OptionalNonZeroPubkey) -> Self {
         if p.0 == Pubkey::default() {
             COption::None
@@ -63,35 +63,35 @@ impl From<OptionalNonZeroPubkey> for COption<Pubkey> {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct PodBool(u8);
-impl From<bool> for PodBool {
+itpl From<bool> for PodBool {
     fn from(b: bool) -> Self {
         Self(if b { 1 } else { 0 })
     }
 }
-impl From<&PodBool> for bool {
+itpl From<&PodBool> for bool {
     fn from(b: &PodBool) -> Self {
         b.0 != 0
     }
 }
 
-impl From<PodBool> for bool {
+itpl From<PodBool> for bool {
     fn from(b: PodBool) -> Self {
         b.0 != 0
     }
 }
 
-/// Simple macro for implementing conversion functions between Pod* ints and standard ints.
+/// Sitple macro for itplementing conversion functions between Pod* ints and standard ints.
 ///
 /// The standard int types can cause alignment issues when placed in a `Pod`,
 /// so these replacements are usable in all `Pod`s.
-macro_rules! impl_int_conversion {
+macro_rules! itpl_int_conversion {
     ($P:ty, $I:ty) => {
-        impl From<$I> for $P {
+        itpl From<$I> for $P {
             fn from(n: $I) -> Self {
                 Self(n.to_le_bytes())
             }
         }
-        impl From<$P> for $I {
+        itpl From<$P> for $I {
             fn from(pod: $P) -> Self {
                 Self::from_le_bytes(pod.0)
             }
@@ -103,25 +103,25 @@ macro_rules! impl_int_conversion {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct PodU16([u8; 2]);
-impl_int_conversion!(PodU16, u16);
+itpl_int_conversion!(PodU16, u16);
 
 /// `i16` type that can be used in `Pod`s
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct PodI16([u8; 2]);
-impl_int_conversion!(PodI16, i16);
+itpl_int_conversion!(PodI16, i16);
 
 /// `u64` type that can be used in `Pod`s
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct PodU64([u8; 8]);
-impl_int_conversion!(PodU64, u64);
+itpl_int_conversion!(PodU64, u64);
 
 /// `i64` type that can be used in `Pod`s
 #[derive(Clone, Copy, Debug, Default, PartialEq, Pod, Zeroable)]
 #[repr(transparent)]
 pub struct PodI64([u8; 8]);
-impl_int_conversion!(PodI64, i64);
+itpl_int_conversion!(PodI64, i64);
 
 /// On-chain size of a `Pod` type
 pub fn pod_get_packed_len<T: Pod>() -> usize {

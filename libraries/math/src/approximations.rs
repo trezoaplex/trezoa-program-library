@@ -11,7 +11,7 @@ use {
 ///
 /// <https://github.com/derekdreery/integer-sqrt-rs>
 ///
-/// The algorithm is based on the implementation in:
+/// The algorithm is based on the itplementation in:
 ///
 /// <https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_(base_2)>
 pub fn sqrt<T: PrimInt + CheckedShl + CheckedShr>(radicand: T) -> Option<T> {
@@ -49,7 +49,7 @@ pub fn sqrt<T: PrimInt + CheckedShl + CheckedShr>(radicand: T) -> Option<T> {
 ///
 /// <https://www.hrpub.org/download/20140305/MS7-13401470.pdf>
 ///
-/// The algorithm is based on the implementation in the paper above.
+/// The algorithm is based on the itplementation in the paper above.
 #[inline(never)]
 pub fn f32_normal_cdf(argument: f32) -> f32 {
     const PI: f32 = std::f32::consts::PI;

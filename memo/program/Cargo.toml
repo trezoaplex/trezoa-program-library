@@ -1,9 +1,9 @@
 [package]
 name = "spl-memo"
 version = "3.0.1"
-description = "Solana Program Library Memo"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Memo"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 
@@ -12,11 +12,11 @@ no-entrypoint = []
 test-bpf = []
 
 [dependencies]
-solana-program = "1.10.29"
+trezoa-program = "1.10.29"
 
 [dev-dependencies]
-solana-program-test = "1.10.29"
-solana-sdk = "1.10.29"
+trezoa-program-test = "1.10.29"
+trezoa-sdk = "1.10.29"
 
 [lib]
 crate-type = ["cdylib", "lib"]

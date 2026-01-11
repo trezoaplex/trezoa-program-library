@@ -1,7 +1,7 @@
-//! General purpose SPL token utility functions
+//! General purpose TPL token utility functions
 
 use arrayref::array_ref;
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     entrypoint::ProgramResult,
     msg,
@@ -13,16 +13,16 @@ use solana_program::{
     rent::Rent,
     system_instruction,
 };
-use spl_token::{
+use tpl_token::{
     instruction::{set_authority, AuthorityType},
     state::{Account, Mint},
 };
 
 use crate::{error::GovernanceError, tools::pack::unpack_coption_pubkey};
 
-/// Creates and initializes SPL token account with PDA using the provided PDA seeds
+/// Creates and initializes TPL token account with PDA using the provided PDA seeds
 #[allow(clippy::too_many_arguments)]
-pub fn create_spl_token_account_signed<'a>(
+pub fn create_tpl_token_account_signed<'a>(
     payer_info: &AccountInfo<'a>,
     token_account_info: &AccountInfo<'a>,
     token_account_address_seeds: &[&[u8]],
@@ -30,16 +30,16 @@ pub fn create_spl_token_account_signed<'a>(
     token_account_owner_info: &AccountInfo<'a>,
     program_id: &Pubkey,
     system_info: &AccountInfo<'a>,
-    spl_token_info: &AccountInfo<'a>,
+    tpl_token_info: &AccountInfo<'a>,
     rent_sysvar_info: &AccountInfo<'a>,
     rent: &Rent,
 ) -> Result<(), ProgramError> {
     let create_account_instruction = system_instruction::create_account(
         payer_info.key,
         token_account_info.key,
-        1.max(rent.minimum_balance(spl_token::state::Account::get_packed_len())),
-        spl_token::state::Account::get_packed_len() as u64,
-        &spl_token::id(),
+        1.max(rent.minimum_balance(tpl_token::state::Account::get_packed_len())),
+        tpl_token::state::Account::get_packed_len() as u64,
+        &tpl_token::id(),
     );
 
     let (account_address, bump_seed) =
@@ -47,7 +47,7 @@ pub fn create_spl_token_account_signed<'a>(
 
     if account_address != *token_account_info.key {
         msg!(
-            "Create SPL Token Account with PDA: {:?} was requested while PDA: {:?} was expected",
+            "Create TPL Token Account with PDA: {:?} was requested while PDA: {:?} was expected",
             token_account_info.key,
             account_address
         );
@@ -68,8 +68,8 @@ pub fn create_spl_token_account_signed<'a>(
         &[&signers_seeds[..]],
     )?;
 
-    let initialize_account_instruction = spl_token::instruction::initialize_account(
-        &spl_token::id(),
+    let initialize_account_instruction = tpl_token::instruction::initialize_account(
+        &tpl_token::id(),
         token_account_info.key,
         token_mint_info.key,
         token_account_owner_info.key,
@@ -82,7 +82,7 @@ pub fn create_spl_token_account_signed<'a>(
             token_account_info.clone(),
             token_account_owner_info.clone(),
             token_mint_info.clone(),
-            spl_token_info.clone(),
+            tpl_token_info.clone(),
             rent_sysvar_info.clone(),
         ],
     )?;
@@ -90,16 +90,16 @@ pub fn create_spl_token_account_signed<'a>(
     Ok(())
 }
 
-/// Transfers SPL Tokens
-pub fn transfer_spl_tokens<'a>(
+/// Transfers TPL Tokens
+pub fn transfer_tpl_tokens<'a>(
     source_info: &AccountInfo<'a>,
     destination_info: &AccountInfo<'a>,
     authority_info: &AccountInfo<'a>,
     amount: u64,
-    spl_token_info: &AccountInfo<'a>,
+    tpl_token_info: &AccountInfo<'a>,
 ) -> ProgramResult {
-    let transfer_instruction = spl_token::instruction::transfer(
-        &spl_token::id(),
+    let transfer_instruction = tpl_token::instruction::transfer(
+        &tpl_token::id(),
         source_info.key,
         destination_info.key,
         authority_info.key,
@@ -111,7 +111,7 @@ pub fn transfer_spl_tokens<'a>(
     invoke(
         &transfer_instruction,
         &[
-            spl_token_info.clone(),
+            tpl_token_info.clone(),
             authority_info.clone(),
             source_info.clone(),
             destination_info.clone(),
@@ -121,29 +121,29 @@ pub fn transfer_spl_tokens<'a>(
     Ok(())
 }
 
-/// Transfers SPL Tokens from a token account owned by the provided PDA authority with seeds
-pub fn transfer_spl_tokens_signed<'a>(
+/// Transfers TPL Tokens from a token account owned by the provided PDA authority with seeds
+pub fn transfer_tpl_tokens_signed<'a>(
     source_info: &AccountInfo<'a>,
     destination_info: &AccountInfo<'a>,
     authority_info: &AccountInfo<'a>,
     authority_seeds: &[&[u8]],
     program_id: &Pubkey,
     amount: u64,
-    spl_token_info: &AccountInfo<'a>,
+    tpl_token_info: &AccountInfo<'a>,
 ) -> ProgramResult {
     let (authority_address, bump_seed) = Pubkey::find_program_address(authority_seeds, program_id);
 
     if authority_address != *authority_info.key {
         msg!(
-                "Transfer SPL Token with Authority PDA: {:?} was requested while PDA: {:?} was expected",
+                "Transfer TPL Token with Authority PDA: {:?} was requested while PDA: {:?} was expected",
                 authority_info.key,
                 authority_address
             );
         return Err(ProgramError::InvalidSeeds);
     }
 
-    let transfer_instruction = spl_token::instruction::transfer(
-        &spl_token::id(),
+    let transfer_instruction = tpl_token::instruction::transfer(
+        &tpl_token::id(),
         source_info.key,
         destination_info.key,
         authority_info.key,
@@ -159,7 +159,7 @@ pub fn transfer_spl_tokens_signed<'a>(
     invoke_signed(
         &transfer_instruction,
         &[
-            spl_token_info.clone(),
+            tpl_token_info.clone(),
             authority_info.clone(),
             source_info.clone(),
             destination_info.clone(),
@@ -170,13 +170,13 @@ pub fn transfer_spl_tokens_signed<'a>(
     Ok(())
 }
 
-/// Asserts the given account_info represents a valid SPL Token account which is initialized and belongs to spl_token program
-pub fn assert_is_valid_spl_token_account(account_info: &AccountInfo) -> Result<(), ProgramError> {
+/// Asserts the given account_info represents a valid TPL Token account which is initialized and belongs to tpl_token program
+pub fn assert_is_valid_tpl_token_account(account_info: &AccountInfo) -> Result<(), ProgramError> {
     if account_info.data_is_empty() {
         return Err(GovernanceError::SplTokenAccountDoesNotExist.into());
     }
 
-    if account_info.owner != &spl_token::id() {
+    if account_info.owner != &tpl_token::id() {
         return Err(GovernanceError::SplTokenAccountWithInvalidOwner.into());
     }
 
@@ -195,13 +195,13 @@ pub fn assert_is_valid_spl_token_account(account_info: &AccountInfo) -> Result<(
     Ok(())
 }
 
-/// Asserts the given mint_info represents a valid SPL Token Mint account  which is initialized and belongs to spl_token program
-pub fn assert_is_valid_spl_token_mint(mint_info: &AccountInfo) -> Result<(), ProgramError> {
+/// Asserts the given mint_info represents a valid TPL Token Mint account  which is initialized and belongs to tpl_token program
+pub fn assert_is_valid_tpl_token_mint(mint_info: &AccountInfo) -> Result<(), ProgramError> {
     if mint_info.data_is_empty() {
         return Err(GovernanceError::SplTokenMintDoesNotExist.into());
     }
 
-    if mint_info.owner != &spl_token::id() {
+    if mint_info.owner != &tpl_token::id() {
         return Err(GovernanceError::SplTokenMintWithInvalidOwner.into());
     }
 
@@ -222,8 +222,8 @@ pub fn assert_is_valid_spl_token_mint(mint_info: &AccountInfo) -> Result<(), Pro
 
 /// Computationally cheap method to get mint from a token account
 /// It reads mint without deserializing full account data
-pub fn get_spl_token_mint(token_account_info: &AccountInfo) -> Result<Pubkey, ProgramError> {
-    assert_is_valid_spl_token_account(token_account_info)?;
+pub fn get_tpl_token_mint(token_account_info: &AccountInfo) -> Result<Pubkey, ProgramError> {
+    assert_is_valid_tpl_token_account(token_account_info)?;
 
     // TokeAccount layout:   mint(32), owner(32), amount(8), ...
     let data = token_account_info.try_borrow_data()?;
@@ -233,8 +233,8 @@ pub fn get_spl_token_mint(token_account_info: &AccountInfo) -> Result<Pubkey, Pr
 
 /// Computationally cheap method to get owner from a token account
 /// It reads owner without deserializing full account data
-pub fn get_spl_token_owner(token_account_info: &AccountInfo) -> Result<Pubkey, ProgramError> {
-    assert_is_valid_spl_token_account(token_account_info)?;
+pub fn get_tpl_token_owner(token_account_info: &AccountInfo) -> Result<Pubkey, ProgramError> {
+    assert_is_valid_tpl_token_account(token_account_info)?;
 
     // TokeAccount layout:   mint(32), owner(32), amount(8)
     let data = token_account_info.try_borrow_data()?;
@@ -243,8 +243,8 @@ pub fn get_spl_token_owner(token_account_info: &AccountInfo) -> Result<Pubkey, P
 }
 
 /// Computationally cheap method to just get supply from a mint without unpacking the whole object
-pub fn get_spl_token_mint_supply(mint_info: &AccountInfo) -> Result<u64, ProgramError> {
-    assert_is_valid_spl_token_mint(mint_info)?;
+pub fn get_tpl_token_mint_supply(mint_info: &AccountInfo) -> Result<u64, ProgramError> {
+    assert_is_valid_tpl_token_mint(mint_info)?;
     // In token program, 36, 8, 1, 1 is the layout, where the first 8 is supply u64.
     // so we start at 36.
     let data = mint_info.try_borrow_data().unwrap();
@@ -254,10 +254,10 @@ pub fn get_spl_token_mint_supply(mint_info: &AccountInfo) -> Result<u64, Program
 }
 
 /// Computationally cheap method to just get authority from a mint without unpacking the whole object
-pub fn get_spl_token_mint_authority(
+pub fn get_tpl_token_mint_authority(
     mint_info: &AccountInfo,
 ) -> Result<COption<Pubkey>, ProgramError> {
-    assert_is_valid_spl_token_mint(mint_info)?;
+    assert_is_valid_tpl_token_mint(mint_info)?;
     // In token program, 36, 8, 1, 1 is the layout, where the first 36 is authority.
     let data = mint_info.try_borrow_data().unwrap();
     let bytes = array_ref![data, 0, 36];
@@ -266,11 +266,11 @@ pub fn get_spl_token_mint_authority(
 }
 
 /// Asserts current mint authority matches the given authority and it's signer of the transaction
-pub fn assert_spl_token_mint_authority_is_signer(
+pub fn assert_tpl_token_mint_authority_is_signer(
     mint_info: &AccountInfo,
     mint_authority_info: &AccountInfo,
 ) -> Result<(), ProgramError> {
-    let mint_authority = get_spl_token_mint_authority(mint_info)?;
+    let mint_authority = get_tpl_token_mint_authority(mint_info)?;
 
     if mint_authority.is_none() {
         return Err(GovernanceError::MintHasNoAuthority.into());
@@ -288,11 +288,11 @@ pub fn assert_spl_token_mint_authority_is_signer(
 }
 
 /// Asserts current token owner matches the given owner and it's signer of the transaction
-pub fn assert_spl_token_owner_is_signer(
+pub fn assert_tpl_token_owner_is_signer(
     token_info: &AccountInfo,
     token_owner_info: &AccountInfo,
 ) -> Result<(), ProgramError> {
-    let token_owner = get_spl_token_owner(token_info)?;
+    let token_owner = get_tpl_token_owner(token_info)?;
 
     if token_owner != *token_owner_info.key {
         return Err(GovernanceError::InvalidTokenOwner.into());
@@ -305,16 +305,16 @@ pub fn assert_spl_token_owner_is_signer(
     Ok(())
 }
 
-/// Sets spl-token account (Mint or TokenAccount) authority
-pub fn set_spl_token_account_authority<'a>(
+/// Sets tpl-token account (Mint or TokenAccount) authority
+pub fn set_tpl_token_account_authority<'a>(
     account_info: &AccountInfo<'a>,
     account_authority: &AccountInfo<'a>,
     new_account_authority: &Pubkey,
     authority_type: AuthorityType,
-    spl_token_info: &AccountInfo<'a>,
+    tpl_token_info: &AccountInfo<'a>,
 ) -> Result<(), ProgramError> {
     let set_authority_ix = set_authority(
-        &spl_token::id(),
+        &tpl_token::id(),
         account_info.key,
         Some(new_account_authority),
         authority_type,
@@ -327,7 +327,7 @@ pub fn set_spl_token_account_authority<'a>(
         &[
             account_info.clone(),
             account_authority.clone(),
-            spl_token_info.clone(),
+            tpl_token_info.clone(),
         ],
     )?;
 

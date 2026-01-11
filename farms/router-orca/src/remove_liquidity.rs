@@ -1,12 +1,12 @@
 //! Remove liquidity from the Orca pool instruction
 
 use {
-    solana_farm_sdk::program::{account, protocol::orca},
-    solana_program::{
+    trezoa_farm_sdk::program::{account, protocol::orca},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program::invoke,
         program_error::ProgramError,
     },
-    spl_token_swap::instruction,
+    tpl_token_swap::instruction,
 };
 
 pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
@@ -24,7 +24,7 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         pool_token_a_account,
         pool_token_b_account,
         lp_token_mint,
-        _spl_token_id,
+        _tpl_token_id,
         amm_id,
         amm_authority,
         fees_account
@@ -64,7 +64,7 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         );
         let instruction = instruction::withdraw_all_token_types(
             pool_program_id.key,
-            &spl_token::id(),
+            &tpl_token::id(),
             amm_id.key,
             amm_authority.key,
             user_account.key,
@@ -99,6 +99,6 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::RemoveLiquidity complete");
+    msg!("AmmInstruction::RemoveLiquidity cotplete");
     Ok(())
 }

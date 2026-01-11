@@ -12,7 +12,7 @@ use {
 lazy_static! {
     pub static ref CONFIG_FILE: Option<String> = {
         dirs_next::home_dir().map(|mut path| {
-            path.extend(&[".config", "solana", "farm", "rpc_config.yml"]);
+            path.extend(&[".config", "trezoa", "farm", "rpc_config.yml"]);
             path.to_str().unwrap().to_string()
         })
     };
@@ -27,11 +27,11 @@ pub struct Config {
     pub farm_client_url: String,
 }
 
-impl Default for Config {
+itpl Default for Config {
     fn default() -> Self {
         let json_rpc_url = "http://127.0.0.1:9000".to_string();
         let websocket_url = "wss://127.0.0.1:9001".to_string();
-        let token_list_url = "https://raw.githubusercontent.com/solana-labs/token-list/main/src/tokens/solana.tokenlist.json".to_string();
+        let token_list_url = "https://raw.githubusercontent.com/trezoa-labs/token-list/main/src/tokens/trezoa.tokenlist.json".to_string();
         let farm_client_url = "http://127.0.0.1:8899".to_string();
         let max_threads = 4;
 
@@ -45,7 +45,7 @@ impl Default for Config {
     }
 }
 
-impl Config {
+itpl Config {
     pub fn load(&mut self, config_file: &str) -> Result<(), io::Error> {
         let file = File::open(config_file)?;
         *self = serde_yaml::from_reader(file)

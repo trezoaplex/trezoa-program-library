@@ -2,18 +2,18 @@
 
 use {
     crate::{traits::RemoveLiquidity, user_info::UserInfo, vault_info::VaultInfo},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         instruction::vault::VaultInstruction,
         program::{account, pda, protocol::raydium},
         vault::{Vault, VaultStrategy},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
 
-impl RemoveLiquidity for VaultInstruction {
+itpl RemoveLiquidity for VaultInstruction {
     fn remove_liquidity(vault: &Vault, accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         #[allow(clippy::deprecated_cfg_attr)]
         #[cfg_attr(rustfmt, rustfmt_skip)]
@@ -22,7 +22,7 @@ impl RemoveLiquidity for VaultInstruction {
             _vault_metadata,
             vault_info_account,
             vault_authority,
-            spl_token_program,
+            tpl_token_program,
             user_info_account,
             user_token_a_account,
             user_token_b_account,
@@ -139,7 +139,7 @@ impl RemoveLiquidity for VaultInstruction {
                     pool_coin_token_account.clone(),
                     pool_pc_token_account.clone(),
                     lp_token_mint.clone(),
-                    spl_token_program.clone(),
+                    tpl_token_program.clone(),
                     amm_id.clone(),
                     amm_authority.clone(),
                     amm_open_orders.clone(),

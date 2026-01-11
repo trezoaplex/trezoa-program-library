@@ -1,11 +1,11 @@
 //! Harvest rewards from an Orca farm instruction
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::orca::OrcaHarvest,
         program::{account, protocol::orca},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction},
@@ -27,7 +27,7 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
         farm_program_id,
         base_token_vault,
         reward_token_vault,
-        _spl_token_id,
+        _tpl_token_id,
         farm_id,
         farm_authority
         ] = accounts
@@ -47,7 +47,7 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
             AccountMeta::new(*reward_token_vault.key, false),
             AccountMeta::new(*user_reward_token_account.key, false),
             AccountMeta::new_readonly(*farm_authority.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
         ];
 
         let instruction = Instruction {
@@ -65,6 +65,6 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Stake complete");
+    msg!("AmmInstruction::Stake cotplete");
     Ok(())
 }

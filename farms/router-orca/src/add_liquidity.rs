@@ -1,12 +1,12 @@
 //! Add liquidity to the Orca pool instruction
 
 use {
-    solana_farm_sdk::program::{account, protocol::orca},
-    solana_program::{
+    trezoa_farm_sdk::program::{account, protocol::orca},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program::invoke,
         program_error::ProgramError,
     },
-    spl_token_swap::instruction,
+    tpl_token_swap::instruction,
 };
 
 pub fn add_liquidity(
@@ -29,7 +29,7 @@ pub fn add_liquidity(
         pool_token_a_account,
         pool_token_b_account,
         lp_token_mint,
-        _spl_token_id,
+        _tpl_token_id,
         amm_id,
         amm_authority
         ] = accounts
@@ -59,7 +59,7 @@ pub fn add_liquidity(
         msg!("Deposit tokens into the pool. lp_token_amount: {}, token_a_amount: {}, token_b_amount: {}", lp_token_amount, token_a_amount, token_b_amount);
         let instruction = instruction::deposit_all_token_types(
             pool_program_id.key,
-            &spl_token::id(),
+            &tpl_token::id(),
             amm_id.key,
             amm_authority.key,
             user_account.key,
@@ -93,6 +93,6 @@ pub fn add_liquidity(
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::AddLiquidity complete");
+    msg!("AmmInstruction::AddLiquidity cotplete");
     Ok(())
 }

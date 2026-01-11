@@ -4,8 +4,8 @@ import {
   Keypair,
   SystemProgram,
   AccountInfo,
-  LAMPORTS_PER_SOL,
-} from '@solana/web3.js';
+  LAMPORTS_PER_TRZ,
+} from '@trezoa/web3.js';
 import { StakePoolLayout } from '../src/layouts';
 import {
   STAKE_POOL_INSTRUCTION_LAYOUTS,
@@ -98,7 +98,7 @@ describe('StakePoolProgram', () => {
 
     it.only('should throw an error with invalid balance', async () => {
       await expect(depositSol(connection, stakePoolAddress, from, balance + 1)).rejects.toThrow(
-        Error('Not enough SOL to deposit into pool. Maximum deposit amount is 0.00001 SOL.'),
+        Error('Not enough TRZ to deposit into pool. Maximum deposit amount is 0.00001 TRZ.'),
       );
     });
 
@@ -183,7 +183,7 @@ describe('StakePoolProgram', () => {
           return stakePoolAccount;
         }
         if (pubKey.toBase58() == 'GQkqTamwqjaNDfsbNm7r3aXPJ4oTSqKC3d5t2PF9Smqd') {
-          return mockTokenAccount(LAMPORTS_PER_SOL);
+          return mockTokenAccount(LAMPORTS_PER_TRZ);
         }
         return null;
       });
@@ -236,7 +236,7 @@ describe('StakePoolProgram', () => {
           return stakePoolAccount;
         }
         if (pubKey.toBase58() == 'GQkqTamwqjaNDfsbNm7r3aXPJ4oTSqKC3d5t2PF9Smqd') {
-          return mockTokenAccount(LAMPORTS_PER_SOL * 2);
+          return mockTokenAccount(LAMPORTS_PER_TRZ * 2);
         }
         if (pubKey.toBase58() == stakePoolMock.validatorList.toBase58()) {
           return mockValidatorList();

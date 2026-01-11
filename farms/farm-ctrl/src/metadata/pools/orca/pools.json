@@ -16,8 +16,8 @@
     ],
     "tokens": {
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "ANP74VNsHwSrq9uUSjiSNyNWvf6ZPrKTmE4gHoNd13Lg"
@@ -56,8 +56,8 @@
     ],
     "tokens": {
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "DTb8NKsfhEJGY1TrA7RXN6MBiTrjnkdMAfjPEjtmTT3M"
@@ -103,8 +103,8 @@
         "addr": "7F2cLdio3i6CCJaypj9VfNDPW2DwT3vkDmZJDEfmxu6A"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "5pUTGvN2AA2BEzBDU4CNDh3LHER15WS6J8oJf5XeZFD8"
@@ -183,8 +183,8 @@
         "addr": "GZaUNWf4ov6VZaD5MqZtc5pHB3mWTqczNUB4sstt8CSR"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "GNSZ1rr57QQ6qLcmZnhMcoBymenVezhNpzcFSfJP37h9"
@@ -223,8 +223,8 @@
         "addr": "HLHPVwgzYjTHmu1fmV9eZzdE8H3fZwhuCBRNNN2Z5miA"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "7Be3aStQmKgeXC1xqfJnA8qaGzw6keQTLqHYAJprZK2H"
@@ -263,8 +263,8 @@
         "addr": "35opuEpVvggzfV361hQVNXiC7KAKS1HCeDoVpfVybo8k"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "A3DSsYZJWHiwXSQb7P2AbEoaWhpauJLU1PVdTPnzV5s9"
@@ -303,8 +303,8 @@
         "addr": "2JCxZv6LaFjtWqBXSC2brsWE9WryS4Cp3VwwDeNGvLyv"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "EdhG3vQbTVVAARZB4AbhU2HsVbvfFqX2yhBAfFV22nzA"
@@ -343,8 +343,8 @@
         "addr": "3eVE92aEAsLYcBACXNu1yxoHVfTM8e8vmQC2zSApGRJX"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "BbsiNbFfJsRDwqF4JaiJ6sKecNuY4eWmEaDHcY6h6HuD"
@@ -383,8 +383,8 @@
         "addr": "7v5GCdHH439SztxcqL4wpfWdPvv9EfMm8GYTHSUQoGoY"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "5tSgRUK6f2x1nAXA4gdcHNXiWdToqni9pr5xvq2Fq82u"
@@ -423,8 +423,8 @@
         "addr": "BoZQMfTLTPcXnevJxNFkECVbKesfhXnTUg4kxLgzV9BX"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "8ZrEcJbgg7BdoBga5RYDR8aMujLf5cAQp8zdPZqk7nNC"
@@ -463,8 +463,8 @@
         "addr": "9G5TBPbEUg2iaFxJ29uVAT8ZzxY77esRshyHiLYZKRh8"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "5eqcnUasgU2NRrEAeWxvFVRTTYWJWfAJhsdffvc6nJc2"
@@ -503,8 +503,8 @@
         "addr": "DHdkRWTa9SRJNMtWZQYvNNbjrDP3n92EWLHezjFGPipb"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "DC5RwjB3VkXdt2PoWKTA4Ub9KbtcY8xXpmPNKsFjALwq"
@@ -543,8 +543,8 @@
         "addr": "9ofyx5yFzjH1XWmJzfiGCDfhq6ho8yFbszGQrrJXe54"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "55moYcq91pXbSRpL2DR8P3BehqSNWiJrdTn5SZFc2STn"
@@ -583,8 +583,8 @@
         "addr": "BqExNTYk7YdeiaREHqnqN2q1F3dBCTPhkwrrWBFD4F1m"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "HdEQ99E979aXn2xTcg5UXEfLynwFkqpPTxLaNkH7Nz7P"
@@ -664,8 +664,8 @@
         "addr": "AioST8HKQJRqjE1mknk4Rydc8wVADhdQwRJmAAYX1T6Z"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "73zdy95DynZP4exdpuXTDsexcrWbDJX9TFi2E6CDzXh4"
@@ -744,8 +744,8 @@
         "addr": "2Ssm5Dd1Zc5QpGSZzuqt3Ef4bADteuBbCGiEZJ5n48rV"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "HCS9EpKRxWDS9GCRFStNbPWgRQpvV6EyBWChJja2UbCm"
@@ -784,8 +784,8 @@
         "addr": "AFcbD7UTzk9d1njRxyDHNbQ5Q6miPNAE1GctjD96JYAi"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "6kYbPDsYLQUwptV7ZvQKG3gjNreEEgaWh2CM4DQPYTpq"
@@ -1184,8 +1184,8 @@
         "addr": "6xmki5RtGNHrfhTiHFfp9k3RQ9t8qgL1cYP2YCG2h179"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "Ew2coQtVGLeca31vqB2ssHntjzZgUy1ad9VuuAX8yw7p"
@@ -1305,8 +1305,8 @@
         "addr": "C8DRXUqxXtUgvgBR7BPAmy6tnRJYgVjG27VU44wWDMNV"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "DzdxH5qJ68PiM1p5o6PbPLPpDj8m1ZshcaMFATcxDZix"
@@ -1346,8 +1346,8 @@
         "addr": "C8DRXUqxXtUgvgBR7BPAmy6tnRJYgVjG27VU44wWDMNV"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "DzdxH5qJ68PiM1p5o6PbPLPpDj8m1ZshcaMFATcxDZix"
@@ -1547,8 +1547,8 @@
         "addr": "6Y9VyEYHgxVahiixzphNh4HAywpab9zVoD4S8q1sfuL8"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "9SxzphwrrDVDkwkyvmtag9NLgpjSkTw35cRwg9rLMYWk"
@@ -1981,7 +1981,7 @@
     "tokens": {
       "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj": {
         "tag": "stSOL",
-        "name": "Lido Staked SOL",
+        "name": "Lido Staked TRZ",
         "mint": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
         "scale": 9,
         "addr": "CeSEpgqc3zV8xDr7Q6PiwJju6a6e92wpAv7Kg6QyFfQB"
@@ -2061,7 +2061,7 @@
     "tokens": {
       "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj": {
         "tag": "stSOL",
-        "name": "Lido Staked SOL",
+        "name": "Lido Staked TRZ",
         "mint": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
         "scale": 9,
         "addr": "GDprNAcXeR5GVGnCtkS5UqyPGMm2Sy5Lk15qqN36faMT"
@@ -2107,8 +2107,8 @@
         "addr": "3uQytDKNd5H6XK8FhTei4wCUmj2eTbLTbiLAtWk2SmbA"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "GR3g8Wej3jmv92hYM1t22kaXog2xjkGjQ7V1XzLd1efT"
@@ -2387,8 +2387,8 @@
         "addr": "C5yDeB3jBz5yZPa6FgP6b7HNoFxLP63Pyzpaosnkikis"
       },
       "So11111111111111111111111111111111111111112": {
-        "tag": "SOL",
-        "name": "Solana",
+        "tag": "TRZ",
+        "name": "Trezoa",
         "mint": "So11111111111111111111111111111111111111112",
         "scale": 9,
         "addr": "CCm846T6xj9VAhSAifuUJAXYCR3kaGp5KqhXFHCaeWUh"
@@ -2541,7 +2541,7 @@
     "tokens": {
       "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj": {
         "tag": "stSOL",
-        "name": "Lido Staked SOL",
+        "name": "Lido Staked TRZ",
         "mint": "7dHbWXmci3dT8UFYWYZweBLXgycu7Y3iL6trKn1Y7ARj",
         "scale": 9,
         "addr": "9SEBxqhP8sTAzmfiQfCPim1MqQXuDPb6fkGzJF7Z339i"

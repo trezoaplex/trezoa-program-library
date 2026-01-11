@@ -2,11 +2,11 @@
 
 use {
     crate::{traits::Shutdown, vault_info::VaultInfo},
-    solana_farm_sdk::{instruction::vault::VaultInstruction, vault::Vault},
-    solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg},
+    trezoa_farm_sdk::{instruction::vault::VaultInstruction, vault::Vault},
+    trezoa_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg},
 };
 
-impl Shutdown for VaultInstruction {
+itpl Shutdown for VaultInstruction {
     fn shutdown(_vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
         if let [_admin_account, _vault_metadata, vault_info_account] = accounts {
             // Don't do anything special on shutdown for this Vault, just disable deposits and withdrawals

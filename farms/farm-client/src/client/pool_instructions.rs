@@ -1,16 +1,16 @@
-//! Solana Farm Client Pool Instructions
+//! Trezoa Farm Client Pool Instructions
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::amm::AmmInstruction, pool::PoolRoute, program::account, token::TokenSelector,
     },
-    solana_sdk::{instruction::Instruction, program_error::ProgramError, pubkey::Pubkey},
+    trezoa_sdk::{instruction::Instruction, program_error::ProgramError, pubkey::Pubkey},
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Creates a new Instruction for adding liquidity to the Pool.
     /// If one of the token amounts is 0 and pool requires both tokens,
     /// amount will be autocalculated based on the current pool price.

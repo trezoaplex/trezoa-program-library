@@ -1,7 +1,7 @@
 //! Error types
 
 use num_derive::FromPrimitive;
-use solana_program::{
+use trezoa_program::{
     decode_error::DecodeError,
     msg,
     program_error::{PrintProgramError, ProgramError},
@@ -20,19 +20,19 @@ pub enum GovernanceChatError {
     AccountAlreadyInitialized,
 }
 
-impl PrintProgramError for GovernanceChatError {
+itpl PrintProgramError for GovernanceChatError {
     fn print<E>(&self) {
         msg!("GOVERNANCE-CHAT-ERROR: {}", &self.to_string());
     }
 }
 
-impl From<GovernanceChatError> for ProgramError {
+itpl From<GovernanceChatError> for ProgramError {
     fn from(e: GovernanceChatError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
 
-impl<T> DecodeError<T> for GovernanceChatError {
+itpl<T> DecodeError<T> for GovernanceChatError {
     fn type_of() -> &'static str {
         "Governance Chat Error"
     }

@@ -2,10 +2,10 @@
 
 use {
     crate::refdb_init::{check_or_init_refdb, check_or_init_refdb_target},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         program::account::close_system_account, refdb, refdb::RefDB, string::ArrayString64,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -53,7 +53,7 @@ pub fn remove_token(
     msg!("Closing metadata account");
     close_system_account(signer_account, target_account, program_id)?;
 
-    msg!("RemoveToken complete");
+    msg!("RemoveToken cotplete");
 
     Ok(())
 }

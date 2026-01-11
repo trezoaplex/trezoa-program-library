@@ -1,8 +1,8 @@
 //! Harvest rewards from a Saber farm instruction
 
 use {
-    solana_farm_sdk::{id::zero, program::account},
-    solana_program::{
+    trezoa_farm_sdk::{id::zero, program::account},
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         hash::Hasher,
@@ -23,7 +23,7 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
         user_iou_token_account,
         user_sbr_token_account,
         farm_program_id,
-        _spl_token_id,
+        _tpl_token_id,
         _zero_id,
         miner,
         rewarder,
@@ -70,7 +70,7 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
             AccountMeta::new(*quarry.key, false),
             AccountMeta::new(zero::id(), false),
             AccountMeta::new(zero::id(), false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*rewarder.key, false),
         ];
 
@@ -100,7 +100,7 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
             AccountMeta::new(*iou_token_mint.key, false),
             AccountMeta::new(*sbr_token_mint.key, false),
             AccountMeta::new(*saber_vault.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*user_account.key, true),
             AccountMeta::new(*user_iou_token_account.key, false),
             AccountMeta::new(*user_sbr_token_account.key, false),
@@ -127,6 +127,6 @@ pub fn harvest(accounts: &[AccountInfo]) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Harvest complete");
+    msg!("AmmInstruction::Harvest cotplete");
     Ok(())
 }

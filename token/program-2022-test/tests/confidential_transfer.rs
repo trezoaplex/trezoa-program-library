@@ -4,12 +4,12 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::tokio,
-    solana_sdk::{
+    trezoa_program_test::tokio,
+    trezoa_sdk::{
         epoch_info::EpochInfo, instruction::InstructionError, pubkey::Pubkey, signature::Signer,
         signer::keypair::Keypair, transaction::TransactionError, transport::TransportError,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         error::TokenError,
         extension::{
             confidential_transfer::{
@@ -17,12 +17,12 @@ use {
             },
             ExtensionType,
         },
-        solana_zk_token_sdk::{
+        trezoa_zk_token_sdk::{
             encryption::{auth_encryption::*, elgamal::*},
             zk_token_elgamal::{self, pod::Zeroable},
         },
     },
-    spl_token_client::{
+    tpl_token_client::{
         client::SendTransaction,
         token::{ExtensionInitializationParams, Token, TokenError as TokenClientError},
     },
@@ -52,7 +52,7 @@ struct ConfidentialTransferMintWithKeypairs {
     ct_mint_withdraw_withheld_authority_encryption_keypair: ElGamalKeypair,
 }
 
-impl ConfidentialTransferMintWithKeypairs {
+itpl ConfidentialTransferMintWithKeypairs {
     fn new() -> Self {
         let ct_mint_authority = Keypair::new();
         let ct_mint_transfer_auditor_encryption_keypair = ElGamalKeypair::new_rand();
@@ -88,7 +88,7 @@ struct ConfidentialTokenAccountMeta {
     ae_key: AeKey,
 }
 
-impl ConfidentialTokenAccountMeta {
+itpl ConfidentialTokenAccountMeta {
     async fn new<T>(token: &Token<T, Keypair>, owner: &Keypair) -> Self
     where
         T: SendTransaction,

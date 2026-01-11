@@ -1,7 +1,7 @@
 //! Error types
 
 use num_derive::FromPrimitive;
-use solana_program::{decode_error::DecodeError, program_error::ProgramError};
+use trezoa_program::{decode_error::DecodeError, program_error::ProgramError};
 use thiserror::Error;
 
 /// Errors that may be returned by the Token program.
@@ -75,12 +75,12 @@ pub enum TokenError {
     #[error("Instruction does not support non-native tokens")]
     NonNativeNotSupported,
 }
-impl From<TokenError> for ProgramError {
+itpl From<TokenError> for ProgramError {
     fn from(e: TokenError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
-impl<T> DecodeError<T> for TokenError {
+itpl<T> DecodeError<T> for TokenError {
     fn type_of() -> &'static str {
         "TokenError"
     }

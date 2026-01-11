@@ -1,11 +1,11 @@
 [package]
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-description = "SPL-Token Command-line Utility"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+description = "TPL-Token Command-line Utility"
 edition = "2018"
-homepage = "https://spl.solana.com/token"
+homepage = "https://tpl.trezoa.com/token"
 license = "Apache-2.0"
-name = "spl-token-cli"
-repository = "https://github.com/solana-labs/solana-program-library"
+name = "tpl-token-cli"
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 version = "2.0.15"
 
 [build-dependencies]
@@ -18,25 +18,25 @@ indicatif = "0.16.2"
 serde = "1.0.130"
 serde_derive = "1.0.103"
 serde_json = "1.0.68"
-solana-account-decoder = "=1.10.29"
-solana-clap-utils = "=1.10.29"
-solana-cli-config = "=1.10.29"
-solana-cli-output = "=1.10.29"
-solana-client = "=1.10.29"
-solana-logger = "=1.10.29"
-solana-remote-wallet = "=1.10.29"
-solana-sdk = "=1.10.29"
-solana-transaction-status = "=1.10.29"
-spl-token = { version = "3.3", path="../program", features = [ "no-entrypoint" ] }
-spl-associated-token-account = { version = "1.0.5", path="../../associated-token-account/program", features = [ "no-entrypoint" ] }
-spl-memo = { version = "3.0.1", path="../../memo/program", features = ["no-entrypoint"] }
+trezoa-account-decoder = "=1.10.29"
+trezoa-clap-utils = "=1.10.29"
+trezoa-cli-config = "=1.10.29"
+trezoa-cli-output = "=1.10.29"
+trezoa-client = "=1.10.29"
+trezoa-logger = "=1.10.29"
+trezoa-remote-wallet = "=1.10.29"
+trezoa-sdk = "=1.10.29"
+trezoa-transaction-status = "=1.10.29"
+tpl-token = { version = "3.3", path="../program", features = [ "no-entrypoint" ] }
+tpl-associated-token-account = { version = "1.0.5", path="../../associated-token-account/program", features = [ "no-entrypoint" ] }
+tpl-memo = { version = "3.0.1", path="../../memo/program", features = ["no-entrypoint"] }
 strum = "0.24"
 strum_macros = "0.24"
 
 [dev-dependencies]
-solana-test-validator = "=1.10.29"
+trezoa-test-validator = "=1.10.29"
 assert_cmd = "2.0.4"
 
 [[bin]]
-name = "spl-token"
+name = "tpl-token"
 path = "src/main.rs"

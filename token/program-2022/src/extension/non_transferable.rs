@@ -8,6 +8,6 @@ use {
 #[repr(transparent)]
 pub struct NonTransferable;
 
-impl Extension for NonTransferable {
+itpl Extension for NonTransferable {
     const TYPE: ExtensionType = ExtensionType::NonTransferable;
 }

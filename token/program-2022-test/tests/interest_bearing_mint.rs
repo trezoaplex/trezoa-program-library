@@ -3,12 +3,12 @@
 mod program_test;
 use {
     program_test::{keypair_clone, TestContext, TokenContext},
-    solana_program_test::{
+    trezoa_program_test::{
         processor,
         tokio::{self, sync::Mutex},
         ProgramTest,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction, InstructionError},
@@ -21,13 +21,13 @@ use {
         transaction::{Transaction, TransactionError},
         transport::TransportError,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         error::TokenError,
         extension::interest_bearing_mint::InterestBearingConfig,
         instruction::{amount_to_ui_amount, ui_amount_to_amount, AuthorityType},
         processor::Processor,
     },
-    spl_token_client::token::{ExtensionInitializationParams, TokenError as TokenClientError},
+    tpl_token_client::token::{ExtensionInitializationParams, TokenError as TokenClientError},
     std::{convert::TryInto, sync::Arc},
 };
 
@@ -282,8 +282,8 @@ async fn amount_conversions() {
     let mut program_test = ProgramTest::default();
     program_test.prefer_bpf(false);
     program_test.add_program(
-        "spl_token_2022",
-        spl_token_2022::id(),
+        "tpl_token_2022",
+        tpl_token_2022::id(),
         processor!(Processor::process),
     );
     let program_id = Pubkey::new_unique();
@@ -328,7 +328,7 @@ async fn amount_conversions() {
             program_id,
             accounts: vec![
                 AccountMeta::new_readonly(*token.get_address(), false),
-                AccountMeta::new_readonly(spl_token_2022::id(), false),
+                AccountMeta::new_readonly(tpl_token_2022::id(), false),
             ],
             data: vec![],
         }],

@@ -3,15 +3,15 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::tokio,
-    solana_sdk::{
+    trezoa_program_test::tokio,
+    trezoa_sdk::{
         instruction::InstructionError, program_option::COption, pubkey::Pubkey, signature::Signer,
         signer::keypair::Keypair, transaction::TransactionError, transport::TransportError,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         error::TokenError, extension::mint_close_authority::MintCloseAuthority, instruction,
     },
-    spl_token_client::token::{ExtensionInitializationParams, TokenError as TokenClientError},
+    tpl_token_client::token::{ExtensionInitializationParams, TokenError as TokenClientError},
     std::convert::TryInto,
 };
 

@@ -1,8 +1,8 @@
 //! Swap tokens with the Saber pool instruction
 
 use {
-    solana_farm_sdk::program::account,
-    solana_program::{
+    trezoa_farm_sdk::program::account,
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program::invoke,
         program_error::ProgramError,
     },
@@ -29,7 +29,7 @@ pub fn swap(
         pool_program_id,
         pool_token_a_account,
         pool_token_b_account,
-        _spl_token_id,
+        _tpl_token_id,
         _clock_id,
         swap_account,
         swap_authority,
@@ -60,7 +60,7 @@ pub fn swap(
 
         let instruction = if token_a_amount_in > 0 {
             instruction::swap(
-                &spl_token::id(),
+                &tpl_token::id(),
                 swap_account.key,
                 swap_authority.key,
                 user_account.key,
@@ -74,7 +74,7 @@ pub fn swap(
             )?
         } else {
             instruction::swap(
-                &spl_token::id(),
+                &tpl_token::id(),
                 swap_account.key,
                 swap_authority.key,
                 user_account.key,
@@ -112,6 +112,6 @@ pub fn swap(
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Swap complete");
+    msg!("AmmInstruction::Swap cotplete");
     Ok(())
 }

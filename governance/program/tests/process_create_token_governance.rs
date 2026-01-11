@@ -1,14 +1,14 @@
 #![cfg(feature = "test-bpf")]
 mod program_test;
 
-use solana_program_test::*;
+use trezoa_program_test::*;
 
 use program_test::*;
-use solana_sdk::{signature::Keypair, signer::Signer};
+use trezoa_sdk::{signature::Keypair, signer::Signer};
 use spl_governance::error::GovernanceError;
 use spl_governance_tools::error::GovernanceToolsError;
 
-use spl_token::{error::TokenError, instruction::AuthorityType};
+use tpl_token::{error::TokenError, instruction::AuthorityType};
 
 #[tokio::test]
 async fn test_create_token_governance() {
@@ -236,7 +236,7 @@ async fn test_create_token_governance_with_close_authority_transfer() {
 
     governance_test
         .bench
-        .set_spl_token_account_authority(
+        .set_tpl_token_account_authority(
             &governed_token_cookie.address,
             &governed_token_cookie.token_owner,
             Some(&governed_token_cookie.token_owner.pubkey()),

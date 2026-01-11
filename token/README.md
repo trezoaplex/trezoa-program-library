@@ -1,10 +1,10 @@
 # Token program
 
-A token program on the Solana blockchain, usable for fungible and non-fungible tokens.
+A token program on the Trezoa blockchain, usable for fungible and non-fungible tokens.
 
-This program provides an interface and implementation that third parties can
+This program provides an interface and itplementation that third parties can
 utilize to create and use their tokens.
 
-Full documentation is available at https://spl.solana.com/token
+Full documentation is available at https://spl.trezoa.com/token
 
 JavaScript bindings are available in the `./js` directory.

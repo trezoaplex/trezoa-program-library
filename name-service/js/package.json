@@ -1,16 +1,16 @@
 {
-  "name": "@solana/spl-name-service",
+  "name": "@trezoa/tpl-name-service",
   "version": "0.1.4",
-  "description": "SPL Name Service JavaScript API",
+  "description": "TPL Name Service JavaScript API",
   "license": "MIT",
-  "author": "Solana Maintainers <maintainers@solana.foundation>",
-  "homepage": "https://solana.com/",
+  "author": "Trezoa Maintainers <maintainers@trezoa.foundation>",
+  "homepage": "https://trezoa.com/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/solana-labs/solana-program-library"
+    "url": "https://github.com/trezoa-labs/trezoa-program-library"
   },
   "bugs": {
-    "url": "https://github.com/solana-labs/solana-program-library/issues"
+    "url": "https://github.com/trezoa-labs/trezoa-program-library/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -47,8 +47,8 @@
     "typescript": "^4.1.3"
   },
   "dependencies": {
-    "@solana/spl-token": "0.1.4",
-    "@solana/web3.js": "^1.11.0",
+    "@trezoa/tpl-token": "0.1.4",
+    "@trezoa/web3.js": "^1.11.0",
     "bn.js": "^5.1.3",
     "borsh": "^0.4.0"
   }

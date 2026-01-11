@@ -20,6 +20,6 @@ spl_stake_pool=spl-stake-pool
 # Uncomment to use a local build
 #spl_stake_pool=../../../target/debug/spl-stake-pool
 
-stake_pool_pubkey=$(solana-keygen pubkey "$stake_pool_keyfile")
+stake_pool_pubkey=$(trezoa-keygen pubkey "$stake_pool_keyfile")
 echo "Adding validator stake accounts to the pool"
 add_validator_stakes "$stake_pool_pubkey" "$validator_list"

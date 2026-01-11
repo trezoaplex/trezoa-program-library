@@ -1,7 +1,7 @@
-import { AccountInfo, PublicKey } from '@solana/web3.js';
+import { AccountInfo, PublicKey } from '@trezoa/web3.js';
 import BigNumber from 'bignumber.js';
-import { blob, struct, u8 } from '@solana/buffer-layout';
-import { decimal, publicKey, u64 } from '@solana/buffer-layout-utils';
+import { blob, struct, u8 } from '@trezoa/buffer-layout';
+import { decimal, publicKey, u64 } from '@trezoa/buffer-layout-utils';
 import { LastUpdate, LastUpdateLayout } from './lastUpdate';
 import { Parser } from '../util';
 

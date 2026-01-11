@@ -2,14 +2,14 @@
 
 use {
     crate::{traits::UserInit, user_info::UserInfo},
-    solana_farm_sdk::{instruction::vault::VaultInstruction, program::pda, vault::Vault},
-    solana_program::{
+    trezoa_farm_sdk::{instruction::vault::VaultInstruction, program::pda, vault::Vault},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
         pubkey::Pubkey,
     },
 };
 
-impl UserInit for VaultInstruction {
+itpl UserInit for VaultInstruction {
     fn user_init(vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
         #[allow(clippy::deprecated_cfg_attr)]
         #[cfg_attr(rustfmt, rustfmt_skip)]

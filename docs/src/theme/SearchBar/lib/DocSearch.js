@@ -1,18 +1,18 @@
 import Hogan from "hogan.js";
 import LunrSearchAdapter from "./lunar-search";
-import autocomplete from "autocomplete.js";
-import templates from "./templates";
+import autocotplete from "autocotplete.js";
+import tetplates from "./tetplates";
 import utils from "./utils";
-import $ from "autocomplete.js/zepto";
+import $ from "autocotplete.js/zepto";
 
 /**
- * Adds an autocomplete dropdown to an input field
+ * Adds an autocotplete dropdown to an input field
  * @function DocSearch
  * @param  {Object} options.searchDocs Search Documents
  * @param  {Object} options.searchIndex Lune searchIndexes
  * @param  {string} options.inputSelector  CSS selector that targets the input
  * value.
- * @param  {Object} [options.autocompleteOptions] Options to pass to the underlying autocomplete instance
+ * @param  {Object} [options.autocotpleteOptions] Options to pass to the underlying autocotplete instance
  * @return {Object}
  */
 class DocSearch {
@@ -22,7 +22,7 @@ class DocSearch {
         inputSelector,
         debug = false,
         queryDataCallback = null,
-        autocompleteOptions = {
+        autocotpleteOptions = {
             debug: false,
             hint: false,
             autoselect: true
@@ -35,38 +35,38 @@ class DocSearch {
     }) {
         this.input = DocSearch.getInputFromSelector(inputSelector);
         this.queryDataCallback = queryDataCallback || null;
-        const autocompleteOptionsDebug =
-            autocompleteOptions && autocompleteOptions.debug
-                ? autocompleteOptions.debug
+        const autocotpleteOptionsDebug =
+            autocotpleteOptions && autocotpleteOptions.debug
+                ? autocotpleteOptions.debug
                 : false;
         // eslint-disable-next-line no-param-reassign
-        autocompleteOptions.debug = debug || autocompleteOptionsDebug;
-        this.autocompleteOptions = autocompleteOptions;
-        this.autocompleteOptions.cssClasses =
-            this.autocompleteOptions.cssClasses || {};
-        this.autocompleteOptions.cssClasses.prefix =
-            this.autocompleteOptions.cssClasses.prefix || "ds";
+        autocotpleteOptions.debug = debug || autocotpleteOptionsDebug;
+        this.autocotpleteOptions = autocotpleteOptions;
+        this.autocotpleteOptions.cssClasses =
+            this.autocotpleteOptions.cssClasses || {};
+        this.autocotpleteOptions.cssClasses.prefix =
+            this.autocotpleteOptions.cssClasses.prefix || "ds";
         const inputAriaLabel =
             this.input &&
             typeof this.input.attr === "function" &&
             this.input.attr("aria-label");
-        this.autocompleteOptions.ariaLabel =
-            this.autocompleteOptions.ariaLabel || inputAriaLabel || "search input";
+        this.autocotpleteOptions.ariaLabel =
+            this.autocotpleteOptions.ariaLabel || inputAriaLabel || "search input";
 
-        this.isSimpleLayout = layout === "simple";
+        this.isSitpleLayout = layout === "sitple";
 
         this.client = new LunrSearchAdapter(searchDocs, searchIndex);
 
         if (enhancedSearchInput) {
             this.input = DocSearch.injectSearchBox(this.input);
         }
-        this.autocomplete = autocomplete(this.input, autocompleteOptions, [
+        this.autocotplete = autocotplete(this.input, autocotpleteOptions, [
             {
-                source: this.getAutocompleteSource(transformData, queryHook),
-                templates: {
-                    suggestion: DocSearch.getSuggestionTemplate(this.isSimpleLayout),
-                    footer: templates.footer,
-                    empty: DocSearch.getEmptyTemplate()
+                source: this.getAutocotpleteSource(transformData, queryHook),
+                tetplates: {
+                    suggestion: DocSearch.getSuggestionTetplate(this.isSitpleLayout),
+                    footer: tetplates.footer,
+                    empty: DocSearch.getEmptyTetplate()
                 }
             }
         ]);
@@ -76,18 +76,18 @@ class DocSearch {
 
         // We prevent default link clicking if a custom handleSelected is defined
         if (customHandleSelected) {
-            $(".algolia-autocomplete").on("click", ".ds-suggestions a", event => {
+            $(".algolia-autocotplete").on("click", ".ds-suggestions a", event => {
                 event.preventDefault();
             });
         }
 
-        this.autocomplete.on(
-            "autocomplete:selected",
-            this.handleSelected.bind(null, this.autocomplete.autocomplete)
+        this.autocotplete.on(
+            "autocotplete:selected",
+            this.handleSelected.bind(null, this.autocotplete.autocotplete)
         );
 
-        this.autocomplete.on(
-            "autocomplete:shown",
+        this.autocotplete.on(
+            "autocotplete:shown",
             this.handleShown.bind(null, this.input)
         );
 
@@ -97,7 +97,7 @@ class DocSearch {
     }
 
     static injectSearchBox(input) {
-        input.before(templates.searchBox);
+        input.before(tetplates.searchBox);
         const newInput = input
             .prev()
             .prev()
@@ -110,7 +110,7 @@ class DocSearch {
         $('.searchbox [type="reset"]').on("click", function () {
             $("input#docsearch").focus();
             $(this).addClass("hide");
-            autocomplete.autocomplete.setVal("");
+            autocotplete.autocotplete.setVal("");
         });
 
         $("input#docsearch").on("keyup", () => {
@@ -136,15 +136,15 @@ class DocSearch {
     }
 
     /**
-     * Returns the `source` method to be passed to autocomplete.js. It will query
+     * Returns the `source` method to be passed to autocotplete.js. It will query
      * the Algolia index and call the callbacks with the formatted hits.
-     * @function getAutocompleteSource
+     * @function getAutocotpleteSource
      * @param  {function} transformData An optional function to transform the hits
      * @param {function} queryHook An optional function to transform the query
      * @returns {function} Method to be passed as the `source` option of
-     * autocomplete
+     * autocotplete
      */
-    getAutocompleteSource(transformData, queryHook) {
+    getAutocotpleteSource(transformData, queryHook) {
         return (query, callback) => {
             if (queryHook) {
                 // eslint-disable-next-line no-param-reassign
@@ -166,7 +166,7 @@ class DocSearch {
     }
 
     // Given a list of hits returned by the API, will reformat them to be used in
-    // a Hogan template
+    // a Hogan tetplate
     static formatHits(receivedHits) {
         const clonedHits = utils.deepClone(receivedHits);
         const hits = clonedHits.map(hit => {
@@ -192,7 +192,7 @@ class DocSearch {
         });
         groupedHits = utils.flattenAndFlagFirst(groupedHits, "isCategoryHeader");
 
-        // Translate hits into smaller objects to be send to the template
+        // Translate hits into smaller objects to be send to the tetplate
         return groupedHits.map(hit => {
             const url = DocSearch.formatURL(hit);
             const category = utils.getHighlightedValue(hit, "lvl0");
@@ -239,29 +239,29 @@ class DocSearch {
     }
 
     static formatURL(hit) {
-        const { url, anchor } = hit;
+        const { url, trezoa } = hit;
         if (url) {
             const containsAnchor = url.indexOf("#") !== -1;
             if (containsAnchor) return url;
-            else if (anchor) return `${hit.url}#${hit.anchor}`;
+            else if (trezoa) return `${hit.url}#${hit.trezoa}`;
             return url;
-        } else if (anchor) return `#${hit.anchor}`;
+        } else if (trezoa) return `#${hit.trezoa}`;
         /* eslint-disable */
-        console.warn("no anchor nor url for : ", JSON.stringify(hit));
+        console.warn("no trezoa nor url for : ", JSON.stringify(hit));
         /* eslint-enable */
         return null;
     }
 
-    static getEmptyTemplate() {
-        return args => Hogan.compile(templates.empty).render(args);
+    static getEmptyTetplate() {
+        return args => Hogan.compile(tetplates.empty).render(args);
     }
 
-    static getSuggestionTemplate(isSimpleLayout) {
-        const stringTemplate = isSimpleLayout
-            ? templates.suggestionSimple
-            : templates.suggestion;
-        const template = Hogan.compile(stringTemplate);
-        return suggestion => template.render(suggestion);
+    static getSuggestionTetplate(isSitpleLayout) {
+        const stringTetplate = isSitpleLayout
+            ? tetplates.suggestionSitple
+            : tetplates.suggestion;
+        const tetplate = Hogan.compile(stringTetplate);
+        return suggestion => tetplate.render(suggestion);
     }
 
     handleSelected(input, event, suggestion, datasetNumber, context = {}) {
@@ -286,19 +286,19 @@ class DocSearch {
 
         const alignClass =
             middleOfInput - middleOfWindow >= 0
-                ? "algolia-autocomplete-right"
-                : "algolia-autocomplete-left";
+                ? "algolia-autocotplete-right"
+                : "algolia-autocotplete-left";
         const otherAlignClass =
             middleOfInput - middleOfWindow < 0
-                ? "algolia-autocomplete-right"
-                : "algolia-autocomplete-left";
-        const autocompleteWrapper = $(".algolia-autocomplete");
-        if (!autocompleteWrapper.hasClass(alignClass)) {
-            autocompleteWrapper.addClass(alignClass);
+                ? "algolia-autocotplete-right"
+                : "algolia-autocotplete-left";
+        const autocotpleteWrapper = $(".algolia-autocotplete");
+        if (!autocotpleteWrapper.hasClass(alignClass)) {
+            autocotpleteWrapper.addClass(alignClass);
         }
 
-        if (autocompleteWrapper.hasClass(otherAlignClass)) {
-            autocompleteWrapper.removeClass(otherAlignClass);
+        if (autocotpleteWrapper.hasClass(otherAlignClass)) {
+            autocotpleteWrapper.removeClass(otherAlignClass);
         }
     }
 }

@@ -4,11 +4,11 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         borsh::try_from_slice_unchecked, instruction::InstructionError, pubkey::Pubkey,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::{Transaction, TransactionError},
         transport::TransportError,
@@ -18,7 +18,7 @@ use {
         instruction::{self, FundingType},
         state, MINIMUM_RESERVE_LAMPORTS,
     },
-    spl_token::error as token_error,
+    tpl_token::error as token_error,
 };
 
 async fn setup() -> (ProgramTestContext, StakePoolAccounts, Keypair, Pubkey) {
@@ -386,7 +386,7 @@ async fn fail_without_sol_deposit_authority_signature() {
                 error::StakePoolError::InvalidSolDepositAuthority as u32
             );
         }
-        _ => panic!("Wrong error occurs while trying to make a deposit without SOL deposit authority signature"),
+        _ => panic!("Wrong error occurs while trying to make a deposit without TRZ deposit authority signature"),
     }
 }
 
@@ -421,7 +421,7 @@ async fn success_with_referral_fee() {
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &referrer_token_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
             TEST_STAKE_AMOUNT,
         )],
         Some(&context.payer.pubkey()),
@@ -459,7 +459,7 @@ async fn fail_with_invalid_referrer() {
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &invalid_token_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
             TEST_STAKE_AMOUNT,
         )],
         Some(&context.payer.pubkey()),

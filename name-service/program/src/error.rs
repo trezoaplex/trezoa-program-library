@@ -1,6 +1,6 @@
 use {
     num_derive::FromPrimitive,
-    solana_program::{decode_error::DecodeError, program_error::ProgramError},
+    trezoa_program::{decode_error::DecodeError, program_error::ProgramError},
     thiserror::Error,
 };
 
@@ -12,13 +12,13 @@ pub enum NameServiceError {
 
 pub type NameServiceResult = Result<(), NameServiceError>;
 
-impl From<NameServiceError> for ProgramError {
+itpl From<NameServiceError> for ProgramError {
     fn from(e: NameServiceError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
 
-impl<T> DecodeError<T> for NameServiceError {
+itpl<T> DecodeError<T> for NameServiceError {
     fn type_of() -> &'static str {
         "NameServiceError"
     }

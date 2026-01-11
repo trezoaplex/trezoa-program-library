@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -24,7 +24,7 @@ export const revokeInstructionData = struct<RevokeInstructionData>([u8('instruct
  * @param account      Address of the token account
  * @param owner        Owner of the account
  * @param multiSigners Signing accounts if `owner` is a multisig
- * @param programId    SPL Token program account
+ * @param programId    TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -59,7 +59,7 @@ export interface DecodedRevokeInstruction {
  * Decode a Revoke instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

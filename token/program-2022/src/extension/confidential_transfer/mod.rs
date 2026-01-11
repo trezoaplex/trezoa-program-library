@@ -5,8 +5,8 @@ use {
         pod::*,
     },
     bytemuck::{Pod, Zeroable},
-    solana_program::{entrypoint::ProgramResult, pubkey::Pubkey},
-    solana_zk_token_sdk::zk_token_elgamal::pod,
+    trezoa_program::{entrypoint::ProgramResult, pubkey::Pubkey},
+    trezoa_zk_token_sdk::zk_token_elgamal::pod,
 };
 
 /// Maximum bit length of any deposit or transfer amount
@@ -74,7 +74,7 @@ pub struct ConfidentialTransferMint {
     pub withheld_amount: EncryptedWithheldAmount,
 }
 
-impl Extension for ConfidentialTransferMint {
+itpl Extension for ConfidentialTransferMint {
     const TYPE: ExtensionType = ExtensionType::ConfidentialTransferMint;
 }
 
@@ -124,11 +124,11 @@ pub struct ConfidentialTransferAccount {
     pub withheld_amount: EncryptedWithheldAmount,
 }
 
-impl Extension for ConfidentialTransferAccount {
+itpl Extension for ConfidentialTransferAccount {
     const TYPE: ExtensionType = ExtensionType::ConfidentialTransferAccount;
 }
 
-impl ConfidentialTransferAccount {
+itpl ConfidentialTransferAccount {
     /// Check if a `ConfidentialTransferAccount` has been approved for use
     pub fn approved(&self) -> ProgramResult {
         if bool::from(&self.approved) {

@@ -7,7 +7,7 @@ use crate::{
     },
     error::SwapError,
 };
-use solana_program::program_error::ProgramError;
+use trezoa_program::program_error::ProgramError;
 
 #[cfg(feature = "production")]
 use std::env;
@@ -27,7 +27,7 @@ pub struct SwapConstraints<'a> {
     pub fees: &'a Fees,
 }
 
-impl<'a> SwapConstraints<'a> {
+itpl<'a> SwapConstraints<'a> {
     /// Checks that the provided curve is valid for the given constraints
     pub fn validate_curve(&self, swap_curve: &SwapCurve) -> Result<(), ProgramError> {
         if self

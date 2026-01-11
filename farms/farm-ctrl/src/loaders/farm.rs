@@ -5,8 +5,8 @@ use {
     log::info,
     serde::Deserialize,
     serde_json::{json, Value},
-    solana_farm_client::client::FarmClient,
-    solana_farm_sdk::{
+    trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::{
         farm::{Farm, FarmRoute, FarmType},
         git_token::GitToken,
         pack::{optional_pubkey_deserialize, pubkey_deserialize},
@@ -14,7 +14,7 @@ use {
         refdb::StorageType,
         string::str_to_as64,
     },
-    solana_sdk::{hash::Hasher, pubkey::Pubkey},
+    trezoa_sdk::{hash::Hasher, pubkey::Pubkey},
 };
 
 #[derive(Deserialize, Debug)]
@@ -237,7 +237,7 @@ fn load_saber_farm(
 
     // minter info
     let minter_info =
-        Pubkey::find_program_address(&[b"anchor", &redeemer.to_bytes()], &mint_proxy_program).0;
+        Pubkey::find_program_address(&[b"trezoa", &redeemer.to_bytes()], &mint_proxy_program).0;
 
     for val in pools {
         let json_farm: JsonSaberFarm = serde_json::from_value(val.clone()).unwrap();

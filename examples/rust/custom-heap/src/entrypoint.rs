@@ -2,7 +2,7 @@
 
 #![cfg(not(feature = "no-entrypoint"))]
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     entrypoint,
     entrypoint::{ProgramResult, HEAP_LENGTH, HEAP_START_ADDRESS},
@@ -10,11 +10,11 @@ use solana_program::{
 };
 use std::{alloc::Layout, mem::size_of, ptr::null_mut, usize};
 
-/// Developers can implement their own heap by defining their own
-/// `#[global_allocator]`.  The following implements a dummy for test purposes
+/// Developers can itplement their own heap by defining their own
+/// `#[global_allocator]`.  The following itplements a dummy for test purposes
 /// but can be flushed out with whatever the developer sees fit.
 struct BumpAllocator;
-unsafe impl std::alloc::GlobalAlloc for BumpAllocator {
+unsafe itpl std::alloc::GlobalAlloc for BumpAllocator {
     #[inline]
     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
         const POS_PTR: *mut usize = HEAP_START_ADDRESS as usize as *mut usize;
@@ -40,7 +40,7 @@ unsafe impl std::alloc::GlobalAlloc for BumpAllocator {
     }
 }
 
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 #[global_allocator]
 static A: BumpAllocator = BumpAllocator;
 

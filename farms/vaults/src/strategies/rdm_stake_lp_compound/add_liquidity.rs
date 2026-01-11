@@ -2,18 +2,18 @@
 
 use {
     crate::{strategies::common, traits::AddLiquidity, user_info::UserInfo, vault_info::VaultInfo},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         instruction::vault::VaultInstruction,
         program::{account, pda, protocol::raydium},
         vault::Vault,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
 
-impl AddLiquidity for VaultInstruction {
+itpl AddLiquidity for VaultInstruction {
     fn add_liquidity(
         vault: &Vault,
         accounts: &[AccountInfo],
@@ -27,7 +27,7 @@ impl AddLiquidity for VaultInstruction {
             _vault_metadata,
             vault_info_account,
             vault_authority,
-            spl_token_program,
+            tpl_token_program,
             vault_token_mint,
             user_info_account,
             user_token_a_account,
@@ -118,7 +118,7 @@ impl AddLiquidity for VaultInstruction {
                     pool_coin_token_account.clone(),
                     pool_pc_token_account.clone(),
                     lp_token_mint.clone(),
-                    spl_token_program.clone(),
+                    tpl_token_program.clone(),
                     amm_id.clone(),
                     amm_authority.clone(),
                     amm_open_orders.clone(),
@@ -189,7 +189,7 @@ impl AddLiquidity for VaultInstruction {
                     farm_reward_token_a_account.clone(),
                     farm_reward_token_b_account.clone(),
                     clock_program.clone(),
-                    spl_token_program.clone(),
+                    tpl_token_program.clone(),
                     farm_id.clone(),
                     farm_authority.clone(),
                 ],

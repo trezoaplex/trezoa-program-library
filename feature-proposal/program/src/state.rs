@@ -1,6 +1,6 @@
 //! Program state
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     clock::UnixTimestamp,
     msg,
     program_error::ProgramError,
@@ -34,9 +34,9 @@ pub enum FeatureProposal {
     /// Feature proposal was not accepted before the deadline
     Expired,
 }
-impl Sealed for FeatureProposal {}
+itpl Sealed for FeatureProposal {}
 
-impl Pack for FeatureProposal {
+itpl Pack for FeatureProposal {
     const LEN: usize = 17; // see `test_get_packed_len()` for justification of "18"
 
     fn pack_into_slice(&self, dst: &mut [u8]) {
@@ -64,7 +64,7 @@ mod tests {
     fn test_get_packed_len() {
         assert_eq!(
             FeatureProposal::get_packed_len(),
-            solana_program::borsh::get_packed_len::<FeatureProposal>()
+            trezoa_program::borsh::get_packed_len::<FeatureProposal>()
         );
     }
 

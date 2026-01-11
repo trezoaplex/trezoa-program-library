@@ -1,15 +1,15 @@
-//! Generic Token Account, copied from spl_token::state
-// Remove all of this and use spl-token's version once token 3.4.0 is released
+//! Generic Token Account, copied from tpl_token::state
+// Remove all of this and use tpl-token's version once token 3.4.0 is released
 use {
     crate::state::AccountState,
-    solana_program::pubkey::{Pubkey, PUBKEY_BYTES},
+    trezoa_program::pubkey::{Pubkey, PUBKEY_BYTES},
 };
 
 const SPL_TOKEN_ACCOUNT_MINT_OFFSET: usize = 0;
 const SPL_TOKEN_ACCOUNT_OWNER_OFFSET: usize = 32;
 
 /// A trait for token Account structs to enable efficiently unpacking various fields
-/// without unpacking the complete state.
+/// without unpacking the cotplete state.
 pub trait GenericTokenAccount {
     /// Check if the account data is a valid token account
     fn valid_account_data(account_data: &[u8]) -> bool;

@@ -1,4 +1,4 @@
-//! Rust example demonstrating invoking another program
+//! Rust exatple demonstrating invoking another program
 #![deny(missing_docs)]
 #![forbid(unsafe_code)]
 

@@ -1,6 +1,6 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { publicKey } from '@solana/buffer-layout-utils';
-import { AccountMeta, PublicKey, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { publicKey } from '@trezoa/buffer-layout-utils';
+import { AccountMeta, PublicKey, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -35,7 +35,7 @@ export const initializeMintInstructionData = struct<InitializeMintInstructionDat
  * @param decimals        Number of decimals in token account amounts
  * @param mintAuthority   Minting authority
  * @param freezeAuthority Optional authority that can freeze token accounts
- * @param programId       SPL Token program account
+ * @param programId       TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -85,7 +85,7 @@ export interface DecodedInitializeMintInstruction {
  * Decode an InitializeMint instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

@@ -21,7 +21,7 @@ use crate::{
     tools::bpf_loader_upgradeable::get_program_data_address,
 };
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     bpf_loader_upgradeable,
     instruction::{AccountMeta, Instruction},
     pubkey::Pubkey,
@@ -41,7 +41,7 @@ pub enum GovernanceInstruction {
     ///     The account will be created with the Realm PDA as its owner
     /// 4. `[signer]` Payer
     /// 5. `[]` System
-    /// 6. `[]` SPL Token
+    /// 6. `[]` TPL Token
     /// 7. `[]` Sysvar Rent
 
     /// 8. `[]` Council Token Mint - optional
@@ -73,7 +73,7 @@ pub enum GovernanceInstruction {
     ///  5. `[writable]` Token Owner Record account. PDA seeds: ['governance',realm, governing_token_mint, governing_token_owner]
     ///  6. `[signer]` Payer
     ///  7. `[]` System
-    ///  8. `[]` SPL Token
+    ///  8. `[]` TPL Token
     ///  9. `[]` Sysvar Rent
     DepositGoverningTokens {
         /// The amount to deposit into the realm
@@ -90,7 +90,7 @@ pub enum GovernanceInstruction {
     ///  2. `[writable]` Governing Token Destination account. All tokens will be transferred to this account
     ///  3. `[signer]` Governing Token Owner account
     ///  4. `[writable]` Token Owner  Record account. PDA seeds: ['governance',realm, governing_token_mint, governing_token_owner]
-    ///  5. `[]` SPL Token
+    ///  5. `[]` TPL Token
     WithdrawGoverningTokens {},
 
     /// Sets Governance Delegate for the given Realm and Governing Token Mint (Community or Council)
@@ -106,7 +106,7 @@ pub enum GovernanceInstruction {
         new_governance_delegate: Option<Pubkey>,
     },
 
-    /// Creates Governance account which can be used to govern any arbitrary Solana account or asset
+    /// Creates Governance account which can be used to govern any arbitrary Trezoa account or asset
     ///
     ///   0. `[]` Realm account the created Governance belongs to
     ///   1. `[writable]` Account Governance account. PDA seeds: ['account-governance', realm, governed_account]
@@ -335,7 +335,7 @@ pub enum GovernanceInstruction {
     /// Executes a Transaction in the Proposal
     /// Anybody can execute transaction once Proposal has been voted Yes and transaction_hold_up time has passed
     /// The actual transaction being executed will be signed by Governance PDA the Proposal belongs to
-    /// For example to execute Program upgrade the ProgramGovernance PDA would be used as the singer
+    /// For exatple to execute Program upgrade the ProgramGovernance PDA would be used as the singer
     ///
     ///   0. `[]` Governance account
     ///   1. `[writable]` Proposal account
@@ -351,7 +351,7 @@ pub enum GovernanceInstruction {
     ///   3. `[signer]` Current Mint authority (MintTokens and optionally FreezeAccount)
     ///   4. `[]` Governing TokenOwnerRecord account (Used only if not signed by RealmAuthority)   
     ///   5. `[signer]` Payer
-    ///   6. `[]` SPL Token program
+    ///   6. `[]` TPL Token program
     ///   7. `[]` System program
     ///   8. `[]` Sysvar Rent
     ///   8. `[signer]` Governance authority
@@ -377,7 +377,7 @@ pub enum GovernanceInstruction {
     ///   3. `[signer]` Current token account authority (AccountOwner and optionally CloseAccount)
     ///   4. `[]` Governing TokenOwnerRecord account (Used only if not signed by RealmAuthority)       
     ///   5. `[signer]` Payer
-    ///   6. `[]` SPL Token program
+    ///   6. `[]` TPL Token program
     ///   7. `[]` System program
     ///   8. `[]` Sysvar Rent
     ///   9. `[signer]` Governance authority
@@ -460,15 +460,15 @@ pub enum GovernanceInstruction {
     CreateTokenOwnerRecord {},
 
     /// Updates ProgramMetadata account
-    /// The instruction dumps information implied by the program's code into a persistent account
+    /// The instruction dumps information itplied by the program's code into a persistent account
     ///
     ///  0. `[writable]` ProgramMetadata account. PDA seeds: ['metadata']
     ///  1. `[signer]` Payer
     ///  2. `[]` System
     UpdateProgramMetadata {},
 
-    /// Creates native SOL treasury account for a Governance account
-    /// The account has no data and can be used as a payer for instructions signed by Governance PDAs or as a native SOL treasury
+    /// Creates native TRZ treasury account for a Governance account
+    /// The account has no data and can be used as a payer for instructions signed by Governance PDAs or as a native TRZ treasury
     ///
     ///  0. `[]` Governance account the treasury account is for
     ///  1. `[writable]` NativeTreasury account. PDA seeds: ['treasury', governance]
@@ -504,7 +504,7 @@ pub fn create_realm(
         AccountMeta::new(community_token_holding_address, false),
         AccountMeta::new(*payer, true),
         AccountMeta::new_readonly(system_program::id(), false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
         AccountMeta::new_readonly(sysvar::rent::id(), false),
     ];
 
@@ -597,7 +597,7 @@ pub fn deposit_governing_tokens(
         AccountMeta::new(token_owner_record_address, false),
         AccountMeta::new(*payer, true),
         AccountMeta::new_readonly(system_program::id(), false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
     ];
 
     let instruction = GovernanceInstruction::DepositGoverningTokens { amount };
@@ -635,7 +635,7 @@ pub fn withdraw_governing_tokens(
         AccountMeta::new(*governing_token_destination, false),
         AccountMeta::new_readonly(*governing_token_owner, true),
         AccountMeta::new(token_owner_record_address, false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
     ];
 
     let instruction = GovernanceInstruction::WithdrawGoverningTokens {};
@@ -797,7 +797,7 @@ pub fn create_mint_governance(
         AccountMeta::new_readonly(*governed_mint_authority, true),
         AccountMeta::new_readonly(*token_owner_record, false),
         AccountMeta::new(*payer, true),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
         AccountMeta::new_readonly(system_program::id(), false),
         AccountMeta::new_readonly(*create_authority, true),
     ];
@@ -841,7 +841,7 @@ pub fn create_token_governance(
         AccountMeta::new_readonly(*governed_token_owner, true),
         AccountMeta::new_readonly(*token_owner_record, false),
         AccountMeta::new(*payer, true),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
         AccountMeta::new_readonly(system_program::id(), false),
         AccountMeta::new_readonly(*create_authority, true),
     ];

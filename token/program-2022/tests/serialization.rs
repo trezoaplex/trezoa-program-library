@@ -1,8 +1,8 @@
 #![cfg(feature = "serde-traits")]
 
 use {
-    solana_program::program_option::COption, solana_sdk::pubkey::Pubkey,
-    spl_token_2022::instruction, std::str::FromStr,
+    trezoa_program::program_option::COption, trezoa_sdk::pubkey::Pubkey,
+    tpl_token_2022::instruction, std::str::FromStr,
 };
 
 #[test]

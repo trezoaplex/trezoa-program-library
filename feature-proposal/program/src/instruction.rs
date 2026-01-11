@@ -2,7 +2,7 @@
 
 use crate::{state::AcceptanceCriteria, *};
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     instruction::{AccountMeta, Instruction},
     msg,
     program_error::ProgramError,
@@ -24,7 +24,7 @@ pub enum FeatureProposalInstruction {
     /// * A new "acceptance" token account that holds 0 tokens, owned by the program.  Tokens
     ///   transfers to this address are irrevocable and permanent.
     /// * A new feature id account that has been funded and allocated (as described in
-    ///  `solana_program::feature`)
+    ///  `trezoa_program::feature`)
     ///
     /// On successful execution of the instruction, the feature proposer is expected to distribute
     /// the tokens in the distributor token account out to all participating parties.
@@ -34,7 +34,7 @@ pub enum FeatureProposalInstruction {
     /// `AcceptanceCriteria::deadline` then the proposal is eligible to be accepted.
     ///
     /// The `FeatureProposalInstruction::Tally` instruction must be executed, by any party, to
-    /// complete the feature acceptance process.
+    /// cotplete the feature acceptance process.
     ///
     /// Accounts expected by this instruction:
     ///
@@ -45,7 +45,7 @@ pub enum FeatureProposalInstruction {
     /// 4. `[writeable]` Acceptance token account address from `get_acceptance_token_address`
     /// 5. `[writeable]` Feature id account address from `get_feature_id_address`
     /// 6. `[]` System program
-    /// 7. `[]` SPL Token program
+    /// 7. `[]` TPL Token program
     /// 8. `[]` Rent sysvar
     ///
     Propose {
@@ -74,8 +74,8 @@ pub enum FeatureProposalInstruction {
     Tally,
 }
 
-impl Sealed for FeatureProposalInstruction {}
-impl Pack for FeatureProposalInstruction {
+itpl Sealed for FeatureProposalInstruction {}
+itpl Pack for FeatureProposalInstruction {
     const LEN: usize = 25; // see `test_get_packed_len()` for justification of "18"
 
     fn pack_into_slice(&self, dst: &mut [u8]) {
@@ -95,7 +95,7 @@ impl Pack for FeatureProposalInstruction {
     }
 }
 
-impl FeatureProposalInstruction {
+itpl FeatureProposalInstruction {
     fn pack_into_vec(&self) -> Vec<u8> {
         self.try_to_vec().expect("try_to_vec")
     }
@@ -122,8 +122,8 @@ pub fn propose(
             AccountMeta::new(distributor_token_address, false),
             AccountMeta::new(acceptance_token_address, false),
             AccountMeta::new(feature_id_address, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(sysvar::rent::id(), false),
         ],
         data: FeatureProposalInstruction::Propose {
@@ -145,7 +145,7 @@ pub fn tally(feature_proposal_address: &Pubkey) -> Instruction {
             AccountMeta::new(*feature_proposal_address, false),
             AccountMeta::new_readonly(acceptance_token_address, false),
             AccountMeta::new(feature_id_address, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
             AccountMeta::new_readonly(sysvar::clock::id(), false),
         ],
         data: FeatureProposalInstruction::Tally.pack_into_vec(),
@@ -160,7 +160,7 @@ mod tests {
     fn test_get_packed_len() {
         assert_eq!(
             FeatureProposalInstruction::get_packed_len(),
-            solana_program::borsh::get_packed_len::<FeatureProposalInstruction>()
+            trezoa_program::borsh::get_packed_len::<FeatureProposalInstruction>()
         )
     }
 

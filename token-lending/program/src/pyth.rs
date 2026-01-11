@@ -1,5 +1,5 @@
 #![allow(missing_docs)]
-/// Derived from https://github.com/project-serum/anchor/blob/9224e0fa99093943a6190e396bccbc3387e5b230/examples/pyth/programs/pyth/src/pc.rs
+/// Derived from https://github.com/trezoa-serum/trezoa/blob/9224e0fa99093943a6190e396bccbc3387e5b230/exatples/pyth/programs/pyth/src/pc.rs
 use bytemuck::{
     cast_slice, cast_slice_mut, from_bytes, from_bytes_mut, try_cast_slice, try_cast_slice_mut,
     Pod, PodCastError, Zeroable,
@@ -98,10 +98,10 @@ pub struct Price {
 }
 
 #[cfg(target_endian = "little")]
-unsafe impl Zeroable for Price {}
+unsafe itpl Zeroable for Price {}
 
 #[cfg(target_endian = "little")]
-unsafe impl Pod for Price {}
+unsafe itpl Pod for Price {}
 
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -115,10 +115,10 @@ pub struct Product {
 }
 
 #[cfg(target_endian = "little")]
-unsafe impl Zeroable for Product {}
+unsafe itpl Zeroable for Product {}
 
 #[cfg(target_endian = "little")]
-unsafe impl Pod for Product {}
+unsafe itpl Pod for Product {}
 
 pub fn load<T: Pod>(data: &[u8]) -> Result<&T, PodCastError> {
     let size = size_of::<T>();

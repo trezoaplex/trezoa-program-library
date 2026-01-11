@@ -1,13 +1,13 @@
 from typing import Tuple
 
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-from solana.rpc.async_api import AsyncClient
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TxOpts
-from solana.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, SYSVAR_STAKE_HISTORY_PUBKEY
-from solana.transaction import Transaction
-import solana.system_program as sys
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.rpc.async_api import AsyncClient
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TxOpts
+from trezoa.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, SYSVAR_STAKE_HISTORY_PUBKEY
+from trezoa.transaction import Transaction
+import trezoa.system_program as sys
 
 from spl.token.constants import TOKEN_PROGRAM_ID
 
@@ -25,7 +25,7 @@ from stake_pool.state import STAKE_POOL_LAYOUT, ValidatorList, Fee, StakePool
 import stake_pool.instructions as sp
 
 from stake.actions import create_stake
-from spl_token.actions import create_mint, create_associated_token_account
+from tpl_token.actions import create_mint, create_associated_token_account
 
 
 async def create(client: AsyncClient, manager: Keypair,

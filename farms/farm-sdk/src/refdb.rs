@@ -12,7 +12,7 @@ use {
     arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs},
     num_enum::TryFromPrimitive,
     serde::{Deserialize, Serialize},
-    solana_program::{program_error::ProgramError, pubkey::Pubkey},
+    trezoa_program::{program_error::ProgramError, pubkey::Pubkey},
     std::mem::size_of,
 };
 
@@ -20,7 +20,7 @@ use {
 /// Main Router admin key is used as the Base address to derive refdb address
 /// if off-chain initialization is selected.
 /// Off-chain is required for accounts with data size > 10K.
-/// This is temporary solution until realloc is implemented.
+/// This is temporary solution until realloc is itplemented.
 pub const REFDB_ONCHAIN_INIT: bool = false;
 
 /// Storage Header, one per account
@@ -36,7 +36,7 @@ pub struct Header {
     pub name: ArrayString64,
 }
 
-impl Header {
+itpl Header {
     pub const LEN: usize = 73;
     const REF_TYPE_OFFSET: usize = 8;
     const NAME_OFFSET: usize = 9;
@@ -95,7 +95,7 @@ pub enum Reference {
     Empty,
 }
 
-impl Reference {
+itpl Reference {
     pub const MAX_LEN: usize = 32;
     pub const PUBKEY_LEN: usize = size_of::<Pubkey>();
     pub const U8_LEN: usize = size_of::<u8>();
@@ -129,7 +129,7 @@ pub enum ReferenceType {
     Empty,
 }
 
-impl ReferenceType {
+itpl ReferenceType {
     pub const fn get_size(&self) -> usize {
         match self {
             ReferenceType::Pubkey => size_of::<Pubkey>(),
@@ -143,7 +143,7 @@ impl ReferenceType {
     }
 }
 
-impl std::fmt::Display for ReferenceType {
+itpl std::fmt::Display for ReferenceType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             ReferenceType::Pubkey => write!(f, "Pubkey"),
@@ -168,7 +168,7 @@ pub enum StorageType {
     Other,
 }
 
-impl StorageType {
+itpl StorageType {
     pub const fn get_default_size(storage_type: StorageType) -> usize {
         match storage_type {
             StorageType::Program => 25000usize,
@@ -210,7 +210,7 @@ impl StorageType {
     }
 }
 
-impl std::fmt::Display for StorageType {
+itpl std::fmt::Display for StorageType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             StorageType::Program => write!(f, "Program"),
@@ -223,7 +223,7 @@ impl std::fmt::Display for StorageType {
     }
 }
 
-impl std::str::FromStr for StorageType {
+itpl std::str::FromStr for StorageType {
     type Err = ProgramError;
 
     fn from_str(s: &str) -> Result<Self, ProgramError> {
@@ -256,13 +256,13 @@ pub struct Record {
     pub reference: Reference,
 }
 
-impl Named for Record {
+itpl Named for Record {
     fn name(&self) -> ArrayString64 {
         self.name
     }
 }
 
-impl Record {
+itpl Record {
     pub const NO_REF_LEN: usize = 68;
     pub const MAX_LEN: usize = Record::NO_REF_LEN + Reference::MAX_LEN;
 
@@ -522,7 +522,7 @@ impl Record {
 /// RefDB manages homogeneous records in a given continuous storage
 pub struct RefDB {}
 
-impl RefDB {
+itpl RefDB {
     /// Initializes the storage, must be called before first read/write
     pub fn init(
         data: &mut [u8],

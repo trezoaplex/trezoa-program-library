@@ -1,4 +1,4 @@
-import { ConfirmOptions, Connection, PublicKey, sendAndConfirmTransaction, Signer, Transaction } from '@solana/web3.js';
+import { ConfirmOptions, Connection, PublicKey, sendAndConfirmTransaction, Signer, Transaction } from '@trezoa/web3.js';
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '../constants';
 import { createAssociatedTokenAccountInstruction } from '../instructions/index';
 import { getAssociatedTokenAddress } from '../state/index';
@@ -11,8 +11,8 @@ import { getAssociatedTokenAddress } from '../state/index';
  * @param mint                     Mint for the account
  * @param owner                    Owner of the new account
  * @param confirmOptions           Options for confirming the transaction
- * @param programId                SPL Token program account
- * @param associatedTokenProgramId SPL Associated Token program account
+ * @param programId                TPL Token program account
+ * @param associatedTokenProgramId TPL Associated Token program account
  *
  * @return Address of the new associated token account
  */

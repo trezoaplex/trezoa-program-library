@@ -9,11 +9,11 @@
       "mintAddress": "CzPDyvotTcxNqtPne32yUiEVQ6jk42HZi1Y3hUu7qf7f",
       "decimals": 6
     },
-    "RAY-SOL": {
-      "symbol": "RAY-SOL",
-      "name": "RAY-SOL LP",
+    "RAY-TRZ": {
+      "symbol": "RAY-TRZ",
+      "name": "RAY-TRZ LP",
       "coin": "RAY",
-      "pc": "SOL",
+      "pc": "TRZ",
       "mintAddress": "134Cct3CSdRCbYgq5SkwmHgfwjJ7EM5cG9PzqffWqECx",
       "decimals": 6
     },
@@ -73,11 +73,11 @@
       "mintAddress": "DSX5E21RE9FB9hM8Nh8xcXQfPK6SzRaJiywemHBSsfup",
       "decimals": 6
     },
-    "RAY-SOL-V3": {
-      "symbol": "RAY-SOL",
-      "name": "RAY-SOL V3 LP",
+    "RAY-TRZ-V3": {
+      "symbol": "RAY-TRZ",
+      "name": "RAY-TRZ V3 LP",
       "coin": "RAY",
-      "pc": "SOL",
+      "pc": "TRZ",
       "mintAddress": "F5PPQHGcznZ2FxD9JaxJMXaf7XkaFFJ6zzTBcW8osQjw",
       "decimals": 6
     },
@@ -129,10 +129,10 @@
       "mintAddress": "C3sT1R3nsw4AVdepvLTLKr5Gvszr7jufyBWUCvy4TUvT",
       "decimals": 6
     },
-    "SOL-USDC-V4": {
-      "symbol": "SOL-USDC",
-      "name": "SOL-USDC LP",
-      "coin": "SOL",
+    "TRZ-USDC-V4": {
+      "symbol": "TRZ-USDC",
+      "name": "TRZ-USDC LP",
+      "coin": "TRZ",
       "pc": "USDC",
       "mintAddress": "8HoQnePLqPj4M7PUDzfw8e3Ymdwgc7NLGnaTUapubyvu",
       "decimals": 9
@@ -209,10 +209,10 @@
       "mintAddress": "2Vyyeuyd15Gp8aH6uKE72c4hxc8TVSLibxDP9vzspQWG",
       "decimals": 0
     },
-    "SOL-USDT-V4": {
-      "symbol": "SOL-USDT",
-      "name": "SOL-USDT LP",
-      "coin": "SOL",
+    "TRZ-USDT-V4": {
+      "symbol": "TRZ-USDT",
+      "name": "TRZ-USDT LP",
+      "coin": "TRZ",
       "pc": "USDT",
       "mintAddress": "Epm4KfTj4DMrvqn6Bwg2Tr2N8vhQuNbuK8bESFp4k33K",
       "decimals": 9
@@ -337,11 +337,11 @@
       "mintAddress": "9VoY3VERETuc2FoadMSYYizF26mJinY514ZpEzkHMtwG",
       "decimals": 6
     },
-    "SRM-SOL-V4": {
-      "symbol": "SRM-SOL",
-      "name": "SRM-SOL LP",
+    "SRM-TRZ-V4": {
+      "symbol": "SRM-TRZ",
+      "name": "SRM-TRZ LP",
       "coin": "SRM",
-      "pc": "SOL",
+      "pc": "TRZ",
       "mintAddress": "AKJHspCwDhABucCxNLXUSfEzb7Ny62RqFtC9uNjJi4fq",
       "decimals": 6
     },
@@ -481,11 +481,11 @@
       "mintAddress": "mjQH33MqZv5aKAbKHi8dG3g3qXeRQqq1GFcXceZkNSr",
       "decimals": 6
     },
-    "RAY-SOL-V4": {
-      "symbol": "RAY-SOL",
-      "name": "RAY-SOL LP",
+    "RAY-TRZ-V4": {
+      "symbol": "RAY-TRZ",
+      "name": "RAY-TRZ LP",
       "coin": "RAY",
-      "pc": "SOL",
+      "pc": "TRZ",
       "mintAddress": "89ZKE4aoyfLBe2RuV6jM3JGNhaV18Nxh8eNtjRcndBip",
       "decimals": 6
     },
@@ -513,11 +513,11 @@
       "mintAddress": "4xTpJ4p76bAeggXoYywpCCNKfJspbuRzZ79R7pRhbqSf",
       "decimals": 9
     },
-    "mSOL-SOL-V4": {
-      "symbol": "mSOL-SOL",
-      "name": "mSOL-SOL LP",
+    "mSOL-TRZ-V4": {
+      "symbol": "mSOL-TRZ",
+      "name": "mSOL-TRZ LP",
       "coin": "mSOL",
-      "pc": "SOL",
+      "pc": "TRZ",
       "mintAddress": "5ijRoAHVgd5T5CNtK5KDRUBZ7Bffb69nktMj5n6ks6m4",
       "decimals": 9
     },
@@ -641,11 +641,11 @@
       "mintAddress": "A7GCVHA8NSsbdFscHdoNU41tL1TRKNmCH4K94CgcLK9F",
       "decimals": 6
     },
-    "ETH-SOL-V4": {
-      "symbol": "ETH-SOL",
-      "name": "ETH-SOL LP",
+    "ETH-TRZ-V4": {
+      "symbol": "ETH-TRZ",
+      "name": "ETH-TRZ LP",
       "coin": "ETH",
-      "pc": "SOL",
+      "pc": "TRZ",
       "mintAddress": "GKfgC86iJoMjwAtcyiLu6nWnjggqUXsDQihXkP14fDez",
       "decimals": 6
     },

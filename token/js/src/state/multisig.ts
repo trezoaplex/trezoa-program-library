@@ -1,6 +1,6 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { bool, publicKey } from '@solana/buffer-layout-utils';
-import { Commitment, Connection, PublicKey } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { bool, publicKey } from '@trezoa/buffer-layout-utils';
+import { Commitment, Connection, PublicKey } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { TokenAccountNotFoundError, TokenInvalidAccountOwnerError, TokenInvalidAccountSizeError } from '../errors';
 
@@ -58,7 +58,7 @@ export const MULTISIG_SIZE = MultisigLayout.span;
  * @param connection Connection to use
  * @param address    Multisig account
  * @param commitment Desired level of commitment for querying the state
- * @param programId  SPL Token program account
+ * @param programId  TPL Token program account
  *
  * @return Multisig information
  */

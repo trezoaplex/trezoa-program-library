@@ -1,14 +1,14 @@
-//! Solana Farm Client Farm Instructions
+//! Trezoa Farm Client Farm Instructions
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{farm::FarmRoute, instruction::amm::AmmInstruction},
-    solana_sdk::{instruction::Instruction, pubkey::Pubkey},
+    trezoa_farm_sdk::{farm::FarmRoute, instruction::amm::AmmInstruction},
+    trezoa_sdk::{instruction::Instruction, pubkey::Pubkey},
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Creates a new Instruction for tokens staking
     pub fn new_instruction_stake(
         &self,

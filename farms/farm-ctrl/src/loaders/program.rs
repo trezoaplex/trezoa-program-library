@@ -4,9 +4,9 @@ use {
     crate::config::Config,
     log::info,
     serde::Deserialize,
-    solana_farm_client::client::FarmClient,
-    solana_farm_sdk::{id::ProgramIDType, pack::pubkey_deserialize},
-    solana_sdk::pubkey::Pubkey,
+    trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::{id::ProgramIDType, pack::pubkey_deserialize},
+    trezoa_sdk::pubkey::Pubkey,
 };
 
 #[derive(Deserialize, Debug)]

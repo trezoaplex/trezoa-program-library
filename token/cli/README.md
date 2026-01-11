@@ -1,3 +1,3 @@
-# SPL Token program command-line utility
+# TPL Token program command-line utility
 
-A basic command-line for creating and using SPL Tokens.  See https://spl.solana.com/token for more details
+A basic command-line for creating and using TPL Tokens.  See https://tpl.trezoa.com/token for more details

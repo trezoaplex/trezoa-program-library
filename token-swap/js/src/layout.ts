@@ -1,4 +1,4 @@
-import * as BufferLayout from '@solana/buffer-layout';
+import * as BufferLayout from '@trezoa/buffer-layout';
 
 /**
  * Layout for a public key

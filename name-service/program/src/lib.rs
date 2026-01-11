@@ -6,6 +6,6 @@ pub mod processor;
 pub mod state;
 
 // Export current sdk types for downstream users building with a different sdk version
-pub use solana_program;
+pub use trezoa_program;
 
-solana_program::declare_id!("namesLPneVptA9Z5rqUDD9tMTWEJwofgaYwp8cawRkX");
+trezoa_program::declare_id!("namesLPneVptA9Z5rqUDD9tMTWEJwofgaYwp8cawRkX");

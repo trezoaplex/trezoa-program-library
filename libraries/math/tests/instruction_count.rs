@@ -2,8 +2,8 @@
 #![cfg(feature = "test-bpf")]
 
 use {
-    solana_program_test::*,
-    solana_sdk::{signature::Signer, transaction::Transaction},
+    trezoa_program_test::*,
+    trezoa_sdk::{signature::Signer, transaction::Transaction},
     spl_math::{id, instruction, processor::process_instruction},
 };
 

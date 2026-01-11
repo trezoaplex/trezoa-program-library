@@ -3,9 +3,9 @@ import {
   Connection,
   Keypair,
   Transaction,
-  LAMPORTS_PER_SOL,
+  LAMPORTS_PER_TRZ,
   sendAndConfirmTransaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 test('transaction: live', async () => {
   const url = 'http://localhost:8899';
@@ -15,7 +15,7 @@ test('transaction: live', async () => {
 
   const airdropSignature = await connection.requestAirdrop(
     signer.publicKey,
-    LAMPORTS_PER_SOL / 10,
+    LAMPORTS_PER_TRZ / 10,
   );
   await connection.confirmTransaction(airdropSignature, 'confirmed');
 

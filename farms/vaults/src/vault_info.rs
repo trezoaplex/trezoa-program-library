@@ -2,12 +2,12 @@
 
 use {
     crate::{clock, traits::VaultParams},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         refdb,
         refdb::{RefDB, Reference, ReferenceType},
         string::{str_to_as64, ArrayString64},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, clock::UnixTimestamp, entrypoint::ProgramResult,
         program_error::ProgramError, pubkey::Pubkey,
     },
@@ -19,7 +19,7 @@ pub struct VaultInfo<'a, 'b> {
     pub data: RefMut<'a, &'b mut [u8]>,
 }
 
-impl<'a, 'b> VaultInfo<'a, 'b> {
+itpl<'a, 'b> VaultInfo<'a, 'b> {
     pub const LEN: usize = 1061; //StorageType::get_storage_size_for_records(ReferenceType::U64, 13);
     pub const CRANK_TIME_INDEX: usize = 0;
     pub const CRANK_STEP_INDEX: usize = 1;

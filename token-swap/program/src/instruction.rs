@@ -4,7 +4,7 @@
 
 use crate::curve::{base::SwapCurve, fees::Fees};
 use crate::error::SwapError;
-use solana_program::{
+use trezoa_program::{
     instruction::{AccountMeta, Instruction},
     program_error::ProgramError,
     program_pack::Pack,
@@ -187,7 +187,7 @@ pub enum SwapInstruction {
     WithdrawSingleTokenTypeExactAmountOut(WithdrawSingleTokenTypeExactAmountOut),
 }
 
-impl SwapInstruction {
+itpl SwapInstruction {
     /// Unpacks a byte buffer into a [SwapInstruction](enum.SwapInstruction.html).
     pub fn unpack(input: &[u8]) -> Result<Self, ProgramError> {
         let (&tag, rest) = input.split_first().ok_or(SwapError::InvalidInstruction)?;

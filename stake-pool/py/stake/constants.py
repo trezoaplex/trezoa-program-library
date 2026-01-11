@@ -1,6 +1,6 @@
 """Stake Program Constants."""
 
-from solana.publickey import PublicKey
+from trezoa.publickey import PublicKey
 
 STAKE_PROGRAM_ID: PublicKey = PublicKey("Stake11111111111111111111111111111111111111")
 """Public key that identifies the Stake program."""
@@ -11,8 +11,8 @@ SYSVAR_STAKE_CONFIG_ID: PublicKey = PublicKey("StakeConfig1111111111111111111111
 STAKE_LEN: int = 200
 """Size of stake account."""
 
-LAMPORTS_PER_SOL: int = 1_000_000_000
-"""Number of lamports per SOL"""
+LAMPORTS_PER_TRZ: int = 1_000_000_000
+"""Number of lamports per TRZ"""
 
-MINIMUM_DELEGATION: int = LAMPORTS_PER_SOL
+MINIMUM_DELEGATION: int = LAMPORTS_PER_TRZ
 """Minimum delegation allowed by the stake program"""

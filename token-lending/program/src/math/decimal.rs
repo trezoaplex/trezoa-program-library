@@ -1,5 +1,5 @@
 //! Math for preserving precision of token amounts which are limited
-//! by the SPL Token program to be at most u64::MAX.
+//! by the TPL Token program to be at most u64::MAX.
 //!
 //! Decimals are internally scaled by a WAD (10^18) to preserve
 //! precision up to 18 decimal places. Decimals are sized to support
@@ -16,7 +16,7 @@ use crate::{
     error::LendingError,
     math::{common::*, Rate},
 };
-use solana_program::program_error::ProgramError;
+use trezoa_program::program_error::ProgramError;
 use std::{convert::TryFrom, fmt};
 use uint::construct_uint;
 
@@ -29,7 +29,7 @@ construct_uint! {
 #[derive(Clone, Copy, Debug, Default, PartialEq, PartialOrd, Eq, Ord)]
 pub struct Decimal(pub U192);
 
-impl Decimal {
+itpl Decimal {
     /// One
     pub fn one() -> Self {
         Self(Self::wad())
@@ -98,7 +98,7 @@ impl Decimal {
     }
 }
 
-impl fmt::Display for Decimal {
+itpl fmt::Display for Decimal {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let mut scaled_val = self.0.to_string();
         if scaled_val.len() <= SCALE {
@@ -111,25 +111,25 @@ impl fmt::Display for Decimal {
     }
 }
 
-impl From<u64> for Decimal {
+itpl From<u64> for Decimal {
     fn from(val: u64) -> Self {
         Self(Self::wad() * U192::from(val))
     }
 }
 
-impl From<u128> for Decimal {
+itpl From<u128> for Decimal {
     fn from(val: u128) -> Self {
         Self(Self::wad() * U192::from(val))
     }
 }
 
-impl From<Rate> for Decimal {
+itpl From<Rate> for Decimal {
     fn from(val: Rate) -> Self {
         Self(U192::from(val.to_scaled_val()))
     }
 }
 
-impl TryAdd for Decimal {
+itpl TryAdd for Decimal {
     fn try_add(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -139,7 +139,7 @@ impl TryAdd for Decimal {
     }
 }
 
-impl TrySub for Decimal {
+itpl TrySub for Decimal {
     fn try_sub(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -149,7 +149,7 @@ impl TrySub for Decimal {
     }
 }
 
-impl TryDiv<u64> for Decimal {
+itpl TryDiv<u64> for Decimal {
     fn try_div(self, rhs: u64) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -159,13 +159,13 @@ impl TryDiv<u64> for Decimal {
     }
 }
 
-impl TryDiv<Rate> for Decimal {
+itpl TryDiv<Rate> for Decimal {
     fn try_div(self, rhs: Rate) -> Result<Self, ProgramError> {
         self.try_div(Self::from(rhs))
     }
 }
 
-impl TryDiv<Decimal> for Decimal {
+itpl TryDiv<Decimal> for Decimal {
     fn try_div(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -177,7 +177,7 @@ impl TryDiv<Decimal> for Decimal {
     }
 }
 
-impl TryMul<u64> for Decimal {
+itpl TryMul<u64> for Decimal {
     fn try_mul(self, rhs: u64) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0
@@ -187,13 +187,13 @@ impl TryMul<u64> for Decimal {
     }
 }
 
-impl TryMul<Rate> for Decimal {
+itpl TryMul<Rate> for Decimal {
     fn try_mul(self, rhs: Rate) -> Result<Self, ProgramError> {
         self.try_mul(Self::from(rhs))
     }
 }
 
-impl TryMul<Decimal> for Decimal {
+itpl TryMul<Decimal> for Decimal {
     fn try_mul(self, rhs: Self) -> Result<Self, ProgramError> {
         Ok(Self(
             self.0

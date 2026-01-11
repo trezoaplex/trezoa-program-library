@@ -9,13 +9,13 @@ fn test_pool_ray_srm() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "RAY",
                 amount: 0.111,
             },
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "SRM",
                 amount: 0.111,
             },
@@ -33,13 +33,13 @@ fn test_pool_ray_srm_latest() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "RAY",
                 amount: 0.111,
             },
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "SRM",
                 amount: 0.111,
             },
@@ -57,7 +57,7 @@ fn test_pool_polis_ray() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "RAY",
                 amount: 0.222,
             },
@@ -86,7 +86,7 @@ fn test_pool_polis_ray_latest() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "RAY",
                 amount: 0.222,
             },
@@ -115,7 +115,7 @@ fn test_pool_grape_usdc() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.222,
             },
@@ -144,7 +144,7 @@ fn test_pool_fida_ray() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "RAY",
                 amount: 0.21111111,
             },
@@ -169,10 +169,10 @@ fn test_pool_fida_ray() {
 #[ignore]
 fn test_pool_ray_sol() {
     pool_actions::run_test(
-        "RDM.RAY-SOL-V4",
+        "RDM.RAY-TRZ-V4",
         vec![utils::Swap {
             protocol: "RDM",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "RAY",
             amount: 0.09999999,
         }],
@@ -185,10 +185,10 @@ fn test_pool_ray_sol() {
 #[ignore]
 fn test_pool_ray_sol_latest() {
     pool_actions::run_test(
-        "RDM.RAY-SOL",
+        "RDM.RAY-TRZ",
         vec![utils::Swap {
             protocol: "RDM",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "RAY",
             amount: 0.09999999,
         }],
@@ -201,10 +201,10 @@ fn test_pool_ray_sol_latest() {
 #[ignore]
 fn test_pool_sol_usdc() {
     pool_actions::run_test(
-        "RDM.SOL-USDC-V4",
+        "RDM.TRZ-USDC-V4",
         vec![utils::Swap {
             protocol: "RDM",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "USDC",
             amount: 0.10000001,
         }],
@@ -217,10 +217,10 @@ fn test_pool_sol_usdc() {
 #[ignore]
 fn test_pool_sol_usdc_latest() {
     pool_actions::run_test(
-        "RDM.SOL-USDC",
+        "RDM.TRZ-USDC",
         vec![utils::Swap {
             protocol: "RDM",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "USDC",
             amount: 0.10000001,
         }],
@@ -237,13 +237,13 @@ fn test_pool_msol_usdc() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "MSOL",
                 amount: 0.10000001,
             },
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.1111,
             },
@@ -261,13 +261,13 @@ fn test_pool_ray_usdc() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "RAY",
                 amount: 0.10000001,
             },
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.09999999,
             },

@@ -1,14 +1,14 @@
-"""SPL Stake Pool Instructions."""
+"""TPL Stake Pool Instructions."""
 
 from enum import IntEnum
 from typing import List, NamedTuple, Optional
 from construct import Struct, Switch, Int8ul, Int32ul, Int64ul, Pass  # type: ignore
 
-from solana.publickey import PublicKey
-from solana.transaction import AccountMeta, TransactionInstruction
-from solana.system_program import SYS_PROGRAM_ID
-from solana.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, SYSVAR_STAKE_HISTORY_PUBKEY
-from spl.token.constants import TOKEN_PROGRAM_ID
+from trezoa.publickey import PublicKey
+from trezoa.transaction import AccountMeta, TransactionInstruction
+from trezoa.system_program import SYS_PROGRAM_ID
+from trezoa.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, SYSVAR_STAKE_HISTORY_PUBKEY
+from tpl.token.constants import TOKEN_PROGRAM_ID
 
 from stake.constants import STAKE_PROGRAM_ID, SYSVAR_STAKE_CONFIG_ID
 from stake_pool.constants import find_stake_program_address, find_transient_stake_program_address
@@ -32,9 +32,9 @@ class FundingType(IntEnum):
     STAKE_DEPOSIT = 0
     """Sets the stake deposit authority."""
     SOL_DEPOSIT = 1
-    """Sets the SOL deposit authority."""
+    """Sets the TRZ deposit authority."""
     SOL_WITHDRAW = 2
-    """Sets the SOL withdraw authority."""
+    """Sets the TRZ withdraw authority."""
 
 
 class InitializeParams(NamedTuple):
@@ -42,7 +42,7 @@ class InitializeParams(NamedTuple):
 
     # Accounts
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """[w] Stake Pool account to initialize."""
     manager: PublicKey
@@ -60,7 +60,7 @@ class InitializeParams(NamedTuple):
     manager_fee_account: PublicKey
     """[w] Manager's fee account"""
     token_program_id: PublicKey
-    """[] SPL Token program id."""
+    """[] TPL Token program id."""
 
     # Params
     epoch_fee: Fee
@@ -83,7 +83,7 @@ class AddValidatorToPoolParams(NamedTuple):
     """(Staker only) Adds stake account delegated to validator to the pool's list of managed validators."""
 
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool."""
     staker: PublicKey
@@ -116,7 +116,7 @@ class RemoveValidatorFromPoolParams(NamedTuple):
     """(Staker only) Removes validator from the pool."""
 
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool."""
     staker: PublicKey
@@ -132,7 +132,7 @@ class RemoveValidatorFromPoolParams(NamedTuple):
     transient_stake: PublicKey
     """`[]` Transient stake account, to check that there's no activation ongoing."""
     destination_stake: PublicKey
-    """`[w]` Destination stake account, to receive the minimum SOL from the validator stake account."""
+    """`[w]` Destination stake account, to receive the minimum TRZ from the validator stake account."""
     clock_sysvar: PublicKey
     """'[]' Stake config sysvar."""
     stake_program_id: PublicKey
@@ -144,7 +144,7 @@ class DecreaseValidatorStakeParams(NamedTuple):
 
     # Accounts
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[]` Stake pool."""
     staker: PublicKey
@@ -178,7 +178,7 @@ class IncreaseValidatorStakeParams(NamedTuple):
 
     # Accounts
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[]` Stake pool."""
     staker: PublicKey
@@ -224,7 +224,7 @@ class UpdateValidatorListBalanceParams(NamedTuple):
 
     # Accounts
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[]` Stake pool."""
     withdraw_authority: PublicKey
@@ -253,7 +253,7 @@ class UpdateStakePoolBalanceParams(NamedTuple):
     """Updates total pool balance based on balances in the reserve and validator list."""
 
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool."""
     withdraw_authority: PublicKey
@@ -274,7 +274,7 @@ class CleanupRemovedValidatorEntriesParams(NamedTuple):
     """Cleans up validator stake account entries marked as `ReadyForRemoval`"""
 
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool."""
     validator_list: PublicKey
@@ -285,7 +285,7 @@ class DepositStakeParams(NamedTuple):
     """Deposits a stake account into the pool in exchange for pool tokens"""
 
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool"""
     validator_list: PublicKey
@@ -322,7 +322,7 @@ class WithdrawStakeParams(NamedTuple):
     """Withdraws a stake account from the pool in exchange for pool tokens"""
 
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool"""
     validator_list: PublicKey
@@ -368,12 +368,12 @@ class SetStakerParams(NamedTuple):
 
 
 class DepositSolParams(NamedTuple):
-    """Deposit SOL directly into the pool's reserve account. The output is a "pool" token
+    """Deposit TRZ directly into the pool's reserve account. The output is a "pool" token
     representing ownership into the pool. Inputs are converted to the current ratio."""
 
     # Accounts
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool."""
     withdraw_authority: PublicKey
@@ -397,11 +397,11 @@ class DepositSolParams(NamedTuple):
 
     # Params
     amount: int
-    """Amount of SOL to deposit"""
+    """Amount of TRZ to deposit"""
 
     # Optional
     deposit_authority: Optional[PublicKey] = None
-    """`[s]` (Optional) Stake pool sol deposit authority."""
+    """`[s]` (Optional) Stake pool trz deposit authority."""
 
 
 class SetFundingAuthorityParams(NamedTuple):
@@ -409,11 +409,11 @@ class SetFundingAuthorityParams(NamedTuple):
 
 
 class WithdrawSolParams(NamedTuple):
-    """Withdraw SOL directly from the pool's reserve account."""
+    """Withdraw TRZ directly from the pool's reserve account."""
 
     # Accounts
     program_id: PublicKey
-    """SPL Stake Pool program account."""
+    """TPL Stake Pool program account."""
     stake_pool: PublicKey
     """`[w]` Stake pool."""
     withdraw_authority: PublicKey
@@ -445,7 +445,7 @@ class WithdrawSolParams(NamedTuple):
 
     # Optional
     sol_withdraw_authority: Optional[PublicKey] = None
-    """`[s]` (Optional) Stake pool sol withdraw authority."""
+    """`[s]` (Optional) Stake pool trz withdraw authority."""
 
 
 class InstructionType(IntEnum):
@@ -674,7 +674,7 @@ def remove_validator_from_pool_with_vote(
 
 
 def deposit_stake(params: DepositStakeParams) -> TransactionInstruction:
-    """Creates a transaction instruction to deposit SOL into a stake pool."""
+    """Creates a transaction instruction to deposit TRZ into a stake pool."""
     keys = [
         AccountMeta(pubkey=params.stake_pool, is_signer=False, is_writable=True),
         AccountMeta(pubkey=params.validator_list, is_signer=False, is_writable=True),
@@ -705,7 +705,7 @@ def deposit_stake(params: DepositStakeParams) -> TransactionInstruction:
 
 
 def withdraw_stake(params: WithdrawStakeParams) -> TransactionInstruction:
-    """Creates a transaction instruction to withdraw SOL from a stake pool."""
+    """Creates a transaction instruction to withdraw TRZ from a stake pool."""
     return TransactionInstruction(
         keys=[
             AccountMeta(pubkey=params.stake_pool, is_signer=False, is_writable=True),
@@ -733,7 +733,7 @@ def withdraw_stake(params: WithdrawStakeParams) -> TransactionInstruction:
 
 
 def deposit_sol(params: DepositSolParams) -> TransactionInstruction:
-    """Creates a transaction instruction to deposit SOL into a stake pool."""
+    """Creates a transaction instruction to deposit TRZ into a stake pool."""
     keys = [
         AccountMeta(pubkey=params.stake_pool, is_signer=False, is_writable=True),
         AccountMeta(pubkey=params.withdraw_authority, is_signer=False, is_writable=False),
@@ -761,7 +761,7 @@ def deposit_sol(params: DepositSolParams) -> TransactionInstruction:
 
 
 def withdraw_sol(params: WithdrawSolParams) -> TransactionInstruction:
-    """Creates a transaction instruction to withdraw SOL from a stake pool."""
+    """Creates a transaction instruction to withdraw TRZ from a stake pool."""
     keys = [
         AccountMeta(pubkey=params.stake_pool, is_signer=False, is_writable=True),
         AccountMeta(pubkey=params.withdraw_authority, is_signer=False, is_writable=False),

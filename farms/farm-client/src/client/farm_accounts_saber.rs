@@ -1,15 +1,15 @@
-//! Solana Farm Client Saber Farms accounts builder
+//! Trezoa Farm Client Saber Farms accounts builder
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{farm::FarmRoute, id::zero},
-    solana_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
+    trezoa_farm_sdk::{farm::FarmRoute, id::zero},
+    trezoa_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
     std::vec::Vec,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns instruction accounts for tokens staking in a Saber farm
     pub fn get_stake_accounts_saber(
         &self,
@@ -44,7 +44,7 @@ impl FarmClient {
                 false,
             ));
             accounts.push(AccountMeta::new_readonly(farm.farm_program_id, false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(user_info_account, false));
             accounts.push(AccountMeta::new(user_vault_account, false));
             accounts.push(AccountMeta::new(quarry, false));
@@ -88,7 +88,7 @@ impl FarmClient {
                 false,
             ));
             accounts.push(AccountMeta::new_readonly(farm.farm_program_id, false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(user_info_account, false));
             accounts.push(AccountMeta::new(user_vault_account, false));
             accounts.push(AccountMeta::new(quarry, false));
@@ -147,7 +147,7 @@ impl FarmClient {
                 false,
             ));
             accounts.push(AccountMeta::new_readonly(farm.farm_program_id, false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(zero::id(), false));
             accounts.push(AccountMeta::new(user_info_account, false));
 

@@ -8,6 +8,6 @@ use {
 #[repr(transparent)]
 pub struct ImmutableOwner;
 
-impl Extension for ImmutableOwner {
+itpl Extension for ImmutableOwner {
     const TYPE: ExtensionType = ExtensionType::ImmutableOwner;
 }

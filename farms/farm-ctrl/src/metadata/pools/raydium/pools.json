@@ -25,10 +25,10 @@
       "official": true
     },
     {
-      "name": "RAY-SOL",
+      "name": "RAY-TRZ",
       "coin": "RAY",
-      "pc": "SOL",
-      "lp": "LP.RDM.RAY-SOL",
+      "pc": "TRZ",
+      "lp": "LP.RDM.RAY-TRZ",
       "version": 2,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V2",
       "ammId": "5Ytcen7ZQRWA8Dt4EGyVJngyqDL36ZKAGSTVKxbDGZPN",
@@ -209,10 +209,10 @@
       "official": true
     },
     {
-      "name": "RAY-SOL",
+      "name": "RAY-TRZ",
       "coin": "RAY",
-      "pc": "SOL",
-      "lp": "LP.RDM.RAY-SOL-V3",
+      "pc": "TRZ",
+      "lp": "LP.RDM.RAY-TRZ-V3",
       "version": 3,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V3",
       "ammId": "HeRUVkQyPuJAPFXUkTaJaWzimBopWbJ54q5DCMuPpBY4",
@@ -385,10 +385,10 @@
       "official": true
     },
     {
-      "name": "SOL-USDC",
-      "coin": "SOL",
+      "name": "TRZ-USDC",
+      "coin": "TRZ",
       "pc": "USDC",
-      "lp": "LP.RDM.SOL-USDC-V4",
+      "lp": "LP.RDM.TRZ-USDC-V4",
       "version": 4,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V4",
       "ammId": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
@@ -645,10 +645,10 @@
       "official": true
     },
     {
-      "name": "SOL-USDT",
-      "coin": "SOL",
+      "name": "TRZ-USDT",
+      "coin": "TRZ",
       "pc": "USDT",
-      "lp": "LP.RDM.SOL-USDT-V4",
+      "lp": "LP.RDM.TRZ-USDT-V4",
       "version": 4,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V4",
       "ammId": "7XawhbbxtsRcQA8KTkHT9f9nc6d69UwqCDh6U5EEbEmX",
@@ -1061,10 +1061,10 @@
       "official": true
     },
     {
-      "name": "SRM-SOL",
+      "name": "SRM-TRZ",
       "coin": "SRM",
-      "pc": "SOL",
-      "lp": "LP.RDM.SRM-SOL-V4",
+      "pc": "TRZ",
+      "lp": "LP.RDM.SRM-TRZ-V4",
       "version": 4,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V4",
       "ammId": "EvWJC2mnmu9C9aQrsJLXw8FhUcwBzFEUQsP1E5Y6a5N7",
@@ -1529,10 +1529,10 @@
       "official": true
     },
     {
-      "name": "RAY-SOL",
+      "name": "RAY-TRZ",
       "coin": "RAY",
-      "pc": "SOL",
-      "lp": "LP.RDM.RAY-SOL-V4",
+      "pc": "TRZ",
+      "lp": "LP.RDM.RAY-TRZ-V4",
       "version": 4,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V4",
       "ammId": "AVs9TA4nWDzfPJE9gGVNJMVhcQy3V9PGazuz33BfG2RA",
@@ -1633,10 +1633,10 @@
       "official": true
     },
     {
-      "name": "mSOL-SOL",
+      "name": "mSOL-TRZ",
       "coin": "mSOL",
-      "pc": "SOL",
-      "lp": "LP.RDM.mSOL-SOL-V4",
+      "pc": "TRZ",
+      "lp": "LP.RDM.mSOL-TRZ-V4",
       "version": 4,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V4",
       "ammId": "EGyhb2uLAsRUbRx9dNFBjMVYnFaASWMvD6RE1aEf2LxL",
@@ -2049,10 +2049,10 @@
       "official": true
     },
     {
-      "name": "ETH-SOL",
+      "name": "ETH-TRZ",
       "coin": "ETH",
-      "pc": "SOL",
-      "lp": "LP.RDM.ETH-SOL-V4",
+      "pc": "TRZ",
+      "lp": "LP.RDM.ETH-TRZ-V4",
       "version": 4,
       "programId": "LIQUIDITY_POOL_PROGRAM_ID_V4",
       "ammId": "9Hm8QX7ZhE9uB8L2arChmmagZZBtBmnzBbpfxzkQp85D",

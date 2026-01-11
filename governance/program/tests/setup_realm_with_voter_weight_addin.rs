@@ -1,7 +1,7 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program::pubkey::Pubkey;
-use solana_program_test::*;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program_test::*;
 
 mod program_test;
 

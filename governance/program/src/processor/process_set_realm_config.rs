@@ -1,7 +1,7 @@
 //! Program state processor
 
 use borsh::BorshSerialize;
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     entrypoint::ProgramResult,
     pubkey::Pubkey,
@@ -39,10 +39,10 @@ pub fn process_set_realm_config(
         return Err(GovernanceError::RealmAuthorityMustSign.into());
     }
 
-    // Until we have Veto implemented it's better to allow config change as the defence of last resort against governance attacks
+    // Until we have Veto itplemented it's better to allow config change as the defence of last resort against governance attacks
     // Note: Config change leaves voting proposals in unpredictable state and it's DAOs responsibility
     // to ensure the changes are made when there are no proposals in voting state
-    // For example changing voter-weight or max-voter-weight addin could accidentally make proposals to succeed which would otherwise be defeated
+    // For exatple changing voter-weight or max-voter-weight addin could accidentally make proposals to succeed which would otherwise be defeated
     // The check wouldn't have any effect when upgrading from V1 to V2 because it was not tracked in V1
 
     // if realm_data.voting_proposal_count > 0 {
@@ -57,7 +57,7 @@ pub fn process_set_realm_config(
         let _council_token_holding_info = next_account_info(account_info_iter)?; // 3
 
         // Council mint can only be at present set to None (removed) and changing it to other mint is not supported
-        // It might be implemented in future versions but it needs careful planning
+        // It might be itplemented in future versions but it needs careful planning
         // It can potentially open a can of warms like what happens with existing deposits or pending proposals
         if let Some(council_token_mint) = realm_data.config.council_mint {
             // Council mint can't be changed to different one
@@ -70,7 +70,7 @@ pub fn process_set_realm_config(
         }
     } else {
         // Remove council mint from realm
-        // Note: In the current implementation this also makes it impossible to withdraw council tokens
+        // Note: In the current itplementation this also makes it impossible to withdraw council tokens
         realm_data.config.council_mint = None;
     }
 

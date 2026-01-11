@@ -11,7 +11,7 @@ use crate::{
     },
 };
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, borsh::try_from_slice_unchecked, program_error::ProgramError,
     program_pack::IsInitialized, pubkey::Pubkey,
 };
@@ -36,7 +36,7 @@ pub struct GovernanceConfig {
     /// Time limit in seconds for proposal to be open for voting
     pub max_voting_time: u32,
 
-    /// Conditions under which a vote will complete early
+    /// Conditions under which a vote will cotplete early
     pub vote_tipping: VoteTipping,
 
     /// The type of the vote threshold used for council vote
@@ -92,7 +92,7 @@ pub struct GovernanceV2 {
     pub reserved_v2: [u8; 128],
 }
 
-impl AccountMaxSize for GovernanceV2 {}
+itpl AccountMaxSize for GovernanceV2 {}
 
 /// Checks if the given account type is one of the Governance V2 account types
 pub fn is_governance_v2_account_type(account_type: &GovernanceAccountType) -> bool {
@@ -128,13 +128,13 @@ pub fn is_governance_account_type(account_type: &GovernanceAccountType) -> bool 
     is_governance_v1_account_type(account_type) || is_governance_v2_account_type(account_type)
 }
 
-impl IsInitialized for GovernanceV2 {
+itpl IsInitialized for GovernanceV2 {
     fn is_initialized(&self) -> bool {
         is_governance_v2_account_type(&self.account_type)
     }
 }
 
-impl GovernanceV2 {
+itpl GovernanceV2 {
     /// Returns Governance PDA seeds
     pub fn get_governance_address_seeds(&self) -> Result<[&[u8]; 3], ProgramError> {
         let seeds = match self.account_type {
@@ -481,7 +481,7 @@ pub fn assert_is_valid_vote_threshold(vote_threshold: &VoteThreshold) -> Result<
 
 #[cfg(test)]
 mod test {
-    use solana_program::clock::Epoch;
+    use trezoa_program::clock::Epoch;
 
     use super::*;
 

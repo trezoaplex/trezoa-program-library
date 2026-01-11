@@ -10,7 +10,7 @@ use {
         processor::Processor,
         state::{Account, Mint},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         instruction::Instruction,
@@ -19,14 +19,14 @@ use {
         pubkey::Pubkey,
         sysvar::instructions::get_instruction_relative,
     },
-    solana_zk_token_sdk::zk_token_proof_program,
+    trezoa_zk_token_sdk::zk_token_proof_program,
 };
 // Remove feature once zk ops syscalls are enabled on all networks
 #[cfg(feature = "zk-ops")]
 use {
     crate::extension::transfer_fee::TransferFeeConfig,
-    solana_program::{clock::Clock, sysvar::Sysvar},
-    solana_zk_token_sdk::zk_token_elgamal::ops,
+    trezoa_program::{clock::Clock, sysvar::Sysvar},
+    trezoa_zk_token_sdk::zk_token_elgamal::ops,
 };
 
 fn decode_proof_instruction<T: Pod>(
@@ -153,7 +153,7 @@ fn process_configure_account(
         for the `ConfigureAccount` instruction, it is already known that x is always 0. So r can just be
         set Scalar::zero().
 
-        This means that the ElGamalCiphertext should simply be
+        This means that the ElGamalCiphertext should sitply be
           ElGamalCiphertext {
             msg_comm: 0 * H + 0 * G = 0
             decrypt_handle: 0 * P = 0
@@ -301,7 +301,7 @@ fn process_deposit(
             return Err(TokenError::MintMismatch.into());
         }
 
-        // Wrapped SOL deposits are not supported because lamports cannot be vanished.
+        // Wrapped TRZ deposits are not supported because lamports cannot be vanished.
         assert!(!token_account.base.is_native());
         token_account.base.amount = token_account
             .base
@@ -463,7 +463,7 @@ fn process_withdraw(
             return Err(TokenError::MintMismatch.into());
         }
 
-        // Wrapped SOL withdrawals are not supported because lamports cannot be apparated.
+        // Wrapped TRZ withdrawals are not supported because lamports cannot be apparated.
         assert!(!destination_token_account.base.is_native());
         destination_token_account.base.amount = destination_token_account
             .base

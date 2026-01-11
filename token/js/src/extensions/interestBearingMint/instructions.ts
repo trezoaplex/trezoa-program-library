@@ -1,6 +1,6 @@
-import { struct, s16, u8 } from '@solana/buffer-layout';
-import { publicKey } from '@solana/buffer-layout-utils';
-import { PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, s16, u8 } from '@trezoa/buffer-layout';
+import { publicKey } from '@trezoa/buffer-layout-utils';
+import { PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_2022_PROGRAM_ID } from '../../constants';
 import { TokenInstruction } from '../../instructions';
 import { addSigners } from '../../instructions/internal';
@@ -43,7 +43,7 @@ export const interestBearingMintUpdateRateInstructionData = struct<InterestBeari
  * @param mint           Mint to initialize
  * @param rateAuthority  The public key for the account that can update the rate
  * @param rate           The initial interest rate
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -74,7 +74,7 @@ export function createInitializeInterestBearingMintInstruction(
  * @param rateAuthority  The public key for the account that can update the rate
  * @param rate           The updated interest rate
  * @param multiSigners   Signing accounts if `rateAuthority` is a multisig
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Instruction to add to a transaction
  */

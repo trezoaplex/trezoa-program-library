@@ -9,14 +9,14 @@ pub mod processor;
 pub mod tools;
 
 // Export current SDK types for downstream users building with a different SDK version
-pub use solana_program;
-use solana_program::{
+pub use trezoa_program;
+use trezoa_program::{
     instruction::{AccountMeta, Instruction},
     pubkey::Pubkey,
     sysvar,
 };
 
-solana_program::declare_id!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+trezoa_program::declare_id!("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
 
 pub(crate) fn get_associated_token_address_and_bump_seed(
     wallet_address: &Pubkey,
@@ -40,7 +40,7 @@ pub fn get_associated_token_address(
     get_associated_token_address_with_program_id(
         wallet_address,
         token_mint_address,
-        &spl_token::id(),
+        &tpl_token::id(),
     )
 }
 
@@ -84,7 +84,7 @@ fn get_associated_token_address_and_bump_seed_internal(
 ///   2. `[]` Wallet address for the new associated token account
 ///   3. `[]` The token mint for the new associated token account
 ///   4. `[]` System program
-///   5. `[]` SPL Token program
+///   5. `[]` TPL Token program
 ///
 #[deprecated(
     since = "1.0.5",
@@ -105,8 +105,8 @@ pub fn create_associated_token_account(
             AccountMeta::new(associated_account_address, false),
             AccountMeta::new_readonly(*wallet_address, false),
             AccountMeta::new_readonly(*token_mint_address, false),
-            AccountMeta::new_readonly(solana_program::system_program::id(), false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(trezoa_program::system_program::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(sysvar::rent::id(), false),
         ],
         data: vec![],

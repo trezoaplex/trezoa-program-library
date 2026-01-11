@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import { TokenInstruction } from './types';
 import { TokenUnsupportedInstructionError } from '../errors';
 import { programSupportsExtensions } from '../constants';
@@ -18,7 +18,7 @@ export const initializeNonTransferableMintInstructionData = struct<InitializeNon
  * Construct an InitializeNonTransferableMint instruction
  *
  * @param mint           Mint Account to make non-transferable
- * @param programId         SPL Token program account
+ * @param programId         TPL Token program account
  *
  * @return Instruction to add to a transaction
  */

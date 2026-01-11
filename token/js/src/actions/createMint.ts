@@ -7,7 +7,7 @@ import {
     Signer,
     SystemProgram,
     Transaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { createInitializeMintInstruction } from '../instructions/index';
 import { getMinimumBalanceForRentExemptMint, MINT_SIZE } from '../state/index';
@@ -22,7 +22,7 @@ import { getMinimumBalanceForRentExemptMint, MINT_SIZE } from '../state/index';
  * @param decimals        Location of the decimal place
  * @param keypair         Optional keypair, defaulting to a new random one
  * @param confirmOptions  Options for confirming the transaction
- * @param programId       SPL Token program account
+ * @param programId       TPL Token program account
  *
  * @return Address of the new mint
  */

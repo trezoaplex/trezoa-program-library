@@ -4,7 +4,7 @@ use crate::{
     math::{Decimal, Rate, TryAdd, TryDiv, TryMul, TrySub},
 };
 use arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs};
-use solana_program::{
+use trezoa_program::{
     clock::Slot,
     entrypoint::ProgramResult,
     msg,
@@ -45,7 +45,7 @@ pub struct Obligation {
     pub unhealthy_borrow_value: Decimal,
 }
 
-impl Obligation {
+itpl Obligation {
     /// Create a new obligation
     pub fn new(params: InitObligationParams) -> Self {
         let mut obligation = Self::default();
@@ -221,8 +221,8 @@ pub struct InitObligationParams {
     pub borrows: Vec<ObligationLiquidity>,
 }
 
-impl Sealed for Obligation {}
-impl IsInitialized for Obligation {
+itpl Sealed for Obligation {}
+itpl IsInitialized for Obligation {
     fn is_initialized(&self) -> bool {
         self.version != UNINITIALIZED_VERSION
     }
@@ -239,7 +239,7 @@ pub struct ObligationCollateral {
     pub market_value: Decimal,
 }
 
-impl ObligationCollateral {
+itpl ObligationCollateral {
     /// Create new obligation collateral
     pub fn new(deposit_reserve: Pubkey) -> Self {
         Self {
@@ -281,7 +281,7 @@ pub struct ObligationLiquidity {
     pub market_value: Decimal,
 }
 
-impl ObligationLiquidity {
+itpl ObligationLiquidity {
     /// Create new obligation liquidity
     pub fn new(borrow_reserve: Pubkey) -> Self {
         Self {
@@ -332,7 +332,7 @@ const OBLIGATION_COLLATERAL_LEN: usize = 56; // 32 + 8 + 16
 const OBLIGATION_LIQUIDITY_LEN: usize = 80; // 32 + 16 + 16 + 16
 const OBLIGATION_LEN: usize = 916; // 1 + 8 + 1 + 32 + 32 + 16 + 16 + 16 + 16 + 1 + 1 + (56 * 1) + (80 * 9)
                                    // @TODO: break this up by obligation / collateral / liquidity https://git.io/JOCca
-impl Pack for Obligation {
+itpl Pack for Obligation {
     const LEN: usize = OBLIGATION_LEN;
 
     fn pack_into_slice(&self, dst: &mut [u8]) {

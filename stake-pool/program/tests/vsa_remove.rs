@@ -6,14 +6,14 @@ use {
     bincode::deserialize,
     borsh::BorshSerialize,
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         borsh::try_from_slice_unchecked,
         instruction::{AccountMeta, Instruction, InstructionError},
         pubkey::Pubkey,
         stake, system_instruction, sysvar,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::{Transaction, TransactionError},
         transport::TransportError,
@@ -475,7 +475,7 @@ async fn success_with_deactivating_transient_stake() {
 
     let rent = context.banks_client.get_rent().await.unwrap();
     let stake_rent = rent.minimum_balance(std::mem::size_of::<stake::state::StakeState>());
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -514,7 +514,7 @@ async fn success_with_deactivating_transient_stake() {
     assert!(error.is_none());
 
     // fail deposit
-    let maybe_deposit = simple_deposit_stake(
+    let maybe_deposit = sitple_deposit_stake(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -788,7 +788,7 @@ async fn success_with_hijacked_transient_account() {
                 &stake_pool_accounts.reserve_stake.pubkey(),
                 &stake_pool_accounts.pool_fee_account.pubkey(),
                 &stake_pool_accounts.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
             ),
             instruction::cleanup_removed_validator_entries(
                 &id(),

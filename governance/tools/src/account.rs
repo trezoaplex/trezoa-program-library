@@ -1,7 +1,7 @@
 //! General purpose account utility functions
 
 use borsh::{BorshDeserialize, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     borsh::try_from_slice_unchecked,
     msg,
@@ -257,7 +257,7 @@ pub fn assert_is_valid_account_of_types<T: BorshDeserialize + PartialEq, F: Fn(&
 }
 
 /// Disposes account by transferring its lamports to the beneficiary account and zeros its data
-// After transaction completes the runtime would remove the account with no lamports
+// After transaction cotpletes the runtime would remove the account with no lamports
 pub fn dispose_account(account_info: &AccountInfo, beneficiary_info: &AccountInfo) {
     let account_lamports = account_info.lamports();
     **account_info.lamports.borrow_mut() = 0;

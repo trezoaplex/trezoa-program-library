@@ -1,6 +1,6 @@
-#[cfg(not(target_os = "solana"))]
-use solana_zk_token_sdk::encryption::auth_encryption::AeCiphertext;
-pub use solana_zk_token_sdk::zk_token_proof_instruction::*;
+#[cfg(not(target_os = "trezoa"))]
+use trezoa_zk_token_sdk::encryption::auth_encryption::AeCiphertext;
+pub use trezoa_zk_token_sdk::zk_token_proof_instruction::*;
 use {
     crate::{
         check_program_account,
@@ -9,13 +9,13 @@ use {
     },
     bytemuck::{Pod, Zeroable},
     num_enum::{IntoPrimitive, TryFromPrimitive},
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         program_error::ProgramError,
         pubkey::Pubkey,
         sysvar,
     },
-    solana_zk_token_sdk::zk_token_elgamal::pod,
+    trezoa_zk_token_sdk::zk_token_elgamal::pod,
     std::convert::TryFrom,
 };
 
@@ -34,7 +34,7 @@ pub enum ConfidentialTransferInstruction {
     ///
     /// Accounts expected by this instruction:
     ///
-    ///   0. `[writable]` The SPL Token mint.
+    ///   0. `[writable]` The TPL Token mint.
     ///
     /// Data expected by this instruction:
     ///   `ConfidentialTransferMint`
@@ -45,7 +45,7 @@ pub enum ConfidentialTransferInstruction {
     ///
     /// Accounts expected by this instruction:
     ///
-    ///   0. `[writable]` The SPL Token mint.
+    ///   0. `[writable]` The TPL Token mint.
     ///   1. `[signer]` Confidential transfer mint authority.
     ///   2. `[signer]` New confidential transfer mint authority.
     ///
@@ -68,15 +68,15 @@ pub enum ConfidentialTransferInstruction {
     /// Accounts expected by this instruction:
     ///
     ///   * Single owner/delegate
-    ///   0. `[writeable]` The SPL Token account.
-    ///   1. `[]` The corresponding SPL Token mint.
+    ///   0. `[writeable]` The TPL Token account.
+    ///   1. `[]` The corresponding TPL Token mint.
     ///   2. `[signer]` The single source account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writeable]` The SPL Token account.
-    ///   1. `[]` The corresponding SPL Token mint.
+    ///   0. `[writeable]` The TPL Token account.
+    ///   1. `[]` The corresponding TPL Token mint.
     ///   2. `[]` The multisig source account owner.
-    ///   3.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   3.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `ConfigureAccountInstructionData`
@@ -86,14 +86,14 @@ pub enum ConfidentialTransferInstruction {
     /// Approves a token account for confidential transfers.
     ///
     /// Approval is only required when the `ConfidentialTransferMint::approve_new_accounts`
-    /// field is set in the SPL Token mint.  This instruction must be executed after the account
+    /// field is set in the TPL Token mint.  This instruction must be executed after the account
     /// owner configures their account for confidential transfers with
     /// `ConfidentialTransferInstruction::ConfigureAccount`.
     ///
     /// Accounts expected by this instruction:
     ///
-    ///   0. `[writable]` The SPL Token account to approve.
-    ///   1. `[]` The SPL Token mint.
+    ///   0. `[writable]` The TPL Token account to approve.
+    ///   1. `[]` The TPL Token mint.
     ///   2. `[signer]` Confidential transfer auditor authority.
     ///
     /// Data expected by this instruction:
@@ -111,22 +111,22 @@ pub enum ConfidentialTransferInstruction {
     /// `ConfidentialTransferInstruction::ConfigureAccount` have affected the token account.
     ///
     ///   * Single owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[]` Instructions sysvar.
     ///   2. `[signer]` The single account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[]` Instructions sysvar.
     ///   2. `[]` The multisig account owner.
-    ///   3.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   3.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `EmptyAccountInstructionData`
     ///
     EmptyAccount,
 
-    /// Deposit SPL Tokens into the pending balance of a confidential token account.
+    /// Deposit TPL Tokens into the pending balance of a confidential token account.
     ///
     /// The account owner can then invoke the `ApplyPendingBalance` instruction to roll the deposit
     /// into their available balance at a time of their choosing.
@@ -136,43 +136,43 @@ pub enum ConfidentialTransferInstruction {
     /// Accounts expected by this instruction:
     ///
     ///   * Single owner/delegate
-    ///   0. `[writable]` The source SPL Token account.
-    ///   1. `[writable]` The destination SPL Token account with confidential transfers configured.
+    ///   0. `[writable]` The source TPL Token account.
+    ///   1. `[writable]` The destination TPL Token account with confidential transfers configured.
     ///   2. `[]` The token mint.
     ///   3. `[signer]` The single source account owner or delegate.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writable]` The source SPL Token account.
-    ///   1. `[writable]` The destination SPL Token account with confidential transfers configured.
+    ///   0. `[writable]` The source TPL Token account.
+    ///   1. `[writable]` The destination TPL Token account with confidential transfers configured.
     ///   2. `[]` The token mint.
     ///   3. `[]` The multisig source account owner or delegate.
-    ///   4.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   4.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `DepositInstructionData`
     ///
     Deposit,
 
-    /// Withdraw SPL Tokens from the available balance of a confidential token account.
+    /// Withdraw TPL Tokens from the available balance of a confidential token account.
     ///
     /// Fails if the source or destination accounts are frozen.
     ///
     /// Accounts expected by this instruction:
     ///
     ///   * Single owner/delegate
-    ///   0. `[writable]` The source SPL Token account with confidential transfers configured.
-    ///   1. `[writable]` The destination SPL Token account.
+    ///   0. `[writable]` The source TPL Token account with confidential transfers configured.
+    ///   1. `[writable]` The destination TPL Token account.
     ///   2. `[]` The token mint.
     ///   3. `[]` Instructions sysvar.
     ///   4. `[signer]` The single source account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writable]` The source SPL Token account with confidential transfers configured.
-    ///   1. `[writable]` The destination SPL Token account.
+    ///   0. `[writable]` The source TPL Token account with confidential transfers configured.
+    ///   1. `[writable]` The destination TPL Token account.
     ///   2. `[]` The token mint.
     ///   3. `[]` Instructions sysvar.
     ///   4. `[]` The multisig  source account owner.
-    ///   5.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   5.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `WithdrawInstructionData`
@@ -182,19 +182,19 @@ pub enum ConfidentialTransferInstruction {
     /// Transfer tokens confidentially.
     ///
     ///   * Single owner/delegate
-    ///   1. `[writable]` The source SPL Token account.
-    ///   2. `[writable]` The destination SPL Token account.
+    ///   1. `[writable]` The source TPL Token account.
+    ///   2. `[writable]` The destination TPL Token account.
     ///   3. `[]` The token mint.
     ///   4. `[]` Instructions sysvar.
     ///   5. `[signer]` The single source account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   1. `[writable]` The source SPL Token account.
-    ///   2. `[writable]` The destination SPL Token account.
+    ///   1. `[writable]` The source TPL Token account.
+    ///   2. `[writable]` The destination TPL Token account.
     ///   3. `[]` The token mint.
     ///   4. `[]` Instructions sysvar.
     ///   5. `[]` The multisig  source account owner.
-    ///   6.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   6.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `TransferInstructionData`
@@ -204,19 +204,19 @@ pub enum ConfidentialTransferInstruction {
     /// Transfer tokens confidentially with fee.
     ///
     ///   * Single owner/delegate
-    ///   1. `[writable]` The source SPL Token account.
-    ///   2. `[writable]` The destination SPL Token account.
+    ///   1. `[writable]` The source TPL Token account.
+    ///   2. `[writable]` The destination TPL Token account.
     ///   3. `[]` The token mint.
     ///   4. `[]` Instructions sysvar.
     ///   5. `[signer]` The single source account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   1. `[writable]` The source SPL Token account.
-    ///   2. `[writable]` The destination SPL Token account.
+    ///   1. `[writable]` The source TPL Token account.
+    ///   2. `[writable]` The destination TPL Token account.
     ///   3. `[]` The token mint.
     ///   4. `[]` Instructions sysvar.
     ///   5. `[]` The multisig  source account owner.
-    ///   6.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   6.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `TransferWithFeeInstructionData`
@@ -236,13 +236,13 @@ pub enum ConfidentialTransferInstruction {
     /// Account expected by this instruction:
     ///
     ///   * Single owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[signer]` The single account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[]` The multisig account owner.
-    ///   2.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   2.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   `ApplyPendingBalanceData`
@@ -254,13 +254,13 @@ pub enum ConfidentialTransferInstruction {
     /// Accounts expected by this instruction:
     ///
     ///   * Single owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[signer]` Single authority.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[]` Multisig authority.
-    ///   2.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   2.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   None
@@ -272,13 +272,13 @@ pub enum ConfidentialTransferInstruction {
     /// Accounts expected by this instruction:
     ///
     ///   * Single owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[signer]` The single account owner.
     ///
     ///   * Multisignature owner/delegate
-    ///   0. `[writable]` The SPL Token account.
+    ///   0. `[writable]` The TPL Token account.
     ///   1. `[]` The multisig account owner.
-    ///   2.. `[signer]` Required M signer accounts for the SPL Token Multisig account.
+    ///   2.. `[signer]` Required M signer accounts for the TPL Token Multisig account.
     ///
     /// Data expected by this instruction:
     ///   None
@@ -515,7 +515,7 @@ pub fn update_mint(
 
 /// Create a `ConfigureAccount` instruction
 #[allow(clippy::too_many_arguments)]
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 pub fn configure_account(
     token_program_id: &Pubkey,
     token_account: &Pubkey,
@@ -705,7 +705,7 @@ pub fn inner_withdraw(
 
 /// Create a `Withdraw` instruction
 #[allow(clippy::too_many_arguments)]
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 pub fn withdraw(
     token_program_id: &Pubkey,
     source_token_account: &Pubkey,
@@ -776,7 +776,7 @@ pub fn inner_transfer(
 
 /// Create a `Transfer` instruction
 #[allow(clippy::too_many_arguments)]
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 pub fn transfer(
     token_program_id: &Pubkey,
     source_token_account: &Pubkey,
@@ -843,7 +843,7 @@ pub fn inner_transfer_with_fee(
 
 /// Create a `Transfer` instruction
 #[allow(clippy::too_many_arguments)]
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 pub fn transfer_with_fee(
     token_program_id: &Pubkey,
     source_token_account: &Pubkey,
@@ -903,7 +903,7 @@ pub fn inner_apply_pending_balance(
 }
 
 /// Create a `ApplyPendingBalance` instruction
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 pub fn apply_pending_balance(
     token_program_id: &Pubkey,
     token_account: &Pubkey,

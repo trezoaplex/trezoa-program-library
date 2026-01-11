@@ -1,15 +1,15 @@
-//! Solana Farm Client System Instructions
+//! Trezoa Farm Client System Instructions
 
 use {
     crate::error::FarmClientError,
-    solana_sdk::{instruction::Instruction, pubkey::Pubkey, system_instruction},
+    trezoa_sdk::{instruction::Instruction, pubkey::Pubkey, system_instruction},
     spl_associated_token_account::create_associated_token_account,
-    spl_token::instruction as spl_token_instruction,
+    tpl_token::instruction as tpl_token_instruction,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns a new Instruction for creating system account
     pub fn new_instruction_create_system_account(
         &self,
@@ -84,7 +84,7 @@ impl FarmClient {
         Ok(system_instruction::assign(wallet_address, program_address))
     }
 
-    /// Creates the native SOL transfer instruction
+    /// Creates the native TRZ transfer instruction
     pub fn new_instruction_transfer(
         &self,
         wallet_address: &Pubkey,
@@ -94,7 +94,7 @@ impl FarmClient {
         Ok(system_instruction::transfer(
             wallet_address,
             destination_wallet,
-            self.ui_amount_to_tokens_with_decimals(sol_ui_amount, spl_token::native_mint::DECIMALS),
+            self.ui_amount_to_tokens_with_decimals(sol_ui_amount, tpl_token::native_mint::DECIMALS),
         ))
     }
 
@@ -109,8 +109,8 @@ impl FarmClient {
         let token_addr = self.get_associated_token_address(wallet_address, token_name)?;
         let destination_address =
             self.get_associated_token_address(destination_wallet, token_name)?;
-        Ok(spl_token_instruction::transfer(
-            &spl_token::id(),
+        Ok(tpl_token_instruction::transfer(
+            &tpl_token::id(),
             &token_addr,
             &destination_address,
             wallet_address,
@@ -126,8 +126,8 @@ impl FarmClient {
         token_name: &str,
     ) -> Result<Instruction, FarmClientError> {
         let token_addr = self.get_associated_token_address(wallet_address, token_name)?;
-        Ok(spl_token_instruction::sync_native(
-            &spl_token::id(),
+        Ok(tpl_token_instruction::sync_native(
+            &tpl_token::id(),
             &token_addr,
         )?)
     }
@@ -153,8 +153,8 @@ impl FarmClient {
         token_name: &str,
     ) -> Result<Instruction, FarmClientError> {
         let token_addr = self.get_associated_token_address(wallet_address, token_name)?;
-        Ok(spl_token_instruction::close_account(
-            &spl_token::id(),
+        Ok(tpl_token_instruction::close_account(
+            &tpl_token::id(),
             &token_addr,
             wallet_address,
             wallet_address,

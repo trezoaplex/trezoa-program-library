@@ -1,6 +1,6 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { publicKey } from '@solana/buffer-layout-utils';
-import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { publicKey } from '@trezoa/buffer-layout-utils';
+import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -43,7 +43,7 @@ export const setAuthorityInstructionData = struct<SetAuthorityInstructionData>([
  * @param authorityType    Type of authority to set
  * @param newAuthority     New authority of the account
  * @param multiSigners     Signing accounts if `currentAuthority` is a multisig
- * @param programId        SPL Token program account
+ * @param programId        TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -90,7 +90,7 @@ export interface DecodedSetAuthorityInstruction {
  * Decode a SetAuthority instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

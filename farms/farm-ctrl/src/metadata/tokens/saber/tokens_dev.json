@@ -32,7 +32,7 @@
     },
     "utility-token": {
       "name": "utility-token",
-      "description": "Tokens that are designed to be spent within a certain blockchain ecosystem e.g. most of the SPL-Tokens"
+      "description": "Tokens that are designed to be spent within a certain blockchain ecosystem e.g. most of the TPL-Tokens"
     },
     "tokenized-stock": {
       "name": "tokenized-stock",
@@ -82,9 +82,9 @@
       "name": "saber-market-srm",
       "description": "Token which trades against other representations of SRM."
     },
-    "saber-market-sol": {
-      "name": "saber-market-sol",
-      "description": "Token which trades against other representations of SOL."
+    "saber-market-trz": {
+      "name": "saber-market-trz",
+      "description": "Token which trades against other representations of TRZ."
     },
     "saber-market-eth": {
       "name": "saber-market-eth",

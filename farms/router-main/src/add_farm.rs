@@ -2,8 +2,8 @@
 
 use {
     crate::refdb_init::{check_or_init_refdb, check_or_init_refdb_target},
-    solana_farm_sdk::{farm::Farm, refdb, refdb::RefDB},
-    solana_program::{
+    trezoa_farm_sdk::{farm::Farm, refdb, refdb::RefDB},
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -58,7 +58,7 @@ pub fn add_farm(program_id: &Pubkey, accounts: &[AccountInfo], farm: &Farm) -> P
     msg!("Writing metadata account");
     farm.pack(*target_account.try_borrow_mut_data()?)?;
 
-    msg!("AddFarm complete");
+    msg!("AddFarm cotplete");
 
     Ok(())
 }

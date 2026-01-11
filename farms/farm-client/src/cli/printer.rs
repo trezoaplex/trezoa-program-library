@@ -4,9 +4,9 @@ use {
     crate::config::Config,
     log::{error, info},
     serde::Serialize,
-    solana_farm_client::client::FarmClient,
-    solana_farm_sdk::string::to_pretty_json,
-    solana_sdk::pubkey::Pubkey,
+    trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::string::to_pretty_json,
+    trezoa_sdk::pubkey::Pubkey,
     std::str::FromStr,
 };
 

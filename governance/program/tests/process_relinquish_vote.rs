@@ -2,8 +2,8 @@
 
 mod program_test;
 
-use solana_program::{instruction::AccountMeta, pubkey::Pubkey};
-use solana_program_test::tokio;
+use trezoa_program::{instruction::AccountMeta, pubkey::Pubkey};
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{error::GovernanceError, state::enums::ProposalState};

@@ -1,6 +1,6 @@
 //! Program state processor
 
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     entrypoint::ProgramResult,
     pubkey::Pubkey,
@@ -14,7 +14,7 @@ use crate::{
             get_token_owner_record_address_seeds, get_token_owner_record_data_for_seeds,
         },
     },
-    tools::spl_token::{get_spl_token_mint, transfer_spl_tokens_signed},
+    tools::tpl_token::{get_tpl_token_mint, transfer_tpl_tokens_signed},
 };
 
 /// Processes WithdrawGoverningTokens instruction
@@ -29,14 +29,14 @@ pub fn process_withdraw_governing_tokens(
     let governing_token_destination_info = next_account_info(account_info_iter)?; // 2
     let governing_token_owner_info = next_account_info(account_info_iter)?; // 3
     let token_owner_record_info = next_account_info(account_info_iter)?; // 4
-    let spl_token_info = next_account_info(account_info_iter)?; // 5
+    let tpl_token_info = next_account_info(account_info_iter)?; // 5
 
     if !governing_token_owner_info.is_signer {
         return Err(GovernanceError::GoverningTokenOwnerMustSign.into());
     }
 
     let realm_data = get_realm_data(program_id, realm_info)?;
-    let governing_token_mint = get_spl_token_mint(governing_token_holding_info)?;
+    let governing_token_mint = get_tpl_token_mint(governing_token_holding_info)?;
 
     realm_data.assert_is_valid_governing_token_mint_and_holding(
         program_id,
@@ -59,14 +59,14 @@ pub fn process_withdraw_governing_tokens(
 
     token_owner_record_data.assert_can_withdraw_governing_tokens()?;
 
-    transfer_spl_tokens_signed(
+    transfer_tpl_tokens_signed(
         governing_token_holding_info,
         governing_token_destination_info,
         realm_info,
         &get_realm_address_seeds(&realm_data.name),
         program_id,
         token_owner_record_data.governing_token_deposit_amount,
-        spl_token_info,
+        tpl_token_info,
     )?;
 
     token_owner_record_data.governing_token_deposit_amount = 0;

@@ -3,7 +3,7 @@ use crate::{
     instruction::BinaryOptionInstruction,
     spl_utils::{
         spl_approve, spl_burn, spl_burn_signed, spl_initialize, spl_mint_initialize, spl_mint_to,
-        spl_set_authority, spl_token_transfer, spl_token_transfer_signed,
+        spl_set_authority, tpl_token_transfer, tpl_token_transfer_signed,
     },
     state::BinaryOption,
     system_utils::{create_new_account, create_or_allocate_account_raw},
@@ -12,7 +12,7 @@ use crate::{
     },
 };
 use borsh::{BorshDeserialize, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     entrypoint::ProgramResult,
     msg,
@@ -20,13 +20,13 @@ use solana_program::{
     program_pack::Pack,
     pubkey::Pubkey,
 };
-use spl_token::{
+use tpl_token::{
     instruction::AuthorityType,
     state::{Account, Mint},
 };
 
 pub struct Processor;
-impl Processor {
+itpl Processor {
     pub fn process(
         program_id: &Pubkey,
         accounts: &[AccountInfo],
@@ -122,7 +122,7 @@ pub fn process_initialize_binary_option(
         rent_info,
     )?;
 
-    assert_keys_equal(*token_program_info.key, spl_token::id())?;
+    assert_keys_equal(*token_program_info.key, tpl_token::id())?;
 
     // Transfer ownership of the escrow accounts to a PDA
     let (authority_key, _) = Pubkey::find_program_address(
@@ -240,10 +240,10 @@ pub fn process_trade(
     if binary_option.settled {
         return Err(BinaryOptionError::AlreadySettled.into());
     }
-    assert_keys_equal(*token_program_info.key, spl_token::id())?;
+    assert_keys_equal(*token_program_info.key, tpl_token::id())?;
     assert_keys_unequal(*buyer_info.key, *seller_info.key)?;
-    assert_keys_equal(*long_token_mint_info.owner, spl_token::id())?;
-    assert_keys_equal(*short_token_mint_info.owner, spl_token::id())?;
+    assert_keys_equal(*long_token_mint_info.owner, tpl_token::id())?;
+    assert_keys_equal(*short_token_mint_info.owner, tpl_token::id())?;
     assert_keys_equal(buyer_long_token_account.owner, *buyer_info.key)?;
     assert_keys_equal(buyer_short_token_account.owner, *buyer_info.key)?;
     assert_keys_equal(seller_long_token_account.owner, *seller_info.key)?;
@@ -296,7 +296,7 @@ pub fn process_trade(
 
     match [n_b >= n, n_s >= n] {
         /*
-        When n is less than both n_b and n_s, this means that both buyer and seller are simply reducing their existing inventory.
+        When n is less than both n_b and n_s, this means that both buyer and seller are sitply reducing their existing inventory.
         Therefore, we can just remove n long tokens and n short tokens from circulation. Both parties are also entitled to the locked up
         funds for their positions that were closed. This always results in a decrease in total circulation.
         */
@@ -316,7 +316,7 @@ pub fn process_trade(
                 seller_info,
                 n,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 buyer_account_info,
@@ -324,7 +324,7 @@ pub fn process_trade(
                 n * sell_price,
                 seeds,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 seller_account_info,
@@ -380,21 +380,21 @@ pub fn process_trade(
             )?;
             b_l += n - n_b;
             s_s += n - n_s;
-            spl_token_transfer(
+            tpl_token_transfer(
                 token_program_info,
                 buyer_account_info,
                 escrow_account_info,
                 buyer_info,
                 (n - n_b) * buy_price,
             )?;
-            spl_token_transfer(
+            tpl_token_transfer(
                 token_program_info,
                 seller_account_info,
                 escrow_account_info,
                 seller_info,
                 (n - n_s) * sell_price,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 buyer_account_info,
@@ -402,7 +402,7 @@ pub fn process_trade(
                 n_b * sell_price,
                 seeds,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 seller_account_info,
@@ -450,14 +450,14 @@ pub fn process_trade(
                 seeds,
             )?;
             s_s += n - n_s;
-            spl_token_transfer(
+            tpl_token_transfer(
                 token_program_info,
                 seller_account_info,
                 escrow_account_info,
                 seller_info,
                 (n - n_s) * sell_price,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 seller_account_info,
@@ -465,7 +465,7 @@ pub fn process_trade(
                 n_s * buy_price,
                 seeds,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 buyer_account_info,
@@ -509,14 +509,14 @@ pub fn process_trade(
                 seeds,
             )?;
             b_l += n - n_b;
-            spl_token_transfer(
+            tpl_token_transfer(
                 token_program_info,
                 buyer_account_info,
                 escrow_account_info,
                 buyer_info,
                 (n - n_b) * buy_price,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 buyer_account_info,
@@ -524,7 +524,7 @@ pub fn process_trade(
                 n_b * sell_price,
                 seeds,
             )?;
-            spl_token_transfer_signed(
+            tpl_token_transfer_signed(
                 token_program_info,
                 escrow_account_info,
                 seller_account_info,
@@ -651,8 +651,8 @@ pub fn process_collect(program_id: &Pubkey, accounts: &[AccountInfo]) -> Program
     if !binary_option.settled {
         return Err(BinaryOptionError::BetNotSettled.into());
     }
-    assert_owned_by(long_token_mint_info, &spl_token::id())?;
-    assert_owned_by(short_token_mint_info, &spl_token::id())?;
+    assert_owned_by(long_token_mint_info, &tpl_token::id())?;
+    assert_owned_by(short_token_mint_info, &tpl_token::id())?;
     assert_keys_equal(collector_long_token_account.owner, *collector_info.key)?;
     assert_keys_equal(collector_short_token_account.owner, *collector_info.key)?;
     assert_keys_equal(collector_account.owner, *collector_info.key)?;
@@ -708,7 +708,7 @@ pub fn process_collect(program_id: &Pubkey, accounts: &[AccountInfo]) -> Program
     )?;
     if reward > 0 {
         let amount = (reward * escrow_account.amount) / binary_option.circulation;
-        spl_token_transfer_signed(
+        tpl_token_transfer_signed(
             token_program_info,
             escrow_account_info,
             collector_account_info,

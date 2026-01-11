@@ -13,7 +13,7 @@ use crate::{
     },
 };
 use num_traits::FromPrimitive;
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     decode_error::DecodeError,
     entrypoint::ProgramResult,
@@ -25,8 +25,8 @@ use solana_program::{
     pubkey::Pubkey,
     sysvar::{clock::Clock, rent::Rent, Sysvar},
 };
-use spl_token::solana_program::instruction::AccountMeta;
-use spl_token::state::{Account, Mint};
+use tpl_token::trezoa_program::instruction::AccountMeta;
+use tpl_token::state::{Account, Mint};
 use std::convert::TryInto;
 
 /// Processes an instruction
@@ -345,7 +345,7 @@ fn process_init_reserve(
     let collateral_amount = reserve.deposit_liquidity(liquidity_amount)?;
     Reserve::pack(reserve, &mut reserve_info.data.borrow_mut())?;
 
-    spl_token_init_account(TokenInitializeAccountParams {
+    tpl_token_init_account(TokenInitializeAccountParams {
         account: reserve_liquidity_supply_info.clone(),
         mint: reserve_liquidity_mint_info.clone(),
         owner: lending_market_authority_info.clone(),
@@ -353,7 +353,7 @@ fn process_init_reserve(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_init_account(TokenInitializeAccountParams {
+    tpl_token_init_account(TokenInitializeAccountParams {
         account: reserve_liquidity_fee_receiver_info.clone(),
         mint: reserve_liquidity_mint_info.clone(),
         owner: lending_market_authority_info.clone(),
@@ -361,7 +361,7 @@ fn process_init_reserve(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_init_mint(TokenInitializeMintParams {
+    tpl_token_init_mint(TokenInitializeMintParams {
         mint: reserve_collateral_mint_info.clone(),
         authority: lending_market_authority_info.key,
         rent: rent_info.clone(),
@@ -369,7 +369,7 @@ fn process_init_reserve(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_init_account(TokenInitializeAccountParams {
+    tpl_token_init_account(TokenInitializeAccountParams {
         account: reserve_collateral_supply_info.clone(),
         mint: reserve_collateral_mint_info.clone(),
         owner: lending_market_authority_info.clone(),
@@ -377,7 +377,7 @@ fn process_init_reserve(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_init_account(TokenInitializeAccountParams {
+    tpl_token_init_account(TokenInitializeAccountParams {
         account: destination_collateral_info.clone(),
         mint: reserve_collateral_mint_info.clone(),
         owner: user_transfer_authority_info.clone(),
@@ -385,7 +385,7 @@ fn process_init_reserve(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_liquidity_info.clone(),
         destination: reserve_liquidity_supply_info.clone(),
         amount: liquidity_amount,
@@ -394,7 +394,7 @@ fn process_init_reserve(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_mint_to(TokenMintToParams {
+    tpl_token_mint_to(TokenMintToParams {
         mint: reserve_collateral_mint_info.clone(),
         destination: destination_collateral_info.clone(),
         amount: collateral_amount,
@@ -512,7 +512,7 @@ fn process_deposit_reserve_liquidity(
     reserve.last_update.mark_stale();
     Reserve::pack(reserve, &mut reserve_info.data.borrow_mut())?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_liquidity_info.clone(),
         destination: reserve_liquidity_supply_info.clone(),
         amount: liquidity_amount,
@@ -521,7 +521,7 @@ fn process_deposit_reserve_liquidity(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_mint_to(TokenMintToParams {
+    tpl_token_mint_to(TokenMintToParams {
         mint: reserve_collateral_mint_info.clone(),
         destination: destination_collateral_info.clone(),
         amount: collateral_amount,
@@ -612,7 +612,7 @@ fn process_redeem_reserve_collateral(
     reserve.last_update.mark_stale();
     Reserve::pack(reserve, &mut reserve_info.data.borrow_mut())?;
 
-    spl_token_burn(TokenBurnParams {
+    tpl_token_burn(TokenBurnParams {
         mint: reserve_collateral_mint_info.clone(),
         source: source_collateral_info.clone(),
         amount: collateral_amount,
@@ -621,7 +621,7 @@ fn process_redeem_reserve_collateral(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: reserve_liquidity_supply_info.clone(),
         destination: destination_liquidity_info.clone(),
         amount: liquidity_amount,
@@ -884,7 +884,7 @@ fn process_deposit_obligation_collateral(
     obligation.last_update.mark_stale();
     Obligation::pack(obligation, &mut obligation_info.data.borrow_mut())?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_collateral_info.clone(),
         destination: destination_collateral_info.clone(),
         amount: collateral_amount,
@@ -1039,7 +1039,7 @@ fn process_withdraw_obligation_collateral(
     obligation.last_update.mark_stale();
     Obligation::pack(obligation, &mut obligation_info.data.borrow_mut())?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_collateral_info.clone(),
         destination: destination_collateral_info.clone(),
         amount: withdraw_amount,
@@ -1190,7 +1190,7 @@ fn process_borrow_obligation_liquidity(
                 .checked_sub(host_fee)
                 .ok_or(LendingError::MathOverflow)?;
 
-            spl_token_transfer(TokenTransferParams {
+            tpl_token_transfer(TokenTransferParams {
                 source: source_liquidity_info.clone(),
                 destination: host_fee_receiver_info.clone(),
                 amount: host_fee,
@@ -1201,7 +1201,7 @@ fn process_borrow_obligation_liquidity(
         }
     }
     if owner_fee > 0 {
-        spl_token_transfer(TokenTransferParams {
+        tpl_token_transfer(TokenTransferParams {
             source: source_liquidity_info.clone(),
             destination: borrow_reserve_liquidity_fee_receiver_info.clone(),
             amount: owner_fee,
@@ -1211,7 +1211,7 @@ fn process_borrow_obligation_liquidity(
         })?;
     }
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_liquidity_info.clone(),
         destination: destination_liquidity_info.clone(),
         amount: receive_amount,
@@ -1315,7 +1315,7 @@ fn process_repay_obligation_liquidity(
     obligation.last_update.mark_stale();
     Obligation::pack(obligation, &mut obligation_info.data.borrow_mut())?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_liquidity_info.clone(),
         destination: destination_liquidity_info.clone(),
         amount: repay_amount,
@@ -1498,7 +1498,7 @@ fn process_liquidate_obligation(
     obligation.last_update.mark_stale();
     Obligation::pack(obligation, &mut obligation_info.data.borrow_mut())?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_liquidity_info.clone(),
         destination: repay_reserve_liquidity_supply_info.clone(),
         amount: repay_amount,
@@ -1507,7 +1507,7 @@ fn process_liquidate_obligation(
         token_program: token_program_id.clone(),
     })?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: withdraw_reserve_collateral_supply_info.clone(),
         destination: destination_collateral_info.clone(),
         amount: withdraw_amount,
@@ -1630,7 +1630,7 @@ fn process_flash_loan(
     reserve.liquidity.borrow(flash_loan_amount_decimal)?;
     Reserve::pack(reserve, &mut reserve_info.data.borrow_mut())?;
 
-    spl_token_transfer(TokenTransferParams {
+    tpl_token_transfer(TokenTransferParams {
         source: source_liquidity_info.clone(),
         destination: destination_liquidity_info.clone(),
         amount: flash_loan_amount,
@@ -1674,7 +1674,7 @@ fn process_flash_loan(
         owner_fee = owner_fee
             .checked_sub(host_fee)
             .ok_or(LendingError::MathOverflow)?;
-        spl_token_transfer(TokenTransferParams {
+        tpl_token_transfer(TokenTransferParams {
             source: source_liquidity_info.clone(),
             destination: host_fee_receiver_info.clone(),
             amount: host_fee,
@@ -1685,7 +1685,7 @@ fn process_flash_loan(
     }
 
     if owner_fee > 0 {
-        spl_token_transfer(TokenTransferParams {
+        tpl_token_transfer(TokenTransferParams {
             source: source_liquidity_info.clone(),
             destination: reserve_liquidity_fee_receiver_info.clone(),
             amount: owner_fee,
@@ -1718,7 +1718,7 @@ fn assert_uninitialized<T: Pack + IsInitialized>(
     }
 }
 
-/// Unpacks a spl_token `Mint`.
+/// Unpacks a tpl_token `Mint`.
 fn unpack_mint(data: &[u8]) -> Result<Mint, LendingError> {
     Mint::unpack(data).map_err(|_| LendingError::InvalidTokenMint)
 }
@@ -1821,9 +1821,9 @@ fn get_pyth_price(pyth_price_info: &AccountInfo, clock: &Clock) -> Result<Decima
     Ok(market_price)
 }
 
-/// Issue a spl_token `InitializeAccount` instruction.
+/// Issue a tpl_token `InitializeAccount` instruction.
 #[inline(always)]
-fn spl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramResult {
+fn tpl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramResult {
     let TokenInitializeAccountParams {
         account,
         mint,
@@ -1831,7 +1831,7 @@ fn spl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramRe
         rent,
         token_program,
     } = params;
-    let ix = spl_token::instruction::initialize_account(
+    let ix = tpl_token::instruction::initialize_account(
         token_program.key,
         account.key,
         mint.key,
@@ -1841,9 +1841,9 @@ fn spl_token_init_account(params: TokenInitializeAccountParams<'_>) -> ProgramRe
     result.map_err(|_| LendingError::TokenInitializeAccountFailed.into())
 }
 
-/// Issue a spl_token `InitializeMint` instruction.
+/// Issue a tpl_token `InitializeMint` instruction.
 #[inline(always)]
-fn spl_token_init_mint(params: TokenInitializeMintParams<'_, '_>) -> ProgramResult {
+fn tpl_token_init_mint(params: TokenInitializeMintParams<'_, '_>) -> ProgramResult {
     let TokenInitializeMintParams {
         mint,
         rent,
@@ -1851,7 +1851,7 @@ fn spl_token_init_mint(params: TokenInitializeMintParams<'_, '_>) -> ProgramResu
         token_program,
         decimals,
     } = params;
-    let ix = spl_token::instruction::initialize_mint(
+    let ix = tpl_token::instruction::initialize_mint(
         token_program.key,
         mint.key,
         authority,
@@ -1876,9 +1876,9 @@ fn invoke_optionally_signed(
     }
 }
 
-/// Issue a spl_token `Transfer` instruction.
+/// Issue a tpl_token `Transfer` instruction.
 #[inline(always)]
-fn spl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
+fn tpl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
     let TokenTransferParams {
         source,
         destination,
@@ -1888,7 +1888,7 @@ fn spl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
         authority_signer_seeds,
     } = params;
     let result = invoke_optionally_signed(
-        &spl_token::instruction::transfer(
+        &tpl_token::instruction::transfer(
             token_program.key,
             source.key,
             destination.key,
@@ -1902,8 +1902,8 @@ fn spl_token_transfer(params: TokenTransferParams<'_, '_>) -> ProgramResult {
     result.map_err(|_| LendingError::TokenTransferFailed.into())
 }
 
-/// Issue a spl_token `MintTo` instruction.
-fn spl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
+/// Issue a tpl_token `MintTo` instruction.
+fn tpl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
     let TokenMintToParams {
         mint,
         destination,
@@ -1913,7 +1913,7 @@ fn spl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
         authority_signer_seeds,
     } = params;
     let result = invoke_optionally_signed(
-        &spl_token::instruction::mint_to(
+        &tpl_token::instruction::mint_to(
             token_program.key,
             mint.key,
             destination.key,
@@ -1927,9 +1927,9 @@ fn spl_token_mint_to(params: TokenMintToParams<'_, '_>) -> ProgramResult {
     result.map_err(|_| LendingError::TokenMintToFailed.into())
 }
 
-/// Issue a spl_token `Burn` instruction.
+/// Issue a tpl_token `Burn` instruction.
 #[inline(always)]
-fn spl_token_burn(params: TokenBurnParams<'_, '_>) -> ProgramResult {
+fn tpl_token_burn(params: TokenBurnParams<'_, '_>) -> ProgramResult {
     let TokenBurnParams {
         mint,
         source,
@@ -1939,7 +1939,7 @@ fn spl_token_burn(params: TokenBurnParams<'_, '_>) -> ProgramResult {
         authority_signer_seeds,
     } = params;
     let result = invoke_optionally_signed(
-        &spl_token::instruction::burn(
+        &tpl_token::instruction::burn(
             token_program.key,
             source.key,
             mint.key,
@@ -1996,7 +1996,7 @@ struct TokenBurnParams<'a: 'b, 'b> {
     token_program: AccountInfo<'a>,
 }
 
-impl PrintProgramError for LendingError {
+itpl PrintProgramError for LendingError {
     fn print<E>(&self)
     where
         E: 'static + std::error::Error + DecodeError<E> + PrintProgramError + FromPrimitive,

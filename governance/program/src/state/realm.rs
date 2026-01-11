@@ -4,7 +4,7 @@ use borsh::maybestd::io::Write;
 use std::slice::Iter;
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     borsh::try_from_slice_unchecked,
     program_error::ProgramError,
@@ -118,13 +118,13 @@ pub struct RealmV2 {
     pub reserved_v2: [u8; 128],
 }
 
-impl AccountMaxSize for RealmV2 {
+itpl AccountMaxSize for RealmV2 {
     fn get_max_size(&self) -> Option<usize> {
         Some(self.name.len() + 264)
     }
 }
 
-impl IsInitialized for RealmV2 {
+itpl IsInitialized for RealmV2 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::RealmV2
     }
@@ -158,7 +158,7 @@ pub fn is_realm_account_type(account_type: &GovernanceAccountType) -> bool {
     }
 }
 
-impl RealmV2 {
+itpl RealmV2 {
     /// Asserts the given mint is either Community or Council mint of the Realm
     pub fn assert_is_valid_governing_token_mint(
         &self,
@@ -418,7 +418,7 @@ pub fn assert_valid_realm_config_args(config_args: &RealmConfigArgs) -> Result<(
 mod test {
 
     use crate::instruction::GovernanceInstruction;
-    use solana_program::borsh::try_from_slice_unchecked;
+    use trezoa_program::borsh::try_from_slice_unchecked;
 
     use super::*;
 

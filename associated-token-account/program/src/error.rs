@@ -2,7 +2,7 @@
 
 use {
     num_derive::FromPrimitive,
-    solana_program::{decode_error::DecodeError, program_error::ProgramError},
+    trezoa_program::{decode_error::DecodeError, program_error::ProgramError},
     thiserror::Error,
 };
 
@@ -14,12 +14,12 @@ pub enum AssociatedTokenAccountError {
     #[error("Associated token account owner does not match address derivation")]
     InvalidOwner,
 }
-impl From<AssociatedTokenAccountError> for ProgramError {
+itpl From<AssociatedTokenAccountError> for ProgramError {
     fn from(e: AssociatedTokenAccountError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
-impl<T> DecodeError<T> for AssociatedTokenAccountError {
+itpl<T> DecodeError<T> for AssociatedTokenAccountError {
     fn type_of() -> &'static str {
         "AssociatedTokenAccountError"
     }

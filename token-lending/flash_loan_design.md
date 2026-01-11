@@ -17,7 +17,7 @@ pub enum LendingInstruction {
     ///   3. `[]` Lending market account.
     ///   4. `[]` Derived lending market authority.
     ///   5. `[]` Flash loan receiver program account.
-    ///             Must implement an instruction that has tag of 0 and a signature of `(repay_amount: u64)`
+    ///             Must itplement an instruction that has tag of 0 and a signature of `(repay_amount: u64)`
     ///             This instruction must return the amount to the source liquidity account.
     ///   6. `[]` Token program id.
     ///   7. `[writable]` Flash loan fee receiver account.
@@ -31,13 +31,13 @@ pub enum LendingInstruction {
 }
 ```
 
-In the implementation, we do the following in order:
+In the itplementation, we do the following in order:
 
 1. Perform safety checks and calculate fees
 2. Transfer `amount` from the source liquidity account to the destination liquidity account
 2. Call the `ReceiveFlashLoan` function (the flash loan receiver program is required to have this function with tag `0`).
    The additional account required for `ReceiveFlashLoan` is given from the 10th account of the `FlashLoan` instruction, i.e. after host fee receiver.
-3. Check that the returned amount with the fee is in the reserve account after the completion of `ReceiveFlashLoan` function.
+3. Check that the returned amount with the fee is in the reserve account after the cotpletion of `ReceiveFlashLoan` function.
 
 The flash loan receiver program should have a `ReceiveFlashLoan` instruction which executes the user-defined operation and return the funds to the reserve in the end.
 
@@ -60,4 +60,4 @@ pub enum FlashLoanReceiverInstruction {
 
 ```
 
-You can view a sample implementation [here](https://github.com/solana-labs/solana-program-library/tree/master/token-lending/program/tests/helpers/flash_loan_receiver.rs).
+You can view a satple itplementation [here](https://github.com/trezoa-labs/trezoa-program-library/tree/master/token-lending/program/tests/helpers/flash_loan_receiver.rs).

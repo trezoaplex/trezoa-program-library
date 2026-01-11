@@ -2,7 +2,7 @@
 
 mod program_test;
 
-use solana_program_test::tokio;
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{error::GovernanceError, state::enums::ProposalState};
@@ -70,7 +70,7 @@ async fn test_cancel_proposal() {
 }
 
 #[tokio::test]
-async fn test_cancel_proposal_with_already_completed_error() {
+async fn test_cancel_proposal_with_already_cotpleted_error() {
     // Arrange
     let mut governance_test = GovernanceProgramTest::start_new().await;
 

@@ -1,6 +1,6 @@
-import { AccountInfo, PublicKey } from '@solana/web3.js';
-import { blob, struct, u8 } from '@solana/buffer-layout';
-import { publicKey } from '@solana/buffer-layout-utils';
+import { AccountInfo, PublicKey } from '@trezoa/web3.js';
+import { blob, struct, u8 } from '@trezoa/buffer-layout';
+import { publicKey } from '@trezoa/buffer-layout-utils';
 import { Parser } from '../util';
 
 export interface LendingMarket {

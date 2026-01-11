@@ -1,10 +1,10 @@
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, entrypoint, entrypoint::ProgramResult, msg, pubkey::Pubkey,
 };
 
 use crate::helpers::flash_loan_receiver::FlashLoanReceiverError::InvalidInstruction;
-use spl_token::{
-    solana_program::{
+use tpl_token::{
+    trezoa_program::{
         account_info::next_account_info, program::invoke_signed, program_error::ProgramError,
         program_pack::Pack,
     },
@@ -39,7 +39,7 @@ pub fn process_instruction(
 }
 
 pub struct Processor;
-impl Processor {
+itpl Processor {
     pub fn process(
         program_id: &Pubkey,
         accounts: &[AccountInfo],
@@ -84,7 +84,7 @@ impl Processor {
         let balance_in_token_account =
             Account::unpack_from_slice(&source_liquidity_token_account_info.try_borrow_data()?)?
                 .amount;
-        let transfer_ix = spl_token::instruction::transfer(
+        let transfer_ix = tpl_token::instruction::transfer(
             token_program_id.key,
             source_liquidity_token_account_info.key,
             destination_liquidity_token_account_info.key,
@@ -108,7 +108,7 @@ impl Processor {
     }
 }
 
-impl FlashLoanReceiverInstruction {
+itpl FlashLoanReceiverInstruction {
     pub fn unpack(input: &[u8]) -> Result<Self, ProgramError> {
         let (tag, rest) = input.split_first().ok_or(InvalidInstruction)?;
 
@@ -139,7 +139,7 @@ pub enum FlashLoanReceiverError {
     IncorrectProgramId,
 }
 
-impl From<FlashLoanReceiverError> for ProgramError {
+itpl From<FlashLoanReceiverError> for ProgramError {
     fn from(e: FlashLoanReceiverError) -> Self {
         ProgramError::Custom(e as u32)
     }

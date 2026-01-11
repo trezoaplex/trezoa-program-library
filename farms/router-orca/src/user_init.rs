@@ -1,6 +1,6 @@
 //! Initialize a new user for an Orca farm instruction
 
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     entrypoint::ProgramResult,
     hash::Hasher,
@@ -33,7 +33,7 @@ pub fn user_init(accounts: &[AccountInfo]) -> ProgramResult {
             &[
                 &farm_id.key.to_bytes(),
                 &user_account.key.to_bytes(),
-                &spl_token::id().to_bytes(),
+                &tpl_token::id().to_bytes(),
             ],
             &orca_farm_program,
         )
@@ -61,6 +61,6 @@ pub fn user_init(accounts: &[AccountInfo]) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::UserInit complete");
+    msg!("AmmInstruction::UserInit cotplete");
     Ok(())
 }

@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { AccountMeta, PublicKey, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { AccountMeta, PublicKey, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -23,7 +23,7 @@ export const initializeAccountInstructionData = struct<InitializeAccountInstruct
  * @param account   New token account
  * @param mint      Mint account
  * @param owner     Owner of the new account
- * @param programId SPL Token program account
+ * @param programId TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -64,7 +64,7 @@ export interface DecodedInitializeAccountInstruction {
  * Decode an InitializeAccount instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

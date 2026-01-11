@@ -1,6 +1,6 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program_test::*;
+use trezoa_program_test::*;
 
 mod program_test;
 
@@ -122,7 +122,7 @@ async fn test_tip_vote_with_max_voter_weight_addin_and_max_below_total_cast_vote
 
     // Downgrade MaxVoterWeight to 50
     governance_test
-        .with_max_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 50, None)
+        .with_max_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 50, None)
         .await
         .unwrap();
 
@@ -197,7 +197,7 @@ async fn test_finalize_vote_with_max_voter_weight_addin() {
 
     // Lower max to 120
     let max_voter_weight_record_cookie = governance_test
-        .with_max_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 120, None)
+        .with_max_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 120, None)
         .await
         .unwrap();
 
@@ -268,7 +268,7 @@ async fn test_finalize_vote_with_max_voter_weight_addin_and_max_below_total_cast
 
     // Lower max to 50 while 100 already cast
     let max_voter_weight_record_cookie = governance_test
-        .with_max_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 50, None)
+        .with_max_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 50, None)
         .await
         .unwrap();
 
@@ -314,7 +314,7 @@ async fn test_cast_vote_with_max_voter_weight_addin_and_expired_record_error() {
 
     // Bump MaxVoterWeight to 200
     governance_test
-        .with_max_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 200, Some(1))
+        .with_max_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 200, Some(1))
         .await
         .unwrap();
 

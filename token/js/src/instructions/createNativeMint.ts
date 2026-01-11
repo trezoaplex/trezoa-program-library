@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { PublicKey, TransactionInstruction, SystemProgram } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { PublicKey, TransactionInstruction, SystemProgram } from '@trezoa/web3.js';
 import { TOKEN_2022_PROGRAM_ID, NATIVE_MINT_2022 } from '../constants';
 import { TokenInstruction } from './types';
 import { TokenUnsupportedInstructionError } from '../errors';
@@ -19,7 +19,7 @@ export const createNativeMintInstructionData = struct<CreateNativeMintInstructio
  * @param account   New token account
  * @param mint      Mint account
  * @param owner     Owner of the new account
- * @param programId SPL Token program account
+ * @param programId TPL Token program account
  *
  * @return Instruction to add to a transaction
  */

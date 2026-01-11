@@ -1,4 +1,4 @@
-import { PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@solana/web3.js';
+import { PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@trezoa/web3.js';
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '../constants';
 
 /**
@@ -8,8 +8,8 @@ import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '../constants';
  * @param associatedToken          New associated token account
  * @param owner                    Owner of the new account
  * @param mint                     Token mint account
- * @param programId                SPL Token program account
- * @param associatedTokenProgramId SPL Associated Token program account
+ * @param programId                TPL Token program account
+ * @param associatedTokenProgramId TPL Associated Token program account
  *
  * @return Instruction to add to a transaction
  */

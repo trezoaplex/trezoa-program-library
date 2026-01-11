@@ -2,7 +2,7 @@
 
 mod program_test;
 
-use solana_program_test::tokio;
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{
@@ -83,7 +83,7 @@ async fn test_finalize_vote_to_succeeded() {
     assert_eq!(proposal_account.state, ProposalState::Succeeded);
     assert_eq!(
         Some(proposal_account.vote_end_time(&governance_cookie.account.config)),
-        proposal_account.voting_completed_at
+        proposal_account.voting_cotpleted_at
     );
 
     assert_eq!(Some(210), proposal_account.max_vote_weight);
@@ -386,7 +386,7 @@ async fn test_finalize_council_vote() {
     assert_eq!(proposal_account.state, ProposalState::Succeeded);
     assert_eq!(
         Some(proposal_account.vote_end_time(&governance_cookie.account.config)),
-        proposal_account.voting_completed_at
+        proposal_account.voting_cotpleted_at
     );
 
     assert_eq!(Some(210), proposal_account.max_vote_weight);

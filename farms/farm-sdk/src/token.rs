@@ -6,7 +6,7 @@ use {
     num_enum::TryFromPrimitive,
     serde::{Deserialize, Serialize},
     serde_json::to_string,
-    solana_program::{program_error::ProgramError, pubkey::Pubkey},
+    trezoa_program::{program_error::ProgramError, pubkey::Pubkey},
 };
 
 #[repr(u8)]
@@ -52,13 +52,13 @@ pub struct Token {
     pub mint: Pubkey,
 }
 
-impl Named for Token {
+itpl Named for Token {
     fn name(&self) -> ArrayString64 {
         self.name
     }
 }
 
-impl Token {
+itpl Token {
     pub const LEN: usize = 171;
 
     pub fn get_size(&self) -> usize {
@@ -123,7 +123,7 @@ impl Token {
     }
 }
 
-impl std::fmt::Display for TokenType {
+itpl std::fmt::Display for TokenType {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match *self {
             TokenType::NativeSol => write!(f, "NativeSol"),
@@ -137,7 +137,7 @@ impl std::fmt::Display for TokenType {
     }
 }
 
-impl std::fmt::Display for Token {
+itpl std::fmt::Display for Token {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", to_string(&self).unwrap())
     }

@@ -2,12 +2,12 @@
 
 mod program_test;
 
-use solana_program::{
+use trezoa_program::{
     instruction::{AccountMeta, Instruction},
     program_error::ProgramError,
     sysvar::clock,
 };
-use solana_program_test::tokio;
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{
@@ -91,7 +91,7 @@ async fn test_execute_mint_transaction() {
     let yes_option = proposal_account.options.first().unwrap();
 
     assert_eq!(1, yes_option.transactions_executed_count);
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
     assert_eq!(Some(clock.unix_timestamp), proposal_account.closed_at);
     assert_eq!(Some(clock.unix_timestamp), proposal_account.executing_at);
 
@@ -190,7 +190,7 @@ async fn test_execute_transfer_transaction() {
     let yes_option = proposal_account.options.first().unwrap();
 
     assert_eq!(1, yes_option.transactions_executed_count);
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
     assert_eq!(Some(clock.unix_timestamp), proposal_account.closed_at);
     assert_eq!(Some(clock.unix_timestamp), proposal_account.executing_at);
 
@@ -285,7 +285,7 @@ async fn test_execute_upgrade_program_transaction() {
         .err()
         .unwrap();
 
-    // solana_bpf_rust_upgradable returns CustomError == 42
+    // trezoa_bpf_rust_upgradable returns CustomError == 42
     assert_eq!(ProgramError::Custom(42), err);
 
     let clock = governance_test.bench.get_clock().await;
@@ -305,7 +305,7 @@ async fn test_execute_upgrade_program_transaction() {
     let yes_option = proposal_account.options.first().unwrap();
 
     assert_eq!(1, yes_option.transactions_executed_count);
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
     assert_eq!(Some(clock.unix_timestamp), proposal_account.closed_at);
     assert_eq!(Some(clock.unix_timestamp), proposal_account.executing_at);
 
@@ -334,7 +334,7 @@ async fn test_execute_upgrade_program_transaction() {
         .err()
         .unwrap();
 
-    // solana_bpf_rust_upgraded returns CustomError == 43
+    // trezoa_bpf_rust_upgraded returns CustomError == 43
     assert_eq!(ProgramError::Custom(43), err);
 
     // --------------------------- !!! Voila  !!! -----------------------------
@@ -486,7 +486,7 @@ async fn test_execute_proposal_transaction_with_invalid_state_errors() {
         .get_proposal_account(&proposal_cookie.address)
         .await;
 
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
 
     // Arrange
 

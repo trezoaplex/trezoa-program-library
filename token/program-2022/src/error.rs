@@ -2,7 +2,7 @@
 
 use {
     num_derive::FromPrimitive,
-    solana_program::{decode_error::DecodeError, program_error::ProgramError},
+    trezoa_program::{decode_error::DecodeError, program_error::ProgramError},
     thiserror::Error,
 };
 
@@ -153,12 +153,12 @@ pub enum TokenError {
     )]
     MaximumPendingBalanceCreditCounterExceeded,
 }
-impl From<TokenError> for ProgramError {
+itpl From<TokenError> for ProgramError {
     fn from(e: TokenError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
-impl<T> DecodeError<T> for TokenError {
+itpl<T> DecodeError<T> for TokenError {
     fn type_of() -> &'static str {
         "TokenError"
     }

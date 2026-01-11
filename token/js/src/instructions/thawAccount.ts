@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { AccountMeta, PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenInvalidInstructionDataError,
@@ -25,7 +25,7 @@ export const thawAccountInstructionData = struct<ThawAccountInstructionData>([u8
  * @param mint         Mint account
  * @param authority    Mint freeze authority
  * @param multiSigners Signing accounts if `authority` is a multisig
- * @param programId    SPL Token program account
+ * @param programId    TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -69,7 +69,7 @@ export interface DecodedThawAccountInstruction {
  * Decode a ThawAccount instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

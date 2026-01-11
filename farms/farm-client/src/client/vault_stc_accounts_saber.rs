@@ -1,12 +1,12 @@
-//! Solana Farm Client Vault Instructions
+//! Trezoa Farm Client Vault Instructions
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         farm::FarmRoute, id::zero, instruction::vault::VaultInstruction, pool::PoolRoute,
         vault::VaultStrategy,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey, system_program,
         sysvar,
     },
@@ -15,7 +15,7 @@ use {
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns accounts and data for initializing a new User for the Vault
     pub fn get_stc_user_init_accounts_saber(
         &self,
@@ -59,7 +59,7 @@ impl FarmClient {
         // general accounts
         accounts.push(AccountMeta::new_readonly(vault_ref, false));
         accounts.push(AccountMeta::new(vault.info_account, false));
-        accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+        accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
         accounts.push(AccountMeta::new(
             self.get_vault_user_info_account(wallet_address, vault_name)?,
             false,
@@ -183,7 +183,7 @@ impl FarmClient {
         accounts.push(AccountMeta::new_readonly(vault_ref, false));
         accounts.push(AccountMeta::new(vault.info_account, false));
         accounts.push(AccountMeta::new_readonly(vault.vault_authority, false));
-        accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+        accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
         accounts.push(AccountMeta::new(vault_token.unwrap().mint, false));
         accounts.push(AccountMeta::new(
             self.get_vault_user_info_account(wallet_address, vault_name)?,
@@ -269,7 +269,7 @@ impl FarmClient {
         accounts.push(AccountMeta::new_readonly(vault_ref, false));
         accounts.push(AccountMeta::new(vault.info_account, false));
         accounts.push(AccountMeta::new_readonly(vault.vault_authority, false));
-        accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+        accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
         accounts.push(AccountMeta::new(vault_token.unwrap().mint, false));
         accounts.push(AccountMeta::new(
             self.get_vault_user_info_account(wallet_address, vault_name)?,
@@ -421,7 +421,7 @@ impl FarmClient {
         accounts.push(AccountMeta::new(vault.vault_authority, false));
         accounts.push(AccountMeta::new_readonly(vault.vault_program_id, false));
         accounts.push(AccountMeta::new_readonly(system_program::id(), false));
-        accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+        accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
         accounts.push(AccountMeta::new_readonly(
             spl_associated_token_account::id(),
             false,
@@ -596,7 +596,7 @@ impl FarmClient {
         accounts.push(AccountMeta::new_readonly(vault_ref, false));
         accounts.push(AccountMeta::new(vault.info_account, false));
         accounts.push(AccountMeta::new_readonly(vault.vault_authority, false));
-        accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+        accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
 
         // strategy related accounts
         match vault.strategy {

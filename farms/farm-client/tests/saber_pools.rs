@@ -5,17 +5,17 @@ mod utils;
 #[ignore]
 fn test_pool_xsol_sol_v1() {
     pool_actions::run_test(
-        "SBR.XSOL-SOL-V1",
+        "SBR.XSOL-TRZ-V1",
         vec![utils::Swap {
             protocol: "SBR",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "XSOL",
             amount: 0.111,
         }],
         vec![utils::Swap {
             protocol: "SBR",
             from_token: "XSOL",
-            to_token: "SOL",
+            to_token: "TRZ",
             amount: 0.0,
         }],
         false,
@@ -26,17 +26,17 @@ fn test_pool_xsol_sol_v1() {
 #[ignore]
 fn test_pool_xsol_sol_latest() {
     pool_actions::run_test(
-        "SBR.XSOL-SOL",
+        "SBR.XSOL-TRZ",
         vec![utils::Swap {
             protocol: "SBR",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "XSOL",
             amount: 0.111,
         }],
         vec![utils::Swap {
             protocol: "SBR",
             from_token: "XSOL",
-            to_token: "SOL",
+            to_token: "TRZ",
             amount: 0.0,
         }],
         false,
@@ -51,7 +51,7 @@ fn test_pool_renbtc_btc_latest() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.111,
             },
@@ -94,7 +94,7 @@ fn test_pool_usdc_wust_v1_latest() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.111,
             },
@@ -123,7 +123,7 @@ fn test_pool_wust_usdc_latest() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.111,
             },
@@ -152,7 +152,7 @@ fn test_pool_whusd_v1_usdc_latest() {
         vec![
             utils::Swap {
                 protocol: "RDM",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.111,
             },

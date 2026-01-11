@@ -1,6 +1,6 @@
 import pytest
-from solana.keypair import Keypair
-from solana.rpc.commitment import Confirmed
+from trezoa.keypair import Keypair
+from trezoa.rpc.commitment import Confirmed
 from spl.token.constants import TOKEN_PROGRAM_ID
 
 from stake_pool.constants import \
@@ -11,7 +11,7 @@ from stake_pool.state import StakePool, Fee
 
 from stake.actions import create_stake
 from stake_pool.actions import create
-from spl_token.actions import create_mint, create_associated_token_account
+from tpl_token.actions import create_mint, create_associated_token_account
 
 
 @pytest.mark.asyncio

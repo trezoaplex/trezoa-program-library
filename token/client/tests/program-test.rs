@@ -1,14 +1,14 @@
 use {
-    solana_program_test::{
+    trezoa_program_test::{
         tokio::{self, sync::Mutex},
         ProgramTest,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         program_option::COption,
         signer::{keypair::Keypair, Signer},
     },
-    spl_token_2022::{instruction, state},
-    spl_token_client::{
+    tpl_token_2022::{instruction, state},
+    tpl_token_client::{
         client::{ProgramBanksClient, ProgramBanksClientProcessTransaction, ProgramClient},
         token::Token,
     },
@@ -24,7 +24,7 @@ struct TestContext {
     pub bob: Keypair,
 }
 
-impl TestContext {
+itpl TestContext {
     async fn new() -> Self {
         let program_test = ProgramTest::default();
         let ctx = program_test.start_with_context().await;
@@ -46,7 +46,7 @@ impl TestContext {
 
         let token = Token::create_mint(
             Arc::clone(&client),
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
             keypair_clone(&payer),
             &mint_account,
             &mint_authority_pubkey,
@@ -72,7 +72,7 @@ fn keypair_clone(kp: &Keypair) -> Keypair {
     Keypair::from_bytes(&kp.to_bytes()).expect("failed to copy keypair")
 }
 
-// TODO unignore once spl-token-2022 becomes spl-token, and is included in
+// TODO unignore once tpl-token-2022 becomes tpl-token, and is included in
 // ProgramTest by default
 #[ignore]
 #[tokio::test]
@@ -108,7 +108,7 @@ async fn associated_token_account() {
     );
 }
 
-// TODO unignore once spl-token-2022 becomes spl-token, and is included in
+// TODO unignore once tpl-token-2022 becomes tpl-token, and is included in
 // ProgramTest by default
 #[ignore]
 #[tokio::test]
@@ -134,7 +134,7 @@ async fn get_or_create_associated_token_account() {
     );
 }
 
-// TODO unignore once spl-token-2022 becomes spl-token, and is included in
+// TODO unignore once tpl-token-2022 becomes tpl-token, and is included in
 // ProgramTest by default
 #[ignore]
 #[tokio::test]
@@ -201,7 +201,7 @@ async fn set_authority() {
     );
 }
 
-// TODO unignore once spl-token-2022 becomes spl-token, and is included in
+// TODO unignore once tpl-token-2022 becomes tpl-token, and is included in
 // ProgramTest by default
 #[ignore]
 #[tokio::test]
@@ -236,7 +236,7 @@ async fn mint_to() {
     );
 }
 
-// TODO unignore once spl-token-2022 becomes spl-token, and is included in
+// TODO unignore once tpl-token-2022 becomes tpl-token, and is included in
 // ProgramTest by default
 #[ignore]
 #[tokio::test]

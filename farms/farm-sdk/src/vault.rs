@@ -1,4 +1,4 @@
-//! Solana Vault
+//! Trezoa Vault
 
 use {
     crate::{pack::*, string::ArrayString64, traits::*},
@@ -6,7 +6,7 @@ use {
     num_enum::TryFromPrimitive,
     serde::{Deserialize, Serialize},
     serde_json::to_string,
-    solana_program::{clock::UnixTimestamp, program_error::ProgramError, pubkey::Pubkey},
+    trezoa_program::{clock::UnixTimestamp, program_error::ProgramError, pubkey::Pubkey},
 };
 
 #[repr(u8)]
@@ -155,19 +155,19 @@ pub struct VaultInfo {
     pub external_fee: f64,
 }
 
-impl Named for Vault {
+itpl Named for Vault {
     fn name(&self) -> ArrayString64 {
         self.name
     }
 }
 
-impl Versioned for Vault {
+itpl Versioned for Vault {
     fn version(&self) -> u16 {
         self.version
     }
 }
 
-impl Vault {
+itpl Vault {
     pub const MAX_LEN: usize = 565;
     pub const STAKE_LP_COMPOUND_REWARDS_LEN: usize = 565;
     pub const DYNAMIC_HEDGE_LEN: usize = 1;
@@ -364,7 +364,7 @@ impl Vault {
     }
 }
 
-impl std::fmt::Display for VaultStrategyType {
+itpl std::fmt::Display for VaultStrategyType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             VaultStrategyType::StakeLpCompoundRewards => write!(f, "StakeLpCompoundRewards"),
@@ -373,7 +373,7 @@ impl std::fmt::Display for VaultStrategyType {
     }
 }
 
-impl std::fmt::Display for VaultType {
+itpl std::fmt::Display for VaultType {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match *self {
             VaultType::AmmStake => write!(f, "AmmStake"),
@@ -381,19 +381,19 @@ impl std::fmt::Display for VaultType {
     }
 }
 
-impl std::fmt::Display for Vault {
+itpl std::fmt::Display for Vault {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", to_string(&self).unwrap())
     }
 }
 
-impl std::fmt::Display for UserInfo {
+itpl std::fmt::Display for UserInfo {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", to_string(&self).unwrap())
     }
 }
 
-impl std::fmt::Display for VaultInfo {
+itpl std::fmt::Display for VaultInfo {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", to_string(&self).unwrap())
     }

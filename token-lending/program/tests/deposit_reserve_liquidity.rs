@@ -3,15 +3,15 @@
 mod helpers;
 
 use helpers::*;
-use solana_program_test::*;
-use solana_sdk::signature::Keypair;
-use spl_token_lending::processor::process_instruction;
+use trezoa_program_test::*;
+use trezoa_sdk::signature::Keypair;
+use tpl_token_lending::processor::process_instruction;
 
 #[tokio::test]
 async fn test_success() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 

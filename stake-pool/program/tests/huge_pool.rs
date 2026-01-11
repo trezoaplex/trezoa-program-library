@@ -4,9 +4,9 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{borsh::try_from_slice_unchecked, pubkey::Pubkey, stake},
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program::{borsh::try_from_slice_unchecked, pubkey::Pubkey, stake},
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::Transaction,
     },
@@ -187,7 +187,7 @@ async fn update() {
             &stake_pool_accounts.reserve_stake.pubkey(),
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
         )],
         Some(&context.payer.pubkey()),
         &[&context.payer],

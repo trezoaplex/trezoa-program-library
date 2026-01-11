@@ -1,15 +1,15 @@
-//! Solana Farm Client Saber Pools accounts builder
+//! Trezoa Farm Client Saber Pools accounts builder
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{pool::PoolRoute, token::TokenSelector},
-    solana_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey, sysvar},
+    trezoa_farm_sdk::{pool::PoolRoute, token::TokenSelector},
+    trezoa_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey, sysvar},
     std::vec::Vec,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns instruction accounts for adding liquidity to a Saber pool
     pub fn get_add_liquidity_accounts_saber(
         &self,
@@ -75,7 +75,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(sysvar::clock::id(), false));
             accounts.push(AccountMeta::new_readonly(swap_account, false));
             accounts.push(AccountMeta::new_readonly(swap_authority, false));
@@ -151,7 +151,7 @@ impl FarmClient {
                 lp_token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(swap_account, false));
             accounts.push(AccountMeta::new_readonly(swap_authority, false));
             accounts.push(AccountMeta::new(fees_account_a, false));
@@ -217,7 +217,7 @@ impl FarmClient {
                     .ok_or(ProgramError::UninitializedAccount)?,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(sysvar::clock::id(), false));
             accounts.push(AccountMeta::new_readonly(swap_account, false));
             accounts.push(AccountMeta::new_readonly(swap_authority, false));
@@ -292,7 +292,7 @@ impl FarmClient {
                 token.ok_or(ProgramError::UninitializedAccount)?.mint,
                 false,
             ));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new_readonly(decimal_wrapper_program, false));
             accounts.push(AccountMeta::new(
                 user_wrapped_token_account.ok_or(ProgramError::UninitializedAccount)?,

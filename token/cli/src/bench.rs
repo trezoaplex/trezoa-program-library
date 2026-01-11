@@ -2,16 +2,16 @@
 use {
     crate::{config::Config, owner_address_arg, CommandResult, Error},
     clap::{value_t_or_exit, App, AppSettings, Arg, ArgMatches, SubCommand},
-    solana_clap_utils::{
+    trezoa_clap_utils::{
         input_parsers::pubkey_of_signer,
         input_validators::{is_amount, is_parsable, is_valid_pubkey},
     },
-    solana_client::{
+    trezoa_client::{
         rpc_client::RpcClient,
         tpu_client::{TpuClient, TpuClientConfig},
     },
-    solana_remote_wallet::remote_wallet::RemoteWalletManager,
-    solana_sdk::{
+    trezoa_remote_wallet::remote_wallet::RemoteWalletManager,
+    trezoa_sdk::{
         message::Message, native_token::Sol, program_pack::Pack, pubkey::Pubkey, signature::Signer,
         system_instruction,
     },
@@ -23,7 +23,7 @@ pub(crate) trait BenchSubCommand {
     fn bench_subcommand(self) -> Self;
 }
 
-impl BenchSubCommand for App<'_, '_> {
+itpl BenchSubCommand for App<'_, '_> {
     fn bench_subcommand(self) -> Self {
         self.subcommand(
             SubCommand::with_name("bench")
@@ -265,7 +265,7 @@ fn is_valid_token(rpc_client: &RpcClient, token: &Pubkey) -> Result<(), Error> {
         .get_account_data(token)
         .map_err(|err| format!("Token mint {} does not exist: {}", token, err))?;
 
-    spl_token::state::Mint::unpack(&mint_account_data)
+    tpl_token::state::Mint::unpack(&mint_account_data)
         .map(|_| ())
         .map_err(|err| format!("Invalid token mint {}: {}", token, err).into())
 }
@@ -283,7 +283,7 @@ fn command_create_accounts(
     is_valid_token(rpc_client, token)?;
 
     let minimum_balance_for_rent_exemption = rpc_client
-        .get_minimum_balance_for_rent_exemption(spl_token::state::Account::get_packed_len())?;
+        .get_minimum_balance_for_rent_exemption(tpl_token::state::Account::get_packed_len())?;
 
     let mut lamports_required = 0;
 
@@ -305,10 +305,10 @@ fn command_create_accounts(
                             owner,
                             seed,
                             minimum_balance_for_rent_exemption,
-                            spl_token::state::Account::get_packed_len() as u64,
+                            tpl_token::state::Account::get_packed_len() as u64,
                             &config.program_id,
                         ),
-                        spl_token::instruction::initialize_account(
+                        tpl_token::instruction::initialize_account(
                             &config.program_id,
                             address,
                             token,
@@ -345,7 +345,7 @@ fn command_close_accounts(
 
         for (account, (address, _seed)) in accounts_chunk.iter().zip(address_chunk) {
             if let Some(account) = account {
-                match spl_token::state::Account::unpack(&account.data) {
+                match tpl_token::state::Account::unpack(&account.data) {
                     Ok(token_account) => {
                         if token_account.amount != 0 {
                             eprintln!(
@@ -354,7 +354,7 @@ fn command_close_accounts(
                             );
                         } else {
                             messages.push(Message::new(
-                                &[spl_token::instruction::close_account(
+                                &[tpl_token::instruction::close_account(
                                     &config.program_id,
                                     address,
                                     owner,
@@ -396,7 +396,7 @@ fn command_deposit_into_or_withdraw_from(
     if mint_pubkey != *token {
         return Err(format!("Source account {} is not a {} token", from_or_to, token).into());
     }
-    let amount = spl_token::ui_amount_to_amount(ui_amount, decimals);
+    let amount = tpl_token::ui_amount_to_amount(ui_amount, decimals);
 
     let token_addresses_with_seed =
         get_token_addresses_with_seed(&config.program_id, token, owner, n);
@@ -408,7 +408,7 @@ fn command_deposit_into_or_withdraw_from(
         for (account, (address, _seed)) in accounts_chunk.iter().zip(address_chunk) {
             if account.is_some() {
                 messages.push(Message::new(
-                    &[spl_token::instruction::transfer_checked(
+                    &[tpl_token::instruction::transfer_checked(
                         &config.program_id,
                         if deposit_into { from_or_to } else { address },
                         token,

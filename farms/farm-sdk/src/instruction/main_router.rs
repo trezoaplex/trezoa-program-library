@@ -12,7 +12,7 @@ use {
     },
     arrayref::{array_mut_ref, array_ref, mut_array_refs},
     num_enum::TryFromPrimitive,
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -110,7 +110,7 @@ pub enum MainInstructionType {
     RefDbInstruction,
 }
 
-impl MainInstruction {
+itpl MainInstruction {
     pub const MAX_LEN: usize = MainInstruction::max(Vault::MAX_LEN + 1, Pool::MAX_LEN + 1);
     pub const REMOVE_VAULT_LEN: usize = 65;
     pub const REMOVE_POOL_LEN: usize = 65;
@@ -332,7 +332,7 @@ impl MainInstruction {
     }
 }
 
-impl std::fmt::Display for MainInstructionType {
+itpl std::fmt::Display for MainInstructionType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             MainInstructionType::AddVault => write!(f, "AddVault"),
@@ -353,7 +353,7 @@ mod tests {
     use super::*;
     use crate::pool::{PoolRoute, PoolType};
     use crate::string::ArrayString64;
-    use solana_program::pubkey::Pubkey;
+    use trezoa_program::pubkey::Pubkey;
 
     #[test]
     fn test_vec_serialization() {

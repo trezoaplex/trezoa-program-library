@@ -1,4 +1,4 @@
-//! Curve invariant implementations
+//! Curve invariant itplementations
 
 pub mod base;
 pub mod calculator;

@@ -17,9 +17,9 @@ use {
         Build, Rocket, State,
     },
     serde_json::{from_str, from_value, json, Value},
-    solana_account_decoder::parse_token::UiTokenAccount,
-    solana_farm_client::client::{FarmClient, FarmMap, PoolMap, PubkeyMap, TokenMap, VaultMap},
-    solana_farm_sdk::{
+    trezoa_account_decoder::parse_token::UiTokenAccount,
+    trezoa_farm_client::client::{FarmClient, FarmMap, PoolMap, PubkeyMap, TokenMap, VaultMap},
+    trezoa_farm_sdk::{
         farm::Farm,
         git_token::GitToken,
         pool::Pool,
@@ -27,7 +27,7 @@ use {
         token::Token,
         vault::{UserInfo, Vault, VaultInfo},
     },
-    solana_sdk::{
+    trezoa_sdk::{
         commitment_config::CommitmentConfig, instruction::Instruction, pubkey::Pubkey,
         signature::Keypair,
     },
@@ -46,7 +46,7 @@ type FarmClientArc = Arc<Mutex<FarmClient>>;
 pub struct Cors;
 
 #[rocket::async_trait]
-impl Fairing for Cors {
+itpl Fairing for Cors {
     fn info(&self) -> Info {
         Info {
             name: "Add CORS headers to responses",
@@ -70,7 +70,7 @@ struct PubkeyParam {
     key: Pubkey,
 }
 
-impl<'r> FromParam<'r> for PubkeyParam {
+itpl<'r> FromParam<'r> for PubkeyParam {
     type Error = &'r str;
     fn from_param(param: &'r str) -> Result<Self, Self::Error> {
         Pubkey::from_str(param)
@@ -79,7 +79,7 @@ impl<'r> FromParam<'r> for PubkeyParam {
     }
 }
 
-impl<'r> FromFormField<'r> for PubkeyParam {
+itpl<'r> FromFormField<'r> for PubkeyParam {
     fn from_value(field: ValueField<'r>) -> rocket::form::Result<'r, Self> {
         Pubkey::from_str(field.value)
             .map(|value| PubkeyParam { key: value })
@@ -96,7 +96,7 @@ struct KeypairParam {
     key: Keypair,
 }
 
-impl<'r> FromParam<'r> for KeypairParam {
+itpl<'r> FromParam<'r> for KeypairParam {
     type Error = &'r str;
     fn from_param(param: &'r str) -> Result<Self, Self::Error> {
         let v = &bs58::decode(param)
@@ -108,7 +108,7 @@ impl<'r> FromParam<'r> for KeypairParam {
     }
 }
 
-impl<'r> FromFormField<'r> for KeypairParam {
+itpl<'r> FromFormField<'r> for KeypairParam {
     fn from_value(field: ValueField<'r>) -> rocket::form::Result<'r, Self> {
         let v = &bs58::decode(field.value).into_vec().map_err(|_| {
             Errors::from(Error::validation(
@@ -153,7 +153,7 @@ struct JsonWithPubkeyMap {
     data: String,
 }
 
-impl JsonWithPubkeyMap {
+itpl JsonWithPubkeyMap {
     pub fn new(data: &PubkeyMap) -> Self {
         Self {
             data: pubkey_map_to_string(data),
@@ -161,7 +161,7 @@ impl JsonWithPubkeyMap {
     }
 }
 
-impl<'r> Responder<'r, 'static> for JsonWithPubkeyMap {
+itpl<'r> Responder<'r, 'static> for JsonWithPubkeyMap {
     fn respond_to(self, request: &'r Request<'_>) -> response::Result<'static> {
         Response::build()
             .merge(self.data.respond_to(request)?)
@@ -175,7 +175,7 @@ struct JsonWithInstruction {
     data: String,
 }
 
-impl JsonWithInstruction {
+itpl JsonWithInstruction {
     pub fn new(data: &Instruction) -> Self {
         Self {
             data: instruction_to_string(data),
@@ -183,7 +183,7 @@ impl JsonWithInstruction {
     }
 }
 
-impl<'r> Responder<'r, 'static> for JsonWithInstruction {
+itpl<'r> Responder<'r, 'static> for JsonWithInstruction {
     fn respond_to(self, request: &'r Request<'_>) -> response::Result<'static> {
         Response::build()
             .merge(self.data.respond_to(request)?)
@@ -842,7 +842,7 @@ async fn close_system_account(
     Ok(signature.to_string())
 }
 
-/// Transfers native SOL from the wallet to the destination
+/// Transfers native TRZ from the wallet to the destination
 #[post("/transfer?<wallet_keypair>&<destination_wallet>&<sol_ui_amount>")]
 async fn transfer(
     wallet_keypair: Option<KeypairParam>,
@@ -863,7 +863,7 @@ async fn transfer(
     Ok(signature.to_string())
 }
 
-/// Transfers native SOL from the wallet to the associated Wrapped SOL account.
+/// Transfers native TRZ from the wallet to the associated Wrapped TRZ account.
 #[post("/transfer_sol_to_wsol?<wallet_keypair>&<sol_ui_amount>")]
 async fn transfer_sol_to_wsol(
     wallet_keypair: Option<KeypairParam>,
@@ -904,7 +904,7 @@ async fn token_transfer(
     Ok(signature.to_string())
 }
 
-/// Updates token balance of the account, usefull after transfer SOL to WSOL account
+/// Updates token balance of the account, usefull after transfer TRZ to WTRZ account
 #[post("/sync_token_balance?<wallet_keypair>&<token_name>")]
 async fn sync_token_balance(
     wallet_keypair: Option<KeypairParam>,
@@ -1018,7 +1018,7 @@ async fn get_token_account_data(
     Ok(Json(token_data))
 }
 
-/// Returns native SOL balance
+/// Returns native TRZ balance
 #[get("/account_balance?<wallet_address>")]
 async fn get_account_balance(
     wallet_address: Option<PubkeyParam>,
@@ -1487,7 +1487,7 @@ async fn new_instruction_close_system_account(
     Ok(JsonWithInstruction::new(&instruction))
 }
 
-/// Creates the native SOL transfer instruction
+/// Creates the native TRZ transfer instruction
 #[get("/new_instruction_transfer?<wallet_address>&<destination_wallet>&<sol_ui_amount>")]
 async fn new_instruction_transfer(
     wallet_address: Option<PubkeyParam>,

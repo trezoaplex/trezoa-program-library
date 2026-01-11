@@ -1,11 +1,11 @@
 //! Unstake LP tokens from an Orca farm instruction
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::orca::OrcaUnstake,
         program::{account, protocol::orca},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction},
@@ -31,7 +31,7 @@ pub fn unstake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         farm_program_id,
         base_token_vault,
         reward_token_vault,
-        _spl_token_id,
+        _tpl_token_id,
         farm_id,
         farm_authority
         ] = accounts
@@ -64,7 +64,7 @@ pub fn unstake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
             AccountMeta::new(*reward_token_vault.key, false),
             AccountMeta::new(*user_reward_token_account.key, false),
             AccountMeta::new_readonly(*farm_authority.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
         ];
 
         let instruction = Instruction {
@@ -92,6 +92,6 @@ pub fn unstake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Unstake complete");
+    msg!("AmmInstruction::Unstake cotplete");
     Ok(())
 }

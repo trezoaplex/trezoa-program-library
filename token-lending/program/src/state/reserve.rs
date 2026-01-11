@@ -4,7 +4,7 @@ use crate::{
     math::{Decimal, Rate, TryAdd, TryDiv, TryMul, TrySub},
 };
 use arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs};
-use solana_program::{
+use trezoa_program::{
     clock::Slot,
     entrypoint::ProgramResult,
     msg,
@@ -40,7 +40,7 @@ pub struct Reserve {
     pub config: ReserveConfig,
 }
 
-impl Reserve {
+itpl Reserve {
     /// Create a new reserve
     pub fn new(params: InitReserveParams) -> Self {
         let mut reserve = Self::default();
@@ -367,7 +367,7 @@ pub struct ReserveLiquidity {
     pub market_price: Decimal,
 }
 
-impl ReserveLiquidity {
+itpl ReserveLiquidity {
     /// Create a new reserve liquidity
     pub fn new(params: NewReserveLiquidityParams) -> Self {
         Self {
@@ -494,7 +494,7 @@ pub struct ReserveCollateral {
     pub supply_pubkey: Pubkey,
 }
 
-impl ReserveCollateral {
+itpl ReserveCollateral {
     /// Create a new reserve collateral
     pub fn new(params: NewReserveCollateralParams) -> Self {
         Self {
@@ -550,7 +550,7 @@ pub struct NewReserveCollateralParams {
 #[derive(Clone, Copy, Debug)]
 pub struct CollateralExchangeRate(Rate);
 
-impl CollateralExchangeRate {
+itpl CollateralExchangeRate {
     /// Convert reserve collateral to liquidity
     pub fn collateral_to_liquidity(&self, collateral_amount: u64) -> Result<u64, ProgramError> {
         self.decimal_collateral_to_liquidity(collateral_amount.into())?
@@ -580,7 +580,7 @@ impl CollateralExchangeRate {
     }
 }
 
-impl From<CollateralExchangeRate> for Rate {
+itpl From<CollateralExchangeRate> for Rate {
     fn from(exchange_rate: CollateralExchangeRate) -> Self {
         exchange_rate.0
     }
@@ -616,7 +616,7 @@ pub struct ReserveConfig {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct ReserveFees {
     /// Fee assessed on `BorrowObligationLiquidity`, expressed as a Wad.
-    /// Must be between 0 and 10^18, such that 10^18 = 1.  A few examples for
+    /// Must be between 0 and 10^18, such that 10^18 = 1.  A few exatples for
     /// clarity:
     /// 1% = 10_000_000_000_000_000
     /// 0.01% (1 basis point) = 100_000_000_000_000
@@ -629,7 +629,7 @@ pub struct ReserveFees {
     pub host_fee_percentage: u8,
 }
 
-impl ReserveFees {
+itpl ReserveFees {
     /// Calculate the owner and host fees on borrow
     pub fn calculate_borrow_fees(
         &self,
@@ -709,15 +709,15 @@ pub enum FeeCalculation {
     Inclusive,
 }
 
-impl Sealed for Reserve {}
-impl IsInitialized for Reserve {
+itpl Sealed for Reserve {}
+itpl IsInitialized for Reserve {
     fn is_initialized(&self) -> bool {
         self.version != UNINITIALIZED_VERSION
     }
 }
 
 const RESERVE_LEN: usize = 571; // 1 + 8 + 1 + 32 + 32 + 1 + 32 + 32 + 32 + 8 + 16 + 16 + 16 + 32 + 8 + 32 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 8 + 8 + 1 + 248
-impl Pack for Reserve {
+itpl Pack for Reserve {
     const LEN: usize = RESERVE_LEN;
 
     // @TODO: break this up by reserve / liquidity / collateral / config https://git.io/JOCca

@@ -16,7 +16,7 @@ use crate::{
 };
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     borsh::try_from_slice_unchecked,
     program_error::ProgramError,
@@ -39,7 +39,7 @@ pub struct TokenOwnerRecordV2 {
     /// Governing Token Mint the TokenOwnerRecord holds deposit for
     pub governing_token_mint: Pubkey,
 
-    /// The owner (either single or multisig) of the deposited governing SPL Tokens
+    /// The owner (either single or multisig) of the deposited governing TPL Tokens
     /// This is who can authorize a withdrawal of the tokens
     pub governing_token_owner: Pubkey,
 
@@ -73,19 +73,19 @@ pub struct TokenOwnerRecordV2 {
     pub reserved_v2: [u8; 128],
 }
 
-impl AccountMaxSize for TokenOwnerRecordV2 {
+itpl AccountMaxSize for TokenOwnerRecordV2 {
     fn get_max_size(&self) -> Option<usize> {
         Some(282)
     }
 }
 
-impl IsInitialized for TokenOwnerRecordV2 {
+itpl IsInitialized for TokenOwnerRecordV2 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::TokenOwnerRecordV2
     }
 }
 
-impl TokenOwnerRecordV2 {
+itpl TokenOwnerRecordV2 {
     /// Checks whether the provided Governance Authority signed transaction
     pub fn assert_token_owner_or_delegate_is_signer(
         &self,
@@ -382,7 +382,7 @@ pub fn get_token_owner_record_data_for_proposal_owner(
 
 #[cfg(test)]
 mod test {
-    use solana_program::borsh::get_packed_len;
+    use trezoa_program::borsh::get_packed_len;
 
     use super::*;
 

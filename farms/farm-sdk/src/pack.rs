@@ -7,7 +7,7 @@ use {
         de::{Error, Visitor},
         Deserialize, Deserializer, Serializer,
     },
-    solana_program::{program_error::ProgramError, pubkey::Pubkey},
+    trezoa_program::{program_error::ProgramError, pubkey::Pubkey},
     std::{fmt, str::FromStr},
 };
 
@@ -152,7 +152,7 @@ where
 {
     struct ArrayStringVisitor;
 
-    impl<'de> Visitor<'de> for ArrayStringVisitor {
+    itpl<'de> Visitor<'de> for ArrayStringVisitor {
         type Value = ArrayString64;
         fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
             formatter.write_str("a string")

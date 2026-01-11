@@ -1,7 +1,7 @@
 //! Program state
 use {
     borsh::{BorshDeserialize, BorshSchema, BorshSerialize},
-    solana_program::{program_pack::IsInitialized, pubkey::Pubkey},
+    trezoa_program::{program_pack::IsInitialized, pubkey::Pubkey},
 };
 
 /// Struct wrapping data and providing metadata
@@ -24,12 +24,12 @@ pub struct Data {
     pub bytes: [u8; Self::DATA_SIZE],
 }
 
-impl Data {
+itpl Data {
     /// very small data for easy testing
     pub const DATA_SIZE: usize = 8;
 }
 
-impl RecordData {
+itpl RecordData {
     /// Version to fill in on new created accounts
     pub const CURRENT_VERSION: u8 = 1;
 
@@ -37,7 +37,7 @@ impl RecordData {
     pub const WRITABLE_START_INDEX: usize = 33;
 }
 
-impl IsInitialized for RecordData {
+itpl IsInitialized for RecordData {
     /// Is initialized
     fn is_initialized(&self) -> bool {
         self.version == Self::CURRENT_VERSION
@@ -47,7 +47,7 @@ impl IsInitialized for RecordData {
 #[cfg(test)]
 pub mod tests {
     use super::*;
-    use solana_program::program_error::ProgramError;
+    use trezoa_program::program_error::ProgramError;
 
     /// Version for tests
     pub const TEST_VERSION: u8 = 1;

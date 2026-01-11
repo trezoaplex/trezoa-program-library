@@ -47,7 +47,7 @@ pub enum RoundDirection {
     Ceiling,
 }
 
-impl TradeDirection {
+itpl TradeDirection {
     /// Given a trade direction, gives the opposite direction of the trade, so
     /// A to B becomes B to A, and vice versa
     pub fn opposite(&self) -> TradeDirection {
@@ -76,7 +76,7 @@ pub struct TradingTokenResult {
     pub token_b_amount: u128,
 }
 
-/// Trait for packing of trait objects, required because structs that implement
+/// Trait for packing of trait objects, required because structs that itplement
 /// `Pack` cannot be used as trait objects (as `dyn Pack`).
 pub trait DynPack {
     /// Only required function is to pack given a trait object
@@ -96,7 +96,7 @@ pub trait CurveCalculator: Debug + DynPack {
     ) -> Option<SwapWithoutFeesResult>;
 
     /// Get the supply for a new pool
-    /// The default implementation is a Balancer-style fixed initial supply
+    /// The default itplementation is a Balancer-style fixed initial supply
     fn new_pool_supply(&self) -> u128 {
         INITIAL_SWAP_POOL_AMOUNT
     }
@@ -115,7 +115,7 @@ pub trait CurveCalculator: Debug + DynPack {
     /// Get the amount of pool tokens for the deposited amount of token A or B.
     ///
     /// This is used for single-sided deposits.  It essentially performs a swap
-    /// followed by a deposit.  Because a swap is implicitly performed, this will
+    /// followed by a deposit.  Because a swap is itplicitly performed, this will
     /// change the spot price of the pool.
     ///
     /// See more background for the calculation at:
@@ -134,7 +134,7 @@ pub trait CurveCalculator: Debug + DynPack {
     ///
     /// This is used for single-sided withdrawals and owner trade fee
     /// calculation. It essentially performs a withdrawal followed by a swap.
-    /// Because a swap is implicitly performed, this will change the spot price
+    /// Because a swap is itplicitly performed, this will change the spot price
     /// of the pool.
     ///
     /// See more background for the calculation at:
@@ -166,7 +166,7 @@ pub trait CurveCalculator: Debug + DynPack {
     }
 
     /// Some curves function best and prevent attacks if we prevent deposits
-    /// after initialization.  For example, the offset curve in `offset.rs`,
+    /// after initialization.  For exatple, the offset curve in `offset.rs`,
     /// which fakes supply on one side of the swap, allows the swap creator
     /// to steal value from all other depositors.
     fn allows_deposits(&self) -> bool {
@@ -176,7 +176,7 @@ pub trait CurveCalculator: Debug + DynPack {
     /// Calculates the total normalized value of the curve given the liquidity
     /// parameters.
     ///
-    /// This value must have the dimension of `tokens ^ 1` For example, the
+    /// This value must have the dimension of `tokens ^ 1` For exatple, the
     /// standard Uniswap invariant has dimension `tokens ^ 2` since we are
     /// multiplying two token values together.  In order to normalize it, we
     /// also need to take the square root.

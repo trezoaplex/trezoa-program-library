@@ -4,9 +4,9 @@ from enum import IntEnum
 from typing import NamedTuple, Dict
 from construct import Container, Struct, Float64l, Int32ul, Int64ul  # type: ignore
 
-from solana.publickey import PublicKey
-from solana.utils.helpers import decode_byte_string
-from solana._layouts.shared import PUBLIC_KEY_LAYOUT
+from trezoa.publickey import PublicKey
+from trezoa.utils.helpers import decode_byte_string
+from trezoa._layouts.shared import PUBLIC_KEY_LAYOUT
 
 
 class Lockup(NamedTuple):

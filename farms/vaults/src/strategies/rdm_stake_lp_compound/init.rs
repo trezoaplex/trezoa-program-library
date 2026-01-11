@@ -2,7 +2,7 @@
 
 use {
     crate::{traits::Init, vault_info::VaultInfo},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         instruction::vault::VaultInstruction,
         program::{
@@ -12,12 +12,12 @@ use {
         token::Token,
         vault::Vault,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
 
-impl Init for VaultInstruction {
+itpl Init for VaultInstruction {
     fn init(vault: &Vault, accounts: &[AccountInfo], step: u64) -> ProgramResult {
         #[allow(clippy::deprecated_cfg_attr)]
         #[cfg_attr(rustfmt, rustfmt_skip)]
@@ -28,7 +28,7 @@ impl Init for VaultInstruction {
             vault_authority,
             vault_program,
             _system_program,
-            _spl_token_program,
+            _tpl_token_program,
             rent_program,
             farm_program,
             vault_token_mint,

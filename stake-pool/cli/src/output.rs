@@ -1,8 +1,8 @@
 use {
     serde::{Deserialize, Serialize},
-    solana_cli_output::{QuietDisplay, VerboseDisplay},
-    solana_sdk::native_token::Sol,
-    solana_sdk::{pubkey::Pubkey, stake::state::Lockup},
+    trezoa_cli_output::{QuietDisplay, VerboseDisplay},
+    trezoa_sdk::native_token::Sol,
+    trezoa_sdk::{pubkey::Pubkey, stake::state::Lockup},
     spl_stake_pool::state::{Fee, StakePool, StakeStatus, ValidatorList, ValidatorStakeInfo},
     std::fmt::{Display, Formatter, Result, Write},
 };
@@ -13,7 +13,7 @@ pub(crate) struct CliStakePools {
     pub pools: Vec<CliStakePool>,
 }
 
-impl Display for CliStakePools {
+itpl Display for CliStakePools {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         for pool in &self.pools {
             writeln!(
@@ -31,8 +31,8 @@ impl Display for CliStakePools {
     }
 }
 
-impl QuietDisplay for CliStakePools {}
-impl VerboseDisplay for CliStakePools {}
+itpl QuietDisplay for CliStakePools {}
+itpl VerboseDisplay for CliStakePools {}
 
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -73,8 +73,8 @@ pub(crate) struct CliStakePool {
     pub details: Option<CliStakePoolDetails>,
 }
 
-impl QuietDisplay for CliStakePool {}
-impl VerboseDisplay for CliStakePool {
+itpl QuietDisplay for CliStakePool {}
+itpl VerboseDisplay for CliStakePool {
     fn write_str(&self, w: &mut dyn Write) -> Result {
         writeln!(w, "Stake Pool Info")?;
         writeln!(w, "===============")?;
@@ -89,7 +89,7 @@ impl VerboseDisplay for CliStakePool {
         writeln!(w, "Depositor: {}", &self.stake_deposit_authority)?;
         writeln!(
             w,
-            "SOL Deposit Authority: {}",
+            "TRZ Deposit Authority: {}",
             &self
                 .sol_deposit_authority
                 .as_ref()
@@ -97,7 +97,7 @@ impl VerboseDisplay for CliStakePool {
         )?;
         writeln!(
             w,
-            "SOL Withdraw Authority: {}",
+            "TRZ Withdraw Authority: {}",
             &self
                 .sol_withdraw_authority
                 .as_ref()
@@ -136,13 +136,13 @@ impl VerboseDisplay for CliStakePool {
         }
         writeln!(
             w,
-            "SOL Withdrawal Fee: {} of withdrawal amount",
+            "TRZ Withdrawal Fee: {} of withdrawal amount",
             &self.sol_withdrawal_fee
         )?;
         if let Some(next_sol_withdrawal_fee) = &self.next_sol_withdrawal_fee {
             writeln!(
                 w,
-                "Next SOL Withdrawal Fee: {} of withdrawal amount",
+                "Next TRZ Withdrawal Fee: {} of withdrawal amount",
                 next_sol_withdrawal_fee
             )?;
         }
@@ -153,7 +153,7 @@ impl VerboseDisplay for CliStakePool {
         )?;
         writeln!(
             w,
-            "SOL Deposit Fee: {} of deposit amount",
+            "TRZ Deposit Fee: {} of deposit amount",
             &self.sol_deposit_fee
         )?;
         writeln!(
@@ -163,7 +163,7 @@ impl VerboseDisplay for CliStakePool {
         )?;
         writeln!(
             w,
-            "SOL Deposit Referral Fee: {}% of SOL Deposit Fee",
+            "TRZ Deposit Referral Fee: {}% of TRZ Deposit Fee",
             &self.sol_referral_fee
         )?;
         writeln!(w)?;
@@ -178,7 +178,7 @@ impl VerboseDisplay for CliStakePool {
     }
 }
 
-impl Display for CliStakePool {
+itpl Display for CliStakePool {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         writeln!(f, "Stake Pool: {}", &self.address)?;
         writeln!(
@@ -207,7 +207,7 @@ impl Display for CliStakePool {
         )?;
         writeln!(
             f,
-            "SOL Withdrawal Fee: {} of withdrawal amount",
+            "TRZ Withdrawal Fee: {} of withdrawal amount",
             &self.sol_withdrawal_fee
         )?;
         writeln!(
@@ -217,7 +217,7 @@ impl Display for CliStakePool {
         )?;
         writeln!(
             f,
-            "SOL Deposit Fee: {} of deposit amount",
+            "TRZ Deposit Fee: {} of deposit amount",
             &self.sol_deposit_fee
         )?;
         writeln!(
@@ -227,7 +227,7 @@ impl Display for CliStakePool {
         )?;
         writeln!(
             f,
-            "SOL Deposit Referral Fee: {}% of SOL Deposit Fee",
+            "TRZ Deposit Referral Fee: {}% of TRZ Deposit Fee",
             &self.sol_referral_fee
         )?;
         Ok(())
@@ -248,7 +248,7 @@ pub(crate) struct CliStakePoolDetails {
     pub update_required: bool,
 }
 
-impl Display for CliStakePoolDetails {
+itpl Display for CliStakePoolDetails {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         writeln!(
             f,
@@ -290,8 +290,8 @@ impl Display for CliStakePoolDetails {
     }
 }
 
-impl QuietDisplay for CliStakePoolDetails {}
-impl VerboseDisplay for CliStakePoolDetails {
+itpl QuietDisplay for CliStakePoolDetails {}
+itpl VerboseDisplay for CliStakePoolDetails {
     fn write_str(&self, w: &mut dyn Write) -> Result {
         writeln!(w, "Stake Accounts")?;
         writeln!(w, "--------------")?;
@@ -368,7 +368,7 @@ pub(crate) struct CliStakePoolValidator {
     pub vote_account_address: String,
 }
 
-impl From<ValidatorStakeInfo> for CliStakePoolValidator {
+itpl From<ValidatorStakeInfo> for CliStakePoolValidator {
     fn from(v: ValidatorStakeInfo) -> Self {
         Self {
             active_stake_lamports: v.active_stake_lamports,
@@ -382,7 +382,7 @@ impl From<ValidatorStakeInfo> for CliStakePoolValidator {
     }
 }
 
-impl From<StakeStatus> for CliStakePoolValidatorStakeStatus {
+itpl From<StakeStatus> for CliStakePoolValidatorStakeStatus {
     fn from(s: StakeStatus) -> CliStakePoolValidatorStakeStatus {
         match s {
             StakeStatus::Active => CliStakePoolValidatorStakeStatus::Active,
@@ -409,7 +409,7 @@ pub struct CliStakePoolLockup {
     pub custodian: String,
 }
 
-impl From<Lockup> for CliStakePoolLockup {
+itpl From<Lockup> for CliStakePoolLockup {
     fn from(l: Lockup) -> Self {
         Self {
             unix_timestamp: l.unix_timestamp,
@@ -426,13 +426,13 @@ pub(crate) struct CliStakePoolFee {
     pub numerator: u64,
 }
 
-impl Display for CliStakePoolFee {
+itpl Display for CliStakePoolFee {
     fn fmt(&self, f: &mut Formatter<'_>) -> Result {
         write!(f, "{}/{}", &self.numerator, &self.denominator)
     }
 }
 
-impl From<Fee> for CliStakePoolFee {
+itpl From<Fee> for CliStakePoolFee {
     fn from(f: Fee) -> Self {
         Self {
             denominator: f.denominator,
@@ -441,7 +441,7 @@ impl From<Fee> for CliStakePoolFee {
     }
 }
 
-impl From<(Pubkey, StakePool, ValidatorList, Pubkey)> for CliStakePool {
+itpl From<(Pubkey, StakePool, ValidatorList, Pubkey)> for CliStakePool {
     fn from(s: (Pubkey, StakePool, ValidatorList, Pubkey)) -> Self {
         let (address, stake_pool, validator_list, pool_withdraw_authority) = s;
         Self {

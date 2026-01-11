@@ -1,6 +1,6 @@
 import { publicKey, struct, u32, u64, u8, option, vec } from '@project-serum/borsh';
-import { Lockup, PublicKey } from '@solana/web3.js';
-import { AccountInfo } from '@solana/spl-token';
+import { Lockup, PublicKey } from '@trezoa/web3.js';
+import { AccountInfo } from '@trezoa/tpl-token';
 import BN from 'bn.js';
 
 export interface Fee {
@@ -11,7 +11,7 @@ export interface Fee {
 const feeFields = [u64('denominator'), u64('numerator')];
 
 /**
- * AccountLayout.encode from "@solana/spl-token" doesn't work
+ * AccountLayout.encode from "@trezoa/tpl-token" doesn't work
  */
 export const AccountLayout = struct<AccountInfo>([
   publicKey('mint'),

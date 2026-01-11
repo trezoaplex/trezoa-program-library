@@ -6,7 +6,7 @@ import {
     Signer,
     Transaction,
     TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { createFreezeAccountInstruction } from '../instructions/index';
 import { getSigners } from './internal';
@@ -21,7 +21,7 @@ import { getSigners } from './internal';
  * @param authority      Mint freeze authority
  * @param multiSigners   Signing accounts if `authority` is a multisig
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */

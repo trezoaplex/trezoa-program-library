@@ -1,8 +1,8 @@
 //! Common helpers.
 
 use {
-    serde_json::Value, solana_farm_client::client::FarmClient,
-    solana_farm_sdk::git_token::GitToken, solana_sdk::pubkey::Pubkey, std::str::FromStr,
+    serde_json::Value, trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::git_token::GitToken, trezoa_sdk::pubkey::Pubkey, std::str::FromStr,
 };
 
 pub fn convert_raydium_program_id(client: &FarmClient, program_id: &str) -> Pubkey {

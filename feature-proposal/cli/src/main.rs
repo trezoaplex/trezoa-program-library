@@ -4,12 +4,12 @@ use {
         crate_description, crate_name, crate_version, value_t_or_exit, App, AppSettings, Arg,
         SubCommand,
     },
-    solana_clap_utils::{
+    trezoa_clap_utils::{
         input_parsers::{keypair_of, pubkey_of},
         input_validators::{is_keypair, is_url, is_valid_percentage, is_valid_pubkey},
     },
-    solana_client::rpc_client::RpcClient,
-    solana_sdk::{
+    trezoa_client::rpc_client::RpcClient,
+    trezoa_sdk::{
         clock::UnixTimestamp,
         commitment_config::CommitmentConfig,
         program_pack::Pack,
@@ -45,7 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .takes_value(true)
                 .global(true)
                 .help("Configuration file to use");
-            if let Some(ref config_file) = *solana_cli_config::CONFIG_FILE {
+            if let Some(ref config_file) = *trezoa_cli_config::CONFIG_FILE {
                 arg.default_value(config_file)
             } else {
                 arg
@@ -115,7 +115,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                         .value_name("FILENAME")
                         .required(true)
                         .default_value("feature-proposal.csv")
-                        .help("Allocations CSV file for use with solana-tokens"),
+                        .help("Allocations CSV file for use with trezoa-tokens"),
                 )
                 .arg(
                     Arg::with_name("confirm")
@@ -142,9 +142,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let config = {
         let cli_config = if let Some(config_file) = matches.value_of("config_file") {
-            solana_cli_config::Config::load(config_file).unwrap_or_default()
+            trezoa_cli_config::Config::load(config_file).unwrap_or_default()
         } else {
-            solana_cli_config::Config::default()
+            trezoa_cli_config::Config::default()
         };
 
         Config {
@@ -160,7 +160,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             verbose: matches.is_present("verbose"),
         }
     };
-    solana_logger::setup_with_default("solana=info");
+    trezoa_logger::setup_with_default("trezoa=info");
     let rpc_client =
         RpcClient::new_with_commitment(config.json_rpc_url.clone(), CommitmentConfig::confirmed());
 
@@ -336,34 +336,34 @@ fn process_propose(
     println!();
     println!("Distribute the proposal tokens to all validators by running:");
     println!(
-        "    $ solana-tokens distribute-spl-tokens \
+        "    $ trezoa-tokens distribute-tpl-tokens \
                   --from {} \
                   --input-csv {} \
                   --db-path db.{} \
-                  --fee-payer ~/.config/solana/id.json \
+                  --fee-payer ~/.config/trezoa/id.json \
                   --owner <FEATURE_PROPOSAL_KEYPAIR>",
         distributor_token_address,
         distribution_file,
         &feature_proposal_keypair.pubkey().to_string()[..8]
     );
     println!(
-        "    $ solana-tokens spl-token-balances \
+        "    $ trezoa-tokens tpl-token-balances \
                  --mint {} --input-csv {}",
         mint_address, distribution_file
     );
     println!();
 
     println!(
-        "Once the distribution is complete, request validators vote for \
+        "Once the distribution is cotplete, request validators vote for \
         the proposal by first looking up their token account address:"
     );
     println!(
-        "    $ spl-token --owner ~/validator-keypair.json accounts {}",
+        "    $ tpl-token --owner ~/validator-keypair.json accounts {}",
         mint_address
     );
     println!("and then submit their vote by running:");
     println!(
-        "    $ spl-token --owner ~/validator-keypair.json transfer <TOKEN_ACCOUNT_ADDRESS> ALL {}",
+        "    $ tpl-token --owner ~/validator-keypair.json transfer <TOKEN_ACCOUNT_ADDRESS> ALL {}",
         acceptance_token_address
     );
     println!();
@@ -467,7 +467,7 @@ fn process_tally(
 
     rpc_client.send_and_confirm_transaction_with_spinner(&transaction)?;
 
-    // Check the status of the proposal after the tally completes
+    // Check the status of the proposal after the tally cotpletes
     let feature_proposal = get_feature_proposal(rpc_client, feature_proposal_address)?;
     match feature_proposal {
         FeatureProposal::Uninitialized => Err("Feature proposal is uninitialized".into()),

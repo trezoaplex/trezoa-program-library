@@ -7,13 +7,13 @@ use {
         },
         traits::Crank,
     },
-    solana_farm_sdk::{instruction::vault::VaultInstruction, vault::Vault},
-    solana_program::{
+    trezoa_farm_sdk::{instruction::vault::VaultInstruction, vault::Vault},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
 
-impl Crank for VaultInstruction {
+itpl Crank for VaultInstruction {
     fn crank(vault: &Vault, accounts: &[AccountInfo], step: u64) -> ProgramResult {
         match step {
             1 => crank1(vault, accounts),

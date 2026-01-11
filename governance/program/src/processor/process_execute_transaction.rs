@@ -1,6 +1,6 @@
 //! Program state processor
 
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     clock::Clock,
     entrypoint::ProgramResult,
@@ -48,7 +48,7 @@ pub fn process_execute_transaction(program_id: &Pubkey, accounts: &[AccountInfo]
         .iter()
         .map(Instruction::from);
 
-    // In the current implementation accounts for all instructions are passed to each instruction invocation
+    // In the current itplementation accounts for all instructions are passed to each instruction invocation
     // This is an overhead but shouldn't be a showstopper because if we can invoke the parent instruction with that many accounts
     // then we should also be able to invoke all the nested ones
     // TODO: Optimize the invocation to split the provided accounts for each individual instruction
@@ -92,7 +92,7 @@ pub fn process_execute_transaction(program_id: &Pubkey, accounts: &[AccountInfo]
     option.transactions_executed_count = option.transactions_executed_count.checked_add(1).unwrap();
 
     // Checking for Executing and ExecutingWithErrors states because instruction can still be executed after being flagged with error
-    // The check for instructions_executed_count ensures Proposal can't be transitioned to Completed state from ExecutingWithErrors
+    // The check for instructions_executed_count ensures Proposal can't be transitioned to Cotpleted state from ExecutingWithErrors
     if (proposal_data.state == ProposalState::Executing
         || proposal_data.state == ProposalState::ExecutingWithErrors)
         && proposal_data
@@ -102,7 +102,7 @@ pub fn process_execute_transaction(program_id: &Pubkey, accounts: &[AccountInfo]
             .all(|o| o.transactions_executed_count == o.transactions_count)
     {
         proposal_data.closed_at = Some(clock.unix_timestamp);
-        proposal_data.state = ProposalState::Completed;
+        proposal_data.state = ProposalState::Cotpleted;
     }
 
     proposal_data.serialize(&mut *proposal_info.data.borrow_mut())?;

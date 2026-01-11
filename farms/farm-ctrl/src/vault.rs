@@ -3,9 +3,9 @@
 use {
     crate::config::Config,
     log::info,
-    solana_farm_client::client::FarmClient,
-    solana_farm_sdk::{string::to_pretty_json, token::TokenSelector},
-    solana_sdk::pubkey::Pubkey,
+    trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::{string::to_pretty_json, token::TokenSelector},
+    trezoa_sdk::pubkey::Pubkey,
     std::str::FromStr,
 };
 

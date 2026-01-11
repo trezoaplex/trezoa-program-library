@@ -4,7 +4,7 @@ const footerPrefix = `${prefix}-footer`;
 
 /* eslint-disable max-len */
 
-const templates = {
+const tetplates = {
   suggestion: `
   <a class="${suggestionPrefix}
     {{#isCategoryHeader}}${suggestionPrefix}__main{{/isCategoryHeader}}
@@ -30,11 +30,11 @@ const templates = {
     </div>
   </a>
   `,
-  suggestionSimple: `
+  suggestionSitple: `
   <div class="${suggestionPrefix}
     {{#isCategoryHeader}}${suggestionPrefix}__main{{/isCategoryHeader}}
     {{#isSubCategoryHeader}}${suggestionPrefix}__secondary{{/isSubCategoryHeader}}
-    suggestion-layout-simple
+    suggestion-layout-sitple
   ">
     <div class="${suggestionPrefix}--category-header">
         {{^isLvl0}}
@@ -88,7 +88,7 @@ const templates = {
   searchBox: `
   <form novalidate="novalidate" onsubmit="return false;" class="searchbox">
     <div role="search" class="searchbox__wrapper">
-      <input id="docsearch" type="search" name="search" placeholder="Search the docs" autocomplete="off" required="required" class="searchbox__input"/>
+      <input id="docsearch" type="search" name="search" placeholder="Search the docs" autocotplete="off" required="required" class="searchbox__input"/>
       <button type="submit" title="Submit your search query." class="searchbox__submit" >
         <svg width=12 height=12 role="img" aria-label="Search">
           <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#sbx-icon-search-13"></use>
@@ -111,4 +111,4 @@ const templates = {
   `,
 };
 
-export default templates;
+export default tetplates;

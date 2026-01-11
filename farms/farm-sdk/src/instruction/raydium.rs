@@ -5,7 +5,7 @@
 use {
     crate::pack::check_data_len,
     arrayref::{array_mut_ref, mut_array_refs},
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
 };
 
 #[derive(Clone, Copy, Debug)]
@@ -46,7 +46,7 @@ pub struct RaydiumHarvest {
     pub instruction: u8,
 }
 
-impl RaydiumAddLiquidity {
+itpl RaydiumAddLiquidity {
     pub const LEN: usize = 25;
 
     pub fn get_size(&self) -> usize {
@@ -79,7 +79,7 @@ impl RaydiumAddLiquidity {
     }
 }
 
-impl RaydiumRemoveLiquidity {
+itpl RaydiumRemoveLiquidity {
     pub const LEN: usize = 9;
 
     pub fn get_size(&self) -> usize {
@@ -109,7 +109,7 @@ impl RaydiumRemoveLiquidity {
     }
 }
 
-impl RaydiumSwap {
+itpl RaydiumSwap {
     pub const LEN: usize = 17;
 
     pub fn get_size(&self) -> usize {
@@ -140,7 +140,7 @@ impl RaydiumSwap {
     }
 }
 
-impl RaydiumStake {
+itpl RaydiumStake {
     pub const LEN: usize = 9;
 
     pub fn get_size(&self) -> usize {
@@ -170,7 +170,7 @@ impl RaydiumStake {
     }
 }
 
-impl RaydiumUnstake {
+itpl RaydiumUnstake {
     pub const LEN: usize = 9;
 
     pub fn get_size(&self) -> usize {
@@ -200,7 +200,7 @@ impl RaydiumUnstake {
     }
 }
 
-impl RaydiumHarvest {
+itpl RaydiumHarvest {
     pub const LEN: usize = 1;
 
     pub fn get_size(&self) -> usize {

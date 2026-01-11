@@ -8,8 +8,8 @@ import {
   StakeProgram,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
-import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, Token } from '@solana/spl-token';
+} from '@trezoa/web3.js';
+import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, Token } from '@trezoa/tpl-token';
 import {
   ValidatorAccount,
   addAssociatedTokenAccount,
@@ -222,7 +222,7 @@ export async function depositStake(
 }
 
 /**
- * Creates instructions required to deposit sol to stake pool.
+ * Creates instructions required to deposit trz to stake pool.
  */
 export async function depositSol(
   connection: Connection,
@@ -236,23 +236,23 @@ export async function depositSol(
   const fromBalance = await connection.getBalance(from, 'confirmed');
   if (fromBalance < lamports) {
     throw new Error(
-      `Not enough SOL to deposit into pool. Maximum deposit amount is ${lamportsToSol(
+      `Not enough TRZ to deposit into pool. Maximum deposit amount is ${lamportsToSol(
         fromBalance,
-      )} SOL.`,
+      )} TRZ.`,
     );
   }
 
   const stakePoolAccount = await getStakePoolAccount(connection, stakePoolAddress);
   const stakePool = stakePoolAccount.account.data;
 
-  // Ephemeral SOL account just to do the transfer
+  // Ephemeral TRZ account just to do the transfer
   const userSolTransfer = new Keypair();
   const signers: Signer[] = [userSolTransfer];
   const instructions: TransactionInstruction[] = [];
 
   let rentFee = 0;
 
-  // Create the ephemeral SOL account
+  // Create the ephemeral TRZ account
   instructions.push(
     SystemProgram.transfer({
       fromPubkey: from,
@@ -483,7 +483,7 @@ export async function withdrawStake(
 }
 
 /**
- * Creates instructions required to withdraw SOL directly from a stake pool.
+ * Creates instructions required to withdraw TRZ directly from a stake pool.
  */
 export async function withdrawSol(
   connection: Connection,
@@ -544,7 +544,7 @@ export async function withdrawSol(
   if (solWithdrawAuthority) {
     const expectedSolWithdrawAuthority = stakePool.account.data.solWithdrawAuthority;
     if (!expectedSolWithdrawAuthority) {
-      throw new Error('SOL withdraw authority specified in arguments but stake pool has none');
+      throw new Error('TRZ withdraw authority specified in arguments but stake pool has none');
     }
     if (solWithdrawAuthority.toBase58() != expectedSolWithdrawAuthority.toBase58()) {
       throw new Error(
@@ -702,7 +702,7 @@ export async function decreaseValidatorStake(
 }
 
 /**
- * Creates instructions required to completely update a stake pool after epoch change.
+ * Creates instructions required to cotpletely update a stake pool after epoch change.
  */
 export async function updateStakePool(
   connection: Connection,

@@ -1,6 +1,6 @@
-from solana.publickey import PublicKey
-from solana.rpc.async_api import AsyncClient
-from solana.rpc.commitment import Confirmed
+from trezoa.publickey import PublicKey
+from trezoa.rpc.async_api import AsyncClient
+from trezoa.rpc.commitment import Confirmed
 
 
 async def airdrop(client: AsyncClient, receiver: PublicKey, lamports: int):

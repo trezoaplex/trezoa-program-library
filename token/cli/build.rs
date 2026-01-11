@@ -49,16 +49,16 @@ fn main() {
     if let Ok(debug) = env::var("DEBUG") {
         if debug == "true" {
             let cwd = env::current_dir().expect("Unable to get current working directory");
-            let spl_token_2022_dir = cwd
+            let tpl_token_2022_dir = cwd
                 .parent()
                 .expect("Unable to get parent directory of current working dir")
                 .join("program-2022");
-            rerun_if_changed(&spl_token_2022_dir);
-            let spl_token_dir = cwd
+            rerun_if_changed(&tpl_token_2022_dir);
+            let tpl_token_dir = cwd
                 .parent()
                 .expect("Unable to get parent directory of current working dir")
                 .join("program");
-            rerun_if_changed(&spl_token_dir);
+            rerun_if_changed(&tpl_token_dir);
             let spl_associated_token_account_dir = cwd
                 .parent()
                 .expect("Unable to get parent directory of current working dir")
@@ -68,8 +68,8 @@ fn main() {
                 .join("program");
             rerun_if_changed(&spl_associated_token_account_dir);
 
-            build_bpf(&spl_token_dir);
-            build_bpf(&spl_token_2022_dir);
+            build_bpf(&tpl_token_dir);
+            build_bpf(&tpl_token_2022_dir);
             build_bpf(&spl_associated_token_account_dir);
         }
     }

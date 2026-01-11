@@ -6,7 +6,7 @@ import {
     Signer,
     Transaction,
     TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { createApproveInstruction } from '../instructions/index';
 import { getSigners } from './internal';
@@ -22,7 +22,7 @@ import { getSigners } from './internal';
  * @param amount         Maximum number of tokens the delegate may transfer
  * @param multiSigners   Signing accounts if `owner` is a multisig
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Signature of the confirmed transaction
  */

@@ -1,7 +1,7 @@
 use {
-    solana_account_decoder::parse_account_data::ParseAccountError,
-    solana_client::client_error::ClientError,
-    solana_sdk::{program_error::ProgramError, pubkey::PubkeyError},
+    trezoa_account_decoder::parse_account_data::ParseAccountError,
+    trezoa_client::client_error::ClientError,
+    trezoa_sdk::{program_error::ProgramError, pubkey::PubkeyError},
     thiserror::Error,
 };
 

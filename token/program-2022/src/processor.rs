@@ -21,7 +21,7 @@ use {
         state::{Account, AccountState, Mint, Multisig},
     },
     num_traits::FromPrimitive,
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         clock::Clock,
         decode_error::DecodeError,
@@ -41,7 +41,7 @@ use {
 
 /// Program state handler.
 pub struct Processor {}
-impl Processor {
+itpl Processor {
     fn _process_initialize_mint(
         accounts: &[AccountInfo],
         decimals: u8,
@@ -899,7 +899,7 @@ impl Processor {
                     authority_info_data_len,
                     account_info_iter.as_slice(),
                 )?;
-            } else if !solana_program::incinerator::check_id(destination_account_info.key) {
+            } else if !trezoa_program::incinerator::check_id(destination_account_info.key) {
                 return Err(ProgramError::InvalidAccountData);
             }
 
@@ -1390,7 +1390,7 @@ impl Processor {
     }
 }
 
-impl PrintProgramError for TokenError {
+itpl PrintProgramError for TokenError {
     fn print<E>(&self)
     where
         E: 'static + std::error::Error + DecodeError<E> + PrintProgramError + FromPrimitive,
@@ -1502,15 +1502,15 @@ mod tests {
             extension::transfer_fee::instruction::initialize_transfer_fee_config, instruction::*,
         },
         serial_test::serial,
-        solana_program::{
+        trezoa_program::{
             account_info::IntoAccountInfo,
             clock::Epoch,
             instruction::Instruction,
             program_error,
             sysvar::{clock::Clock, rent},
         },
-        solana_sdk::account::{
-            create_account_for_test, create_is_signer_account_infos, Account as SolanaAccount,
+        trezoa_sdk::account::{
+            create_account_for_test, create_is_signer_account_infos, Account as TrezoaAccount,
         },
         std::sync::{Arc, RwLock},
     };
@@ -1524,7 +1524,7 @@ mod tests {
     }
 
     struct SyscallStubs {}
-    impl solana_sdk::program_stubs::SyscallStubs for SyscallStubs {
+    itpl trezoa_sdk::program_stubs::SyscallStubs for SyscallStubs {
         fn sol_log(&self, _message: &str) {}
 
         fn sol_invoke_signed(
@@ -1540,7 +1540,7 @@ mod tests {
             unsafe {
                 *(var_addr as *mut _ as *mut Clock) = Clock::default();
             }
-            solana_program::entrypoint::SUCCESS
+            trezoa_program::entrypoint::SUCCESS
         }
 
         fn sol_get_epoch_schedule_sysvar(&self, _var_addr: *mut u8) -> u64 {
@@ -1556,7 +1556,7 @@ mod tests {
             unsafe {
                 *(var_addr as *mut _ as *mut Rent) = Rent::default();
             }
-            solana_program::entrypoint::SUCCESS
+            trezoa_program::entrypoint::SUCCESS
         }
 
         fn sol_set_return_data(&self, data: &[u8]) {
@@ -1566,14 +1566,14 @@ mod tests {
 
     fn do_process_instruction(
         instruction: Instruction,
-        accounts: Vec<&mut SolanaAccount>,
+        accounts: Vec<&mut TrezoaAccount>,
     ) -> ProgramResult {
         {
             use std::sync::Once;
             static ONCE: Once = Once::new();
 
             ONCE.call_once(|| {
-                solana_sdk::program_stubs::set_syscall_stubs(Box::new(SyscallStubs {}));
+                trezoa_sdk::program_stubs::set_syscall_stubs(Box::new(SyscallStubs {}));
             });
         }
 
@@ -1599,7 +1599,7 @@ mod tests {
         TokenError::MintMismatch.into()
     }
 
-    fn rent_sysvar() -> SolanaAccount {
+    fn rent_sysvar() -> TrezoaAccount {
         create_account_for_test(&Rent::default())
     }
 
@@ -1615,10 +1615,10 @@ mod tests {
         Rent::default().minimum_balance(Multisig::get_packed_len())
     }
 
-    fn native_mint() -> SolanaAccount {
+    fn native_mint() -> TrezoaAccount {
         let mut rent_sysvar = rent_sysvar();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &crate::id());
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &crate::id());
         do_process_instruction(
             initialize_mint(
                 &crate::id(),
@@ -1661,10 +1661,10 @@ mod tests {
         let program_id = crate::id();
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
-        let mut mint_account = SolanaAccount::new(42, Mint::get_packed_len(), &program_id);
+        let mut mint_account = TrezoaAccount::new(42, Mint::get_packed_len(), &program_id);
         let mint2_key = Pubkey::new_unique();
         let mut mint2_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // mint is not rent exempt
@@ -1709,10 +1709,10 @@ mod tests {
         let program_id = crate::id();
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
-        let mut mint_account = SolanaAccount::new(42, Mint::get_packed_len(), &program_id);
+        let mut mint_account = TrezoaAccount::new(42, Mint::get_packed_len(), &program_id);
         let mint2_key = Pubkey::new_unique();
         let mut mint2_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
 
         // mint is not rent exempt
         assert_eq!(
@@ -1755,12 +1755,12 @@ mod tests {
     fn test_initialize_mint_account() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(42, Account::get_packed_len(), &program_id);
+        let mut account_account = TrezoaAccount::new(42, Account::get_packed_len(), &program_id);
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // account is not rent exempt
@@ -1848,46 +1848,46 @@ mod tests {
     fn test_transfer_dups() {
         let program_id = crate::id();
         let account1_key = Pubkey::new_unique();
-        let mut account1_account = SolanaAccount::new(
+        let mut account1_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let mut account1_info: AccountInfo = (&account1_key, true, &mut account1_account).into();
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let mut account2_info: AccountInfo = (&account2_key, false, &mut account2_account).into();
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_info: AccountInfo = (&account3_key, false, &mut account3_account).into();
         let account4_key = Pubkey::new_unique();
-        let mut account4_account = SolanaAccount::new(
+        let mut account4_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account4_info: AccountInfo = (&account4_key, true, &mut account4_account).into();
         let multisig_key = Pubkey::new_unique();
-        let mut multisig_account = SolanaAccount::new(
+        let mut multisig_account = TrezoaAccount::new(
             multisig_minimum_balance(),
             Multisig::get_packed_len(),
             &program_id,
         );
         let multisig_info: AccountInfo = (&multisig_key, true, &mut multisig_account).into();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner_info: AccountInfo = (&owner_key, true, &mut owner_account).into();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, false, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -2159,38 +2159,38 @@ mod tests {
     fn test_transfer() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let delegate_key = Pubkey::new_unique();
-        let mut delegate_account = SolanaAccount::default();
+        let mut delegate_account = TrezoaAccount::default();
         let mismatch_key = Pubkey::new_unique();
-        let mut mismatch_account = SolanaAccount::new(
+        let mut mismatch_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint2_key = Pubkey::new_unique();
         let mut rent_sysvar = rent_sysvar();
 
@@ -2625,32 +2625,32 @@ mod tests {
     fn test_self_transfer() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let delegate_key = Pubkey::new_unique();
-        let mut delegate_account = SolanaAccount::default();
+        let mut delegate_account = TrezoaAccount::default();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create mint
@@ -3162,16 +3162,16 @@ mod tests {
     fn test_mintable_token_with_zero_supply() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create mint-able token with zero supply
@@ -3261,39 +3261,39 @@ mod tests {
     fn test_approve_dups() {
         let program_id = crate::id();
         let account1_key = Pubkey::new_unique();
-        let mut account1_account = SolanaAccount::new(
+        let mut account1_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account1_info: AccountInfo = (&account1_key, true, &mut account1_account).into();
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_info: AccountInfo = (&account2_key, false, &mut account2_account).into();
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_info: AccountInfo = (&account3_key, true, &mut account3_account).into();
         let multisig_key = Pubkey::new_unique();
-        let mut multisig_account = SolanaAccount::new(
+        let mut multisig_account = TrezoaAccount::new(
             multisig_minimum_balance(),
             Multisig::get_packed_len(),
             &program_id,
         );
         let multisig_info: AccountInfo = (&multisig_key, true, &mut multisig_account).into();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner_info: AccountInfo = (&owner_key, true, &mut owner_account).into();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, false, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -3502,26 +3502,26 @@ mod tests {
     fn test_approve() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let delegate_key = Pubkey::new_unique();
-        let mut delegate_account = SolanaAccount::default();
+        let mut delegate_account = TrezoaAccount::default();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create mint
@@ -3745,7 +3745,7 @@ mod tests {
     fn test_set_authority_dups() {
         let program_id = crate::id();
         let account1_key = Pubkey::new_unique();
-        let mut account1_account = SolanaAccount::new(
+        let mut account1_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -3754,7 +3754,7 @@ mod tests {
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, true, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -3848,29 +3848,29 @@ mod tests {
     fn test_set_authority() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let owner3_key = Pubkey::new_unique();
-        let mut owner3_account = SolanaAccount::default();
+        let mut owner3_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint2_key = Pubkey::new_unique();
         let mut mint2_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create new mint with owner
@@ -4233,18 +4233,18 @@ mod tests {
 
         let account_len =
             ExtensionType::get_account_len::<Account>(&[ExtensionType::ImmutableOwner]);
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             Rent::default().minimum_balance(account_len),
             account_len,
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
 
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create mint
@@ -4299,18 +4299,18 @@ mod tests {
     fn test_mint_to_dups() {
         let program_id = crate::id();
         let account1_key = Pubkey::new_unique();
-        let mut account1_account = SolanaAccount::new(
+        let mut account1_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account1_info: AccountInfo = (&account1_key, true, &mut account1_account).into();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner_info: AccountInfo = (&owner_key, true, &mut owner_account).into();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, true, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -4395,39 +4395,39 @@ mod tests {
     fn test_mint_to() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let mismatch_key = Pubkey::new_unique();
-        let mut mismatch_account = SolanaAccount::new(
+        let mut mismatch_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint2_key = Pubkey::new_unique();
         let uninitialized_key = Pubkey::new_unique();
-        let mut uninitialized_account = SolanaAccount::new(
+        let mut uninitialized_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -4622,18 +4622,18 @@ mod tests {
     fn test_burn_dups() {
         let program_id = crate::id();
         let account1_key = Pubkey::new_unique();
-        let mut account1_account = SolanaAccount::new(
+        let mut account1_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account1_info: AccountInfo = (&account1_key, true, &mut account1_account).into();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner_info: AccountInfo = (&owner_key, true, &mut owner_account).into();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, true, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -4822,38 +4822,38 @@ mod tests {
     fn test_burn() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let delegate_key = Pubkey::new_unique();
-        let mut delegate_account = SolanaAccount::default();
+        let mut delegate_account = TrezoaAccount::default();
         let mismatch_key = Pubkey::new_unique();
-        let mut mismatch_account = SolanaAccount::new(
+        let mut mismatch_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint2_key = Pubkey::new_unique();
         let mut rent_sysvar = rent_sysvar();
 
@@ -5112,32 +5112,32 @@ mod tests {
         let program_id = crate::id();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let account_key = Pubkey::new_unique();
-        let mut account = SolanaAccount::new(
+        let mut account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let multisig_key = Pubkey::new_unique();
-        let mut multisig_account = SolanaAccount::new(42, Multisig::get_packed_len(), &program_id);
+        let mut multisig_account = TrezoaAccount::new(42, Multisig::get_packed_len(), &program_id);
         let multisig_delegate_key = Pubkey::new_unique();
-        let mut multisig_delegate_account = SolanaAccount::new(
+        let mut multisig_delegate_account = TrezoaAccount::new(
             multisig_minimum_balance(),
             Multisig::get_packed_len(),
             &program_id,
         );
         let signer_keys = vec![Pubkey::new_unique(); MAX_SIGNERS];
         let signer_key_refs: Vec<&Pubkey> = signer_keys.iter().collect();
-        let mut signer_accounts = vec![SolanaAccount::new(0, 0, &program_id); MAX_SIGNERS];
+        let mut signer_accounts = vec![TrezoaAccount::new(0, 0, &program_id); MAX_SIGNERS];
         let mut rent_sysvar = rent_sysvar();
 
         // multisig is not rent exempt
@@ -5413,14 +5413,14 @@ mod tests {
 
         // freeze account
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let mint2_key = Pubkey::new_unique();
         let mut mint2_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         do_process_instruction(
             initialize_mint(
                 &program_id,
@@ -5777,7 +5777,7 @@ mod tests {
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, false, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -5791,7 +5791,7 @@ mod tests {
         .unwrap();
 
         let to_close_key = Pubkey::new_unique();
-        let mut to_close_account = SolanaAccount::new(
+        let mut to_close_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -5799,7 +5799,7 @@ mod tests {
         let to_close_account_info: AccountInfo =
             (&to_close_key, true, &mut to_close_account).into();
         let destination_account_key = Pubkey::new_unique();
-        let mut destination_account = SolanaAccount::new(
+        let mut destination_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -5844,7 +5844,7 @@ mod tests {
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, false, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -5858,7 +5858,7 @@ mod tests {
         .unwrap();
 
         let to_close_key = Pubkey::new_unique();
-        let mut to_close_account = SolanaAccount::new(
+        let mut to_close_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -5866,7 +5866,7 @@ mod tests {
         let to_close_account_info: AccountInfo =
             (&to_close_key, true, &mut to_close_account).into();
         let destination_account_key = Pubkey::new_unique();
-        let mut destination_account = SolanaAccount::new(
+        let mut destination_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -5912,29 +5912,29 @@ mod tests {
         let program_id = crate::id();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance() + 42,
             Account::get_packed_len(),
             &program_id,
         );
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mut rent_sysvar = rent_sysvar();
 
         // uninitialized
@@ -6051,13 +6051,13 @@ mod tests {
 
         // fund and initialize new non-native account to test close authority
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::new(
+        let mut owner2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -6138,23 +6138,23 @@ mod tests {
         let program_id = crate::id();
         let mut mint_account = native_mint();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance() + 40,
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account3_key = Pubkey::new_unique();
-        let mut account3_account = SolanaAccount::new(account_minimum_balance(), 0, &program_id);
+        let mut account3_account = TrezoaAccount::new(account_minimum_balance(), 0, &program_id);
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let owner3_key = Pubkey::new_unique();
         let mut rent_sysvar = rent_sysvar();
 
@@ -6220,7 +6220,7 @@ mod tests {
         // burn unsupported
         let bogus_mint_key = Pubkey::new_unique();
         let mut bogus_mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         do_process_instruction(
             initialize_mint(&program_id, &bogus_mint_key, &owner_key, None, 2).unwrap(),
             vec![&mut bogus_mint_account, &mut rent_sysvar],
@@ -6352,26 +6352,26 @@ mod tests {
     fn test_overflow() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_owner_key = Pubkey::new_unique();
-        let mut mint_owner_account = SolanaAccount::default();
+        let mut mint_owner_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create new mint with owner
@@ -6530,22 +6530,22 @@ mod tests {
     fn test_frozen() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account2_key = Pubkey::new_unique();
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create new mint and fund first account
@@ -6643,7 +6643,7 @@ mod tests {
         account.state = AccountState::Frozen;
         Account::pack(account, &mut account_account.data).unwrap();
         let delegate_key = Pubkey::new_unique();
-        let mut delegate_account = SolanaAccount::default();
+        let mut delegate_account = TrezoaAccount::default();
         assert_eq!(
             Err(TokenError::AccountFrozen.into()),
             do_process_instruction(
@@ -6718,7 +6718,7 @@ mod tests {
     fn test_freeze_thaw_dups() {
         let program_id = crate::id();
         let account1_key = Pubkey::new_unique();
-        let mut account1_account = SolanaAccount::new(
+        let mut account1_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -6727,7 +6727,7 @@ mod tests {
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_info: AccountInfo = (&mint_key, true, &mut mint_account).into();
         let rent_key = rent::id();
         let mut rent_sysvar = rent_sysvar();
@@ -6782,20 +6782,20 @@ mod tests {
     fn test_freeze_account() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let account_owner_key = Pubkey::new_unique();
-        let mut account_owner_account = SolanaAccount::default();
+        let mut account_owner_account = TrezoaAccount::default();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let owner2_key = Pubkey::new_unique();
-        let mut owner2_account = SolanaAccount::default();
+        let mut owner2_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create new mint with owner different from account owner
@@ -6895,26 +6895,26 @@ mod tests {
     fn test_initialize_account2_and_3() {
         let program_id = crate::id();
         let account_key = Pubkey::new_unique();
-        let mut account_account = SolanaAccount::new(
+        let mut account_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
-        let mut account2_account = SolanaAccount::new(
+        let mut account2_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
-        let mut account3_account = SolanaAccount::new(
+        let mut account3_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
         );
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // create mint
@@ -6957,23 +6957,23 @@ mod tests {
         let program_id = crate::id();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let native_account_key = Pubkey::new_unique();
         let lamports = 40;
-        let mut native_account = SolanaAccount::new(
+        let mut native_account = TrezoaAccount::new(
             account_minimum_balance() + lamports,
             Account::get_packed_len(),
             &program_id,
         );
         let non_native_account_key = Pubkey::new_unique();
-        let mut non_native_account = SolanaAccount::new(
+        let mut non_native_account = TrezoaAccount::new(
             account_minimum_balance() + 50,
             Account::get_packed_len(),
             &program_id,
         );
 
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let mut rent_sysvar = rent_sysvar();
 
         // initialize non-native mint
@@ -7093,12 +7093,12 @@ mod tests {
         // see integration tests for return-data validity
         let program_id = crate::id();
         let owner_key = Pubkey::new_unique();
-        let mut owner_account = SolanaAccount::default();
+        let mut owner_account = TrezoaAccount::default();
         let mut rent_sysvar = rent_sysvar();
 
         // Base mint
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mint_key = Pubkey::new_unique();
         do_process_instruction(
             initialize_mint(&program_id, &mint_key, &owner_key, None, 2).unwrap(),
@@ -7151,7 +7151,7 @@ mod tests {
 
         // Extended mint
         let mint_len = ExtensionType::get_account_len::<Mint>(&[ExtensionType::TransferFeeConfig]);
-        let mut extended_mint_account = SolanaAccount::new(
+        let mut extended_mint_account = TrezoaAccount::new(
             Rent::default().minimum_balance(mint_len),
             mint_len,
             &program_id,
@@ -7192,7 +7192,7 @@ mod tests {
         .unwrap();
 
         // Invalid mint
-        let mut invalid_mint_account = SolanaAccount::new(
+        let mut invalid_mint_account = TrezoaAccount::new(
             account_minimum_balance(),
             Account::get_packed_len(),
             &program_id,
@@ -7219,7 +7219,7 @@ mod tests {
 
         // Invalid mint owner
         let invalid_program_id = Pubkey::new_unique();
-        let mut invalid_mint_account = SolanaAccount::new(
+        let mut invalid_mint_account = TrezoaAccount::new(
             mint_minimum_balance(),
             Mint::get_packed_len(),
             &invalid_program_id,
@@ -7250,7 +7250,7 @@ mod tests {
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // fail if an invalid mint is passed in
@@ -7305,7 +7305,7 @@ mod tests {
         let owner_key = Pubkey::new_unique();
         let mint_key = Pubkey::new_unique();
         let mut mint_account =
-            SolanaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
+            TrezoaAccount::new(mint_minimum_balance(), Mint::get_packed_len(), &program_id);
         let mut rent_sysvar = rent_sysvar();
 
         // fail if an invalid mint is passed in

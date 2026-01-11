@@ -10,11 +10,11 @@ use {
         },
         vault_info::VaultInfo,
     },
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::main_router, instruction::vault::VaultInstruction, log::sol_log_params_short,
         program::pda, refdb, string::ArrayString64, vault::Vault,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint,
         entrypoint::ProgramResult,

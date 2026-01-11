@@ -7,9 +7,9 @@ import {
   StakeProgram,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
-import * as BufferLayout from '@solana/buffer-layout';
-import { TOKEN_PROGRAM_ID } from '@solana/spl-token';
+} from '@trezoa/web3.js';
+import * as BufferLayout from '@trezoa/buffer-layout';
+import { TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
 import { STAKE_POOL_PROGRAM_ID } from './constants';
 import { InstructionType, encodeData, decodeData } from './utils';
 
@@ -78,7 +78,7 @@ export const STAKE_POOL_INSTRUCTION_LAYOUTS: {
       BufferLayout.ns64('poolTokens'),
     ]),
   },
-  /// Deposit SOL directly into the pool's reserve account. The output is a "pool" token
+  /// Deposit TRZ directly into the pool's reserve account. The output is a "pool" token
   /// representing ownership into the pool. Inputs are converted to the current ratio.
   DepositSol: {
     index: 14,
@@ -87,8 +87,8 @@ export const STAKE_POOL_INSTRUCTION_LAYOUTS: {
       BufferLayout.ns64('lamports'),
     ]),
   },
-  /// Withdraw SOL directly from the pool's reserve account. Fails if the
-  /// reserve does not have enough SOL.
+  /// Withdraw TRZ directly from the pool's reserve account. Fails if the
+  /// reserve does not have enough TRZ.
   WithdrawSol: {
     index: 16,
     layout: BufferLayout.struct<any>([
@@ -200,7 +200,7 @@ export type WithdrawStakeParams = {
 };
 
 /**
- * Withdraw sol instruction params
+ * Withdraw trz instruction params
  */
 export type WithdrawSolParams = {
   stakePool: PublicKey;
@@ -216,7 +216,7 @@ export type WithdrawSolParams = {
 };
 
 /**
- * Deposit SOL directly into the pool's reserve account. The output is a "pool" token
+ * Deposit TRZ directly into the pool's reserve account. The output is a "pool" token
  * representing ownership into the pool. Inputs are converted to the current ratio.
  */
 export type DepositSolParams = {
@@ -416,7 +416,7 @@ export class StakePoolInstruction {
   }
 
   /**
-   * Creates a transaction instruction to deposit SOL into a stake pool.
+   * Creates a transaction instruction to deposit TRZ into a stake pool.
    */
   static depositStake(params: DepositStakeParams): TransactionInstruction {
     const {
@@ -462,7 +462,7 @@ export class StakePoolInstruction {
   }
 
   /**
-   * Creates a transaction instruction to withdraw SOL from a stake pool.
+   * Creates a transaction instruction to withdraw TRZ from a stake pool.
    */
   static depositSol(params: DepositSolParams): TransactionInstruction {
     const {
@@ -510,7 +510,7 @@ export class StakePoolInstruction {
   }
 
   /**
-   * Creates a transaction instruction to withdraw SOL from a stake pool.
+   * Creates a transaction instruction to withdraw TRZ from a stake pool.
    */
   static withdrawStake(params: WithdrawStakeParams): TransactionInstruction {
     const {
@@ -554,7 +554,7 @@ export class StakePoolInstruction {
   }
 
   /**
-   * Creates a transaction instruction to withdraw SOL from a stake pool.
+   * Creates a transaction instruction to withdraw TRZ from a stake pool.
    */
   static withdrawSol(params: WithdrawSolParams): TransactionInstruction {
     const {
@@ -628,7 +628,7 @@ export class StakePoolInstruction {
   }
 
   /**
-   * Decode a deposit sol instruction and retrieve the instruction params.
+   * Decode a deposit trz instruction and retrieve the instruction params.
    */
   static decodeDepositSol(instruction: TransactionInstruction): DepositSolParams {
     this.checkProgramId(instruction.programId);

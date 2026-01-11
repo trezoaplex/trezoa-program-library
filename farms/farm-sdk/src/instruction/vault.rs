@@ -4,7 +4,7 @@ use {
     crate::pack::check_data_len,
     arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs},
     num_enum::TryFromPrimitive,
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -114,7 +114,7 @@ pub enum VaultInstructionType {
     WithdrawFees,
 }
 
-impl VaultInstruction {
+itpl VaultInstruction {
     pub const MAX_LEN: usize = 17;
     pub const USER_INIT_LEN: usize = 1;
     pub const ADD_LIQUIDITY_LEN: usize = 17;
@@ -566,7 +566,7 @@ impl VaultInstruction {
     }
 }
 
-impl std::fmt::Display for VaultInstructionType {
+itpl std::fmt::Display for VaultInstructionType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             VaultInstructionType::UserInit => write!(f, "UserInit"),

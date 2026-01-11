@@ -1,9 +1,9 @@
-import { TOKEN_PROGRAM_ID } from '@solana/spl-token';
-import { PublicKey, SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@solana/web3.js';
-import { struct, u8 } from '@solana/buffer-layout';
+import { TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
+import { PublicKey, SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@trezoa/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
 import { LENDING_PROGRAM_ID } from '../constants';
 import { ReserveConfig, ReserveConfigLayout } from '../state';
-import { u64 } from '@solana/buffer-layout-utils';
+import { u64 } from '@trezoa/buffer-layout-utils';
 import { LendingInstruction } from './instruction';
 
 interface Data {

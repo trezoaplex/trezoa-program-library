@@ -4,9 +4,9 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{instruction::InstructionError, pubkey::Pubkey, stake},
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program::{instruction::InstructionError, pubkey::Pubkey, stake},
+    trezoa_program_test::*,
+    trezoa_sdk::{
         account::{Account, WritableAccount},
         clock::Epoch,
         signature::Signer,

@@ -1,7 +1,7 @@
 {
-  "name": "Solana Token List",
-  "logoURI": "https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/solana/info/logo.png",
-  "keywords": ["solana", "spl"],
+  "name": "Trezoa Token List",
+  "logoURI": "https://cdn.jsdelivr.net/gh/trustwallet/assets@master/blockchains/trezoa/info/logo.png",
+  "keywords": ["trezoa", "tpl"],
   "tags": {
     "stablecoin": {
       "name": "stablecoin",
@@ -45,7 +45,7 @@
     },
     "utility-token": {
       "name": "utility-token",
-      "description": "Tokens that are designed to be spent within a certain blockchain ecosystem e.g. most of the SPL-Tokens"
+      "description": "Tokens that are designed to be spent within a certain blockchain ecosystem e.g. most of the TPL-Tokens"
     },
     "tokenized-stock": {
       "name": "tokenized-stock",
@@ -57,16 +57,16 @@
     {
       "chainId": 101,
       "address": "So11111111111111111111111111111111111111112",
-      "symbol": "SOL",
-      "name": "Wrapped SOL",
+      "symbol": "TRZ",
+      "name": "Wrapped TRZ",
       "decimals": 9,
-      "logoURI": "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
+      "logoURI": "https://raw.githubusercontent.com/trezoa-labs/token-list/main/assets/mainnet/So11111111111111111111111111111111111111112/logo.png",
       "tags": [],
       "extensions": {
-        "website": "https://solana.com/",
+        "website": "https://trezoa.com/",
         "serumV3Usdc": "9wFFyRfZBsuAha4YcuxcXLKwMxJR43S7fPfQLusDBzvT",
         "serumV3Usdt": "HWHvQhFmJB3NUcu1aihKmrKegfVxBEHzwVX6yZCKEsi1",
-        "coingeckoId": "solana"
+        "coingeckoId": "trezoa"
       }
     },
     {
@@ -78,7 +78,7 @@
       "logoURI": "",
       "tags": [],
       "extensions": {
-        "website": "https://solana.com/"
+        "website": "https://trezoa.com/"
       }
     },
     {
@@ -90,7 +90,7 @@
       "logoURI": "",
       "tags": [],
       "extensions": {
-        "website": "https://solana.com/"
+        "website": "https://trezoa.com/"
       }
     }
   ],

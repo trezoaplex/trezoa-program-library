@@ -8,7 +8,7 @@ use {
     },
     arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs},
     num_enum::{IntoPrimitive, TryFromPrimitive},
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError,
         program_option::COption,
         program_pack::{IsInitialized, Pack, Sealed},
@@ -33,13 +33,13 @@ pub struct Mint {
     /// Optional authority to freeze token accounts.
     pub freeze_authority: COption<Pubkey>,
 }
-impl Sealed for Mint {}
-impl IsInitialized for Mint {
+itpl Sealed for Mint {}
+itpl IsInitialized for Mint {
     fn is_initialized(&self) -> bool {
         self.is_initialized
     }
 }
-impl Pack for Mint {
+itpl Pack for Mint {
     const LEN: usize = 82;
     fn unpack_from_slice(src: &[u8]) -> Result<Self, ProgramError> {
         let src = array_ref![src, 0, 82];
@@ -103,14 +103,14 @@ pub struct Account {
     pub state: AccountState,
     /// If is_some, this is a native token, and the value logs the rent-exempt reserve. An Account
     /// is required to be rent-exempt, so the value is used by the Processor to ensure that wrapped
-    /// SOL accounts do not drop below this threshold.
+    /// TRZ accounts do not drop below this threshold.
     pub is_native: COption<u64>,
     /// The amount delegated
     pub delegated_amount: u64,
     /// Optional authority to close the account.
     pub close_authority: COption<Pubkey>,
 }
-impl Account {
+itpl Account {
     /// Checks if account is frozen
     pub fn is_frozen(&self) -> bool {
         self.state == AccountState::Frozen
@@ -121,17 +121,17 @@ impl Account {
     }
     /// Checks if a token Account's owner is the system_program or the incinerator
     pub fn is_owned_by_system_program_or_incinerator(&self) -> bool {
-        solana_program::system_program::check_id(&self.owner)
-            || solana_program::incinerator::check_id(&self.owner)
+        trezoa_program::system_program::check_id(&self.owner)
+            || trezoa_program::incinerator::check_id(&self.owner)
     }
 }
-impl Sealed for Account {}
-impl IsInitialized for Account {
+itpl Sealed for Account {}
+itpl IsInitialized for Account {
     fn is_initialized(&self) -> bool {
         self.state != AccountState::Uninitialized
     }
 }
-impl Pack for Account {
+itpl Pack for Account {
     const LEN: usize = 165;
     fn unpack_from_slice(src: &[u8]) -> Result<Self, ProgramError> {
         let src = array_ref![src, 0, 165];
@@ -196,7 +196,7 @@ pub enum AccountState {
     Frozen,
 }
 
-impl Default for AccountState {
+itpl Default for AccountState {
     fn default() -> Self {
         AccountState::Uninitialized
     }
@@ -215,13 +215,13 @@ pub struct Multisig {
     /// Signer public keys
     pub signers: [Pubkey; MAX_SIGNERS],
 }
-impl Sealed for Multisig {}
-impl IsInitialized for Multisig {
+itpl Sealed for Multisig {}
+itpl IsInitialized for Multisig {
     fn is_initialized(&self) -> bool {
         self.is_initialized
     }
 }
-impl Pack for Multisig {
+itpl Pack for Multisig {
     const LEN: usize = 355;
     fn unpack_from_slice(src: &[u8]) -> Result<Self, ProgramError> {
         let src = array_ref![src, 0, 355];
@@ -298,17 +298,17 @@ fn unpack_coption_u64(src: &[u8; 12]) -> Result<COption<u64>, ProgramError> {
     }
 }
 
-// `spl_token_program_2022::extension::AccountType::Account` ordinal value
+// `tpl_token_program_2022::extension::AccountType::Account` ordinal value
 const ACCOUNTTYPE_ACCOUNT: u8 = AccountType::Account as u8;
-impl GenericTokenAccount for Account {
+itpl GenericTokenAccount for Account {
     fn valid_account_data(account_data: &[u8]) -> bool {
-        // Use spl_token::state::Account::valid_account_data once possible
+        // Use tpl_token::state::Account::valid_account_data once possible
         account_data.len() == Account::LEN && is_initialized_account(account_data)
             || (account_data.len() >= Account::LEN
                 && account_data.len() != Multisig::LEN
                 && ACCOUNTTYPE_ACCOUNT
                     == *account_data
-                        .get(spl_token::state::Account::get_packed_len())
+                        .get(tpl_token::state::Account::get_packed_len())
                         .unwrap_or(&(AccountType::Uninitialized as u8))
                 && is_initialized_account(account_data))
     }

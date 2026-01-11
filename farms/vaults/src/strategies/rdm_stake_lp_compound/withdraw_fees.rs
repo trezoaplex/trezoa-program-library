@@ -2,15 +2,15 @@
 
 use {
     crate::traits::WithdrawFees,
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::vault::VaultInstruction, program::account, program::pda, vault::Vault,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
 
-impl WithdrawFees for VaultInstruction {
+itpl WithdrawFees for VaultInstruction {
     fn withdraw_fees(vault: &Vault, accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         #[allow(clippy::deprecated_cfg_attr)]
         #[cfg_attr(rustfmt, rustfmt_skip)]
@@ -19,7 +19,7 @@ impl WithdrawFees for VaultInstruction {
             _vault_metadata,
             _vault_info_account,
             vault_authority,
-            _spl_token_program,
+            _tpl_token_program,
             fees_account,
             destination_account
             ] = accounts

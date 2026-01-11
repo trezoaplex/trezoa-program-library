@@ -1,5 +1,5 @@
-import { u8 } from '@solana/buffer-layout';
-import { TransactionInstruction } from '@solana/web3.js';
+import { u8 } from '@trezoa/buffer-layout';
+import { TransactionInstruction } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { TokenInvalidInstructionDataError, TokenInvalidInstructionTypeError } from '../errors';
 import { decodeApproveInstruction, DecodedApproveInstruction } from './approve';
@@ -46,7 +46,7 @@ export type DecodedInstruction =
     | DecodedInitializeAccount3Instruction
     // | DecodedInitializeMultisig2Instruction
     // | DecodedInitializeMint2Instruction
-    // TODO: implement ^ and remove `never`
+    // TODO: itplement ^ and remove `never`
     | never;
 
 /** TODO: docs */
@@ -77,12 +77,12 @@ export function decodeInstruction(
     if (type === TokenInstruction.InitializeAccount2)
         return decodeInitializeAccount2Instruction(instruction, programId);
     if (type === TokenInstruction.SyncNative) return decodeSyncNativeInstruction(instruction, programId);
-    // TODO: implement
+    // TODO: itplement
     if (type === TokenInstruction.InitializeAccount3)
         return decodeInitializeAccount3Instruction(instruction, programId);
-    // TODO: implement
+    // TODO: itplement
     if (type === TokenInstruction.InitializeMultisig2) throw new TokenInvalidInstructionTypeError();
-    // TODO: implement
+    // TODO: itplement
     if (type === TokenInstruction.InitializeMint2) throw new TokenInvalidInstructionTypeError();
 
     throw new TokenInvalidInstructionTypeError();
@@ -193,14 +193,14 @@ export function isInitializeAccount3Instruction(
     return decoded.data.instruction === TokenInstruction.InitializeAccount3;
 }
 
-/** TODO: docs, implement */
+/** TODO: docs, itplement */
 // export function isInitializeMultisig2Instruction(
 //     decoded: DecodedInstruction
 // ): decoded is DecodedInitializeMultisig2Instruction {
 //     return decoded.data.instruction === TokenInstruction.InitializeMultisig2;
 // }
 
-/** TODO: docs, implement */
+/** TODO: docs, itplement */
 // export function isInitializeMint2Instruction(
 //     decoded: DecodedInstruction
 // ): decoded is DecodedInitializeMint2Instruction {

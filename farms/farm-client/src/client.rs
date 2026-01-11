@@ -1,37 +1,37 @@
-//! Solana Farm Client
+//! Trezoa Farm Client
 //!
-//! Solana Farm Client provides an easy way to interact with pools, farms, and vaults,
+//! Trezoa Farm Client provides an easy way to interact with pools, farms, and vaults,
 //! query on-chain objects metadata, and perform common operations with accounts.
 //!
 //! Client's methods accept human readable names (tokens, polls, etc.) and UI (decimal)
-//! amounts, so you can simply call client.swap(&keypair, "RDM", "SOL", "RAY", 0.1, 0.0)
-//! to swap 0.1 SOL for RAY in a Raydium pool. All metadata required to lookup account
+//! amounts, so you can sitply call client.swap(&keypair, "RDM", "TRZ", "RAY", 0.1, 0.0)
+//! to swap 0.1 TRZ for RAY in a Raydium pool. All metadata required to lookup account
 //! addresses, decimals, etc. is stored on-chain.
 //!
-//! Under the hood it leverages the official Solana RPC Client which can be accessed with
-//! client.rpc_client, for example: client.rpc_client.get_latest_blockhash().
+//! Under the hood it leverages the official Trezoa RPC Client which can be accessed with
+//! client.rpc_client, for exatple: client.rpc_client.get_latest_blockhash().
 //!
 //! Naming convention for Pools and Farms is [PROTOCOL].[TOKEN_A]-[TOKEN_B]-[VERSION]
 //! Naming convention for Vaults is [PROTOCOL].[STRATEGY].[TOKEN_A]-[TOKEN_B]-[VERSION]
 //! There are single token pools where TOKEN_B is not present.
 //! If VERSION is omitted then Pool, Farm, or Vault with the latest version will be used.
 //!
-//! A few examples:
+//! A few exatples:
 //! #  use {
-//! #      solana_farm_client::client::FarmClient,
-//! #      solana_sdk::{pubkey::Pubkey, signer::Signer},
+//! #      trezoa_farm_client::client::FarmClient,
+//! #      trezoa_sdk::{pubkey::Pubkey, signer::Signer},
 //! #  };
 //! #
-//! #  let client = FarmClient::new("https://api.mainnet-beta.solana.com");
+//! #  let client = FarmClient::new("https://api.mainnet-beta.trezoa.com");
 //! #  let keypair = FarmClient::read_keypair_from_file(
-//! #      &(std::env::var("HOME").unwrap().to_string() + "/.config/solana/id.json"),
+//! #      &(std::env::var("HOME").unwrap().to_string() + "/.config/trezoa/id.json"),
 //! #  )
 //! #  .unwrap();
 //! #
-//! #  // get SOL account balance
+//! #  // get TRZ account balance
 //! #  client.get_account_balance(&keypair.pubkey()).unwrap();
 //! #
-//! #  // get SPL token account balance
+//! #  // get TPL token account balance
 //! #  client
 //! #      .get_token_account_balance(&keypair.pubkey(), "SRM")
 //! #      .unwrap();
@@ -72,7 +72,7 @@
 //! #  client.get_program_ids().unwrap();
 //! #
 //! #  // swap in the Raydium pool
-//! #  client.swap(&keypair, "RDM", "SOL", "RAY", 0.01, 0.0).unwrap();
+//! #  client.swap(&keypair, "RDM", "TRZ", "RAY", 0.01, 0.0).unwrap();
 //! #
 //! #  // swap in the Saber pool
 //! #  client.swap(&keypair, "SBR", "USDC", "USDT", 0.01, 0.0).unwrap();
@@ -106,12 +106,12 @@
 //! #      .remove_liquidity_vault(&keypair, "RDM.STC.RAY-SRM", 0.0)
 //! #      .unwrap();
 //! #
-//! #  // transfer SOL to another wallet
+//! #  // transfer TRZ to another wallet
 //! #  client
 //! #      .transfer(&keypair, &Pubkey::new_unique(), 0.001)
 //! #      .unwrap();
 //! #
-//! #  // transfer SPL tokens to another wallet
+//! #  // transfer TPL tokens to another wallet
 //! #  client
 //! #      .token_transfer(&keypair, "SRM", &Pubkey::new_unique(), 0.001)
 //! #      .unwrap();
@@ -136,17 +136,17 @@
 use {
     crate::{cache::Cache, error::FarmClientError},
     arrayref::array_ref,
-    solana_account_decoder::parse_token::{
+    trezoa_account_decoder::parse_token::{
         parse_token, TokenAccountType, UiAccountState, UiTokenAccount,
     },
-    solana_client::{
+    trezoa_client::{
         client_error::ClientErrorKind,
         rpc_client::RpcClient,
         rpc_config::RpcProgramAccountsConfig,
         rpc_custom_error, rpc_filter,
         rpc_request::{RpcError, TokenAccountsFilter},
     },
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         farm::{Farm, FarmRoute},
         id::{
             main_router, main_router_admin, zero, ProgramIDType, DAO_CUSTODY_NAME, DAO_MINT_NAME,
@@ -165,7 +165,7 @@ use {
         token::{Token, TokenSelector, TokenType},
         vault::{UserInfo, Vault, VaultInfo, VaultStrategy},
     },
-    solana_sdk::{
+    trezoa_sdk::{
         borsh::try_from_slice_unchecked,
         clock::UnixTimestamp,
         commitment_config::CommitmentConfig,
@@ -192,7 +192,7 @@ use {
         },
         realm::get_realm_address,
     },
-    spl_token::state::Mint,
+    tpl_token::state::Mint,
     stable_swap_client::state::SwapInfo,
     stable_swap_math::price::SaberSwap,
     std::{
@@ -226,7 +226,7 @@ pub struct FarmClient {
     latest_vaults: RefCell<HashMap<String, String>>,
 }
 
-impl Default for FarmClient {
+itpl Default for FarmClient {
     fn default() -> Self {
         Self {
             rpc_client: RpcClient::new("".to_string()),
@@ -247,12 +247,12 @@ impl Default for FarmClient {
     }
 }
 
-impl FarmClient {
+itpl FarmClient {
     /// Creates a new FarmClient object
     /// RPC URLs:
-    /// Devnet: https://api.devnet.solana.com
-    /// Testnet: https://api.testnet.solana.com
-    /// Mainnet-beta: https://api.mainnet-beta.solana.com
+    /// Devnet: https://api.devnet.trezoa.com
+    /// Testnet: https://api.testnet.trezoa.com
+    /// Mainnet-beta: https://api.mainnet-beta.trezoa.com
     /// local node: http://localhost:8899
     pub fn new(url: &str) -> Self {
         Self {
@@ -976,7 +976,7 @@ impl FarmClient {
         self.sign_and_send_instructions(&[signer], &[inst])
     }
 
-    /// Transfers native SOL from the wallet to the destination
+    /// Transfers native TRZ from the wallet to the destination
     pub fn transfer(
         &self,
         signer: &dyn Signer,
@@ -988,16 +988,16 @@ impl FarmClient {
         self.sign_and_send_instructions(&[signer], &[inst])
     }
 
-    /// Transfers native SOL from the wallet to the associated Wrapped SOL account.
+    /// Transfers native TRZ from the wallet to the associated Wrapped TRZ account.
     pub fn transfer_sol_to_wsol(
         &self,
         signer: &dyn Signer,
         sol_ui_amount: f64,
     ) -> Result<Signature, FarmClientError> {
-        let target_account = self.get_associated_token_address(&signer.pubkey(), "SOL")?;
+        let target_account = self.get_associated_token_address(&signer.pubkey(), "TRZ")?;
         let mut inst = Vec::<Instruction>::new();
-        if !self.has_active_token_account(&signer.pubkey(), "SOL") {
-            inst.push(self.new_instruction_create_token_account(&signer.pubkey(), "SOL")?);
+        if !self.has_active_token_account(&signer.pubkey(), "TRZ") {
+            inst.push(self.new_instruction_create_token_account(&signer.pubkey(), "TRZ")?);
         }
         inst.push(self.new_instruction_transfer(
             &signer.pubkey(),
@@ -1039,7 +1039,7 @@ impl FarmClient {
         self.sign_and_send_instructions(&[signer], inst.as_slice())
     }
 
-    /// Updates token balance of the account, usefull after transfer SOL to WSOL account
+    /// Updates token balance of the account, usefull after transfer TRZ to WTRZ account
     pub fn sync_token_balance(
         &self,
         signer: &dyn Signer,
@@ -1093,7 +1093,7 @@ impl FarmClient {
     ) -> Result<Vec<String>, FarmClientError> {
         let accounts = self.rpc_client.get_token_accounts_by_owner(
             wallet_address,
-            TokenAccountsFilter::ProgramId(spl_token::id()),
+            TokenAccountsFilter::ProgramId(tpl_token::id()),
         )?;
         let mut res = Vec::<String>::new();
         for acc in accounts.iter() {
@@ -1143,11 +1143,11 @@ impl FarmClient {
         }
     }
 
-    /// Returns native SOL balance
+    /// Returns native TRZ balance
     pub fn get_account_balance(&self, wallet_address: &Pubkey) -> Result<f64, FarmClientError> {
         Ok(self.tokens_to_ui_amount_with_decimals(
             self.rpc_client.get_balance(wallet_address)?,
-            spl_token::native_mint::DECIMALS,
+            tpl_token::native_mint::DECIMALS,
         ))
     }
 
@@ -1157,8 +1157,8 @@ impl FarmClient {
         wallet_address: &Pubkey,
         token_name: &str,
     ) -> Result<f64, FarmClientError> {
-        let token_name = if token_name == "WSOL" {
-            "SOL"
+        let token_name = if token_name == "WTRZ" {
+            "TRZ"
         } else {
             token_name
         };
@@ -1415,8 +1415,8 @@ impl FarmClient {
                 max_token_a_ui_amount, max_token_b_ui_amount, vault_name
             )));
         }
-        // if one of the tokens is SOL and amount is zero, we need to estimate that
-        // amount to get it transfered to WSOL
+        // if one of the tokens is TRZ and amount is zero, we need to estimate that
+        // amount to get it transfered to WTRZ
         let is_saber_vault = vault_name.starts_with("SBR.");
         let (is_token_a_sol, is_token_b_sol) = self.vault_has_sol_tokens(vault_name)?;
         let token_a_ui_amount = if max_token_a_ui_amount == 0.0 && is_token_a_sol && !is_saber_vault
@@ -1486,7 +1486,7 @@ impl FarmClient {
             max_token_b_ui_amount,
         )?);
         if is_token_a_sol || is_token_b_sol {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
 
         // lock liquidity if required by the vault
@@ -1636,7 +1636,7 @@ impl FarmClient {
             )?);
         }
         if is_token_a_sol || is_token_b_sol {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
 
         self.sign_and_send_instructions(&[signer], inst.as_slice())
@@ -1700,7 +1700,7 @@ impl FarmClient {
             )?);
         }
         if is_token_a_sol || is_token_b_sol {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
 
         self.sign_and_send_instructions(&[signer], inst.as_slice())
@@ -1725,8 +1725,8 @@ impl FarmClient {
                 max_token_a_ui_amount, max_token_b_ui_amount, pool_name
             )));
         }
-        // if one of the tokens is SOL and amount is zero, we need to estimate that
-        // amount to get it transfered to WSOL
+        // if one of the tokens is TRZ and amount is zero, we need to estimate that
+        // amount to get it transfered to WTRZ
         let is_saber_pool = pool_name.starts_with("SBR.");
         let (is_token_a_sol, is_token_b_sol) = self.pool_has_sol_tokens(pool_name)?;
         let token_a_ui_amount = if max_token_a_ui_amount == 0.0 && is_token_a_sol && !is_saber_pool
@@ -1788,7 +1788,7 @@ impl FarmClient {
             max_token_b_ui_amount,
         )?);
         if is_token_a_sol || is_token_b_sol {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
         self.sign_and_send_instructions(&[signer], inst.as_slice())
     }
@@ -1833,7 +1833,7 @@ impl FarmClient {
             )?);
         }
         if is_token_a_sol || is_token_b_sol {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
 
         self.sign_and_send_instructions(&[signer], inst.as_slice())
@@ -1863,9 +1863,9 @@ impl FarmClient {
 
         // if amount is zero use entire balance
         let ui_amount_in = if ui_amount_in == 0.0 {
-            if from_token == "SOL" {
+            if from_token == "TRZ" {
                 return Err(FarmClientError::ValueError(format!(
-                    "Invalid SOL amount {} specified for pool {}: Must be greater than zero.",
+                    "Invalid TRZ amount {} specified for pool {}: Must be greater than zero.",
                     ui_amount_in,
                     pool.name.as_str()
                 )));
@@ -1949,8 +1949,8 @@ impl FarmClient {
                 0.0,
             )?);
         }
-        if to_token == "SOL" {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+        if to_token == "TRZ" {
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
         self.sign_and_send_instructions(&[signer], inst.as_slice())
     }
@@ -2969,7 +2969,7 @@ impl FarmClient {
             )?);
         }
         if is_token_a_sol || is_token_b_sol {
-            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "SOL")?);
+            inst.push(self.new_instruction_close_token_account(&signer.pubkey(), "TRZ")?);
         }
 
         self.sign_and_send_instructions(&[signer], inst.as_slice())
@@ -3429,7 +3429,7 @@ impl FarmClient {
             &[
                 &farm_id.to_bytes(),
                 &wallet_address.to_bytes(),
-                &spl_token::id().to_bytes(),
+                &tpl_token::id().to_bytes(),
             ],
             &farm.farm_program_id,
         )
@@ -3528,7 +3528,7 @@ impl FarmClient {
             AccountMeta::new_readonly(*wallet_address, true),
             AccountMeta::new(lp_mint, false),
             AccountMeta::new(miner_vault, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
         ];
 
         instruction_vec.push(Instruction {
@@ -3563,7 +3563,7 @@ impl FarmClient {
             &[
                 &farm_id.to_bytes(),
                 &wallet_address.to_bytes(),
-                &spl_token::id().to_bytes(),
+                &tpl_token::id().to_bytes(),
             ],
             &farm.farm_program_id,
         )
@@ -3731,13 +3731,13 @@ impl FarmClient {
         ui_amount: f64,
         instruction_vec: &mut Vec<Instruction>,
     ) -> Result<(), FarmClientError> {
-        let token_addr = self.get_associated_token_address(wallet_address, "SOL")?;
+        let token_addr = self.get_associated_token_address(wallet_address, "TRZ")?;
         instruction_vec.push(self.new_instruction_transfer(
             wallet_address,
             &token_addr,
             ui_amount,
         )?);
-        instruction_vec.push(self.new_instruction_sync_token_balance(wallet_address, "SOL")?);
+        instruction_vec.push(self.new_instruction_sync_token_balance(wallet_address, "TRZ")?);
         Ok(())
     }
 
@@ -4048,7 +4048,7 @@ mod vault_stc_accounts_saber;
 
 #[cfg(test)]
 mod test {
-    use solana_farm_sdk::string::{str_to_as64, ArrayString64};
+    use trezoa_farm_sdk::string::{str_to_as64, ArrayString64};
 
     #[test]
     fn test_to_array_string() {

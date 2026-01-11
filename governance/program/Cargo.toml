@@ -1,9 +1,9 @@
 [package]
 name = "spl-governance"
 version = "3.0.0"
-description = "Solana Program Library Governance Program"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Governance Program"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 
@@ -19,8 +19,8 @@ num-derive = "0.3"
 num-traits = "0.2"
 serde = "1.0.130"
 serde_derive = "1.0.103"
-solana-program = "1.10.29"
-spl-token = { version = "3.3", path = "../../token/program", features = [ "no-entrypoint" ] }
+trezoa-program = "1.10.29"
+tpl-token = { version = "3.3", path = "../../token/program", features = [ "no-entrypoint" ] }
 spl-governance-tools= { version = "0.1.2", path ="../tools"}
 spl-governance-addin-api= { version = "0.1.2", path ="../addin-api"}
 thiserror = "1.0"
@@ -29,8 +29,8 @@ thiserror = "1.0"
 assert_matches = "1.5.0"
 base64 = "0.13"
 proptest = "1.0"
-solana-program-test = "1.10.29"
-solana-sdk = "1.10.29"
+trezoa-program-test = "1.10.29"
+trezoa-sdk = "1.10.29"
 spl-governance-test-sdk = { version = "0.1.2", path ="../test-sdk"}
 spl-governance-addin-mock = { version = "0.1.2", path ="../addin-mock/program"}
 

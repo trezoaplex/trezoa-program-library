@@ -9,7 +9,7 @@ fn test_pool_atlas_usdc_v1() {
         vec![
             utils::Swap {
                 protocol: "ORC",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.222,
             },
@@ -30,7 +30,7 @@ fn test_pool_atlas_usdc_v1() {
             utils::Swap {
                 protocol: "ORC",
                 from_token: "USDC",
-                to_token: "SOL",
+                to_token: "TRZ",
                 amount: 0.0,
             },
         ],
@@ -42,17 +42,17 @@ fn test_pool_atlas_usdc_v1() {
 #[ignore]
 fn test_pool_ray_sol_latest() {
     pool_actions::run_test(
-        "ORC.RAY-SOL",
+        "ORC.RAY-TRZ",
         vec![utils::Swap {
             protocol: "ORC",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "RAY",
             amount: 0.111,
         }],
         vec![utils::Swap {
             protocol: "ORC",
             from_token: "RAY",
-            to_token: "SOL",
+            to_token: "TRZ",
             amount: 0.0,
         }],
         false,
@@ -63,17 +63,17 @@ fn test_pool_ray_sol_latest() {
 #[ignore]
 fn test_pool_sol_usdc_latest() {
     pool_actions::run_test(
-        "ORC.SOL-USDC",
+        "ORC.TRZ-USDC",
         vec![utils::Swap {
             protocol: "ORC",
-            from_token: "SOL",
+            from_token: "TRZ",
             to_token: "USDC",
             amount: 0.111,
         }],
         vec![utils::Swap {
             protocol: "ORC",
             from_token: "USDC",
-            to_token: "SOL",
+            to_token: "TRZ",
             amount: 0.0,
         }],
         false,
@@ -84,11 +84,11 @@ fn test_pool_sol_usdc_latest() {
 #[ignore]
 fn test_pool_msol_sol_latest() {
     pool_actions::run_test(
-        "ORC.MSOL-SOL",
+        "ORC.MSOL-TRZ",
         vec![
             utils::Swap {
                 protocol: "ORC",
-                from_token: "SOL",
+                from_token: "TRZ",
                 to_token: "USDC",
                 amount: 0.119,
             },
@@ -109,7 +109,7 @@ fn test_pool_msol_sol_latest() {
             utils::Swap {
                 protocol: "ORC",
                 from_token: "USDC",
-                to_token: "SOL",
+                to_token: "TRZ",
                 amount: 0.0,
             },
         ],

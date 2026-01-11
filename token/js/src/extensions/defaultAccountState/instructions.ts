@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { AccountState } from '../../state/account';
 import { TokenInstruction } from '../../instructions/types';
 import { programSupportsExtensions, TOKEN_2022_PROGRAM_ID } from '../../constants';
@@ -29,7 +29,7 @@ export const defaultAccountStateInstructionData = struct<DefaultAccountStateInst
  *
  * @param mint         Mint to initialize
  * @param accountState Default account state to set on all new accounts
- * @param programId    SPL Token program account
+ * @param programId    TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -62,7 +62,7 @@ export function createInitializeDefaultAccountStateInstruction(
  * @param accountState    Default account state to set on all accounts
  * @param freezeAuthority       The mint's freeze authority
  * @param signers         The signer account(s) for a multisig
- * @param programId       SPL Token program account
+ * @param programId       TPL Token program account
  *
  * @return Instruction to add to a transaction
  */

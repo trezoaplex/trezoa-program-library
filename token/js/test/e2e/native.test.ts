@@ -10,7 +10,7 @@ import {
     Transaction,
     SystemProgram,
     sendAndConfirmTransaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
     NATIVE_MINT,
     NATIVE_MINT_2022,

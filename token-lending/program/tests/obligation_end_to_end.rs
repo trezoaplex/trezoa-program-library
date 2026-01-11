@@ -3,15 +3,15 @@
 mod helpers;
 
 use helpers::*;
-use solana_program_test::*;
-use solana_sdk::{
+use trezoa_program_test::*;
+use trezoa_sdk::{
     account::Account,
     signature::{Keypair, Signer},
     system_instruction::create_account,
     transaction::Transaction,
 };
-use spl_token::{instruction::approve, solana_program::program_pack::Pack};
-use spl_token_lending::{
+use tpl_token::{instruction::approve, trezoa_program::program_pack::Pack};
+use tpl_token_lending::{
     instruction::{
         borrow_obligation_liquidity, deposit_obligation_collateral, init_obligation,
         refresh_obligation, refresh_reserve, repay_obligation_liquidity,
@@ -25,8 +25,8 @@ use spl_token_lending::{
 #[tokio::test]
 async fn test_success() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
@@ -66,7 +66,7 @@ async fn test_success() {
         AddReserveArgs {
             user_liquidity_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
             liquidity_amount: SOL_RESERVE_COLLATERAL_LAMPORTS,
-            liquidity_mint_pubkey: spl_token::native_mint::id(),
+            liquidity_mint_pubkey: tpl_token::native_mint::id(),
             liquidity_mint_decimals: 9,
             config: reserve_config,
             ..AddReserveArgs::default()
@@ -112,24 +112,24 @@ async fn test_success() {
                 &obligation_keypair.pubkey(),
                 rent.minimum_balance(Obligation::LEN),
                 Obligation::LEN as u64,
-                &spl_token_lending::id(),
+                &tpl_token_lending::id(),
             ),
             // 1
             init_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 obligation_pubkey,
                 lending_market.pubkey,
                 user_accounts_owner_pubkey,
             ),
             // 2
             refresh_reserve(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 sol_test_reserve.pubkey,
                 sol_oracle.price_pubkey,
             ),
             // 3
             approve(
-                &spl_token::id(),
+                &tpl_token::id(),
                 &sol_test_reserve.user_collateral_pubkey,
                 &user_transfer_authority_pubkey,
                 &user_accounts_owner_pubkey,
@@ -139,7 +139,7 @@ async fn test_success() {
             .unwrap(),
             // 4
             deposit_obligation_collateral(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 SOL_DEPOSIT_AMOUNT_LAMPORTS,
                 sol_test_reserve.user_collateral_pubkey,
                 sol_test_reserve.collateral_supply_pubkey,
@@ -151,19 +151,19 @@ async fn test_success() {
             ),
             // 5
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 obligation_pubkey,
                 vec![sol_test_reserve.pubkey],
             ),
             // 6
             refresh_reserve(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 usdc_test_reserve.pubkey,
                 usdc_oracle.price_pubkey,
             ),
             // 7
             borrow_obligation_liquidity(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 USDC_BORROW_AMOUNT_FRACTIONAL,
                 usdc_test_reserve.liquidity_supply_pubkey,
                 usdc_test_reserve.user_liquidity_pubkey,
@@ -176,19 +176,19 @@ async fn test_success() {
             ),
             // 8
             refresh_reserve(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 usdc_test_reserve.pubkey,
                 usdc_oracle.price_pubkey,
             ),
             // 9
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 obligation_pubkey,
                 vec![sol_test_reserve.pubkey, usdc_test_reserve.pubkey],
             ),
             // 10
             approve(
-                &spl_token::id(),
+                &tpl_token::id(),
                 &usdc_test_reserve.user_liquidity_pubkey,
                 &user_transfer_authority_pubkey,
                 &user_accounts_owner_pubkey,
@@ -198,7 +198,7 @@ async fn test_success() {
             .unwrap(),
             // 11
             repay_obligation_liquidity(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 USDC_REPAY_AMOUNT_FRACTIONAL,
                 usdc_test_reserve.user_liquidity_pubkey,
                 usdc_test_reserve.liquidity_supply_pubkey,
@@ -209,13 +209,13 @@ async fn test_success() {
             ),
             // 12
             refresh_obligation(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 obligation_pubkey,
                 vec![sol_test_reserve.pubkey],
             ),
             // 13
             withdraw_obligation_collateral(
-                spl_token_lending::id(),
+                tpl_token_lending::id(),
                 SOL_DEPOSIT_AMOUNT_LAMPORTS,
                 sol_test_reserve.collateral_supply_pubkey,
                 sol_test_reserve.user_collateral_pubkey,

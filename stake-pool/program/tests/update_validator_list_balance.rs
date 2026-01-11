@@ -4,9 +4,9 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{borsh::try_from_slice_unchecked, program_pack::Pack, pubkey::Pubkey, stake},
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program::{borsh::try_from_slice_unchecked, program_pack::Pack, pubkey::Pubkey, stake},
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         stake::state::{Authorized, Lockup, StakeState},
         system_instruction,
@@ -18,7 +18,7 @@ use {
         state::{StakePool, StakeStatus, ValidatorList},
         MAX_VALIDATORS_TO_UPDATE, MINIMUM_ACTIVE_STAKE, MINIMUM_RESERVE_LAMPORTS,
     },
-    spl_token::state::Mint,
+    tpl_token::state::Mint,
 };
 
 async fn setup(
@@ -780,7 +780,7 @@ async fn check_ignored_hijacked_transient_stake(
                 &stake_pool_accounts.reserve_stake.pubkey(),
                 &stake_pool_accounts.pool_fee_account.pubkey(),
                 &stake_pool_accounts.pool_mint.pubkey(),
-                &spl_token::id(),
+                &tpl_token::id(),
             ),
             instruction::cleanup_removed_validator_entries(
                 &id(),

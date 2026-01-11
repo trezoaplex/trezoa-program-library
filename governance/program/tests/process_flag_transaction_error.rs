@@ -2,7 +2,7 @@
 
 mod program_test;
 
-use solana_program_test::tokio;
+use trezoa_program_test::tokio;
 
 use program_test::*;
 use spl_governance::{
@@ -179,7 +179,7 @@ async fn test_execute_proposal_transaction_after_flagged_with_error() {
         .get_proposal_account(&proposal_cookie.address)
         .await;
 
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
 
     let proposal_transaction_account = governance_test
         .get_proposal_transaction_account(&proposal_transaction_cookie.address)

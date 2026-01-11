@@ -1,7 +1,7 @@
 //! Error types
 
 use num_derive::FromPrimitive;
-use solana_program::{
+use trezoa_program::{
     decode_error::DecodeError,
     msg,
     program_error::{PrintProgramError, ProgramError},
@@ -183,7 +183,7 @@ pub enum GovernanceError {
     #[error("Mint has no authority")]
     MintHasNoAuthority, // 542
 
-    /// ---- SPL Token Tools Errors ----
+    /// ---- TPL Token Tools Errors ----
 
     /// Invalid Token account owner
     #[error("Invalid Token account owner")]
@@ -408,19 +408,19 @@ pub enum GovernanceError {
     CannotRelinquishInFinalizingState,
 }
 
-impl PrintProgramError for GovernanceError {
+itpl PrintProgramError for GovernanceError {
     fn print<E>(&self) {
         msg!("GOVERNANCE-ERROR: {}", &self.to_string());
     }
 }
 
-impl From<GovernanceError> for ProgramError {
+itpl From<GovernanceError> for ProgramError {
     fn from(e: GovernanceError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
 
-impl<T> DecodeError<T> for GovernanceError {
+itpl<T> DecodeError<T> for GovernanceError {
     fn type_of() -> &'static str {
         "Governance Error"
     }

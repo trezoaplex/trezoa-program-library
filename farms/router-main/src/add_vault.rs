@@ -2,8 +2,8 @@
 
 use {
     crate::refdb_init::{check_or_init_refdb, check_or_init_refdb_target},
-    solana_farm_sdk::{refdb, refdb::RefDB, vault::Vault},
-    solana_program::{
+    trezoa_farm_sdk::{refdb, refdb::RefDB, vault::Vault},
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -58,7 +58,7 @@ pub fn add_vault(program_id: &Pubkey, accounts: &[AccountInfo], vault: &Vault) -
     msg!("Writing metadata account");
     vault.pack(*target_account.try_borrow_mut_data()?)?;
 
-    msg!("AddVault complete");
+    msg!("AddVault cotplete");
 
     Ok(())
 }

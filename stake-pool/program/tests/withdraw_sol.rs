@@ -4,11 +4,11 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         borsh::try_from_slice_unchecked, instruction::InstructionError, pubkey::Pubkey, stake,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::{Transaction, TransactionError},
     },
@@ -179,7 +179,7 @@ async fn fail_overdraw_reserve() {
     let (mut context, stake_pool_accounts, user, pool_token_account, _) = setup().await;
 
     // add a validator and increase stake to drain the reserve
-    let validator_stake = simple_add_validator_to_pool(
+    let validator_stake = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,

@@ -1,13 +1,13 @@
 //! Processes raw RefDB instruction
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::refdb::RefDbInstruction,
         program::{account, pda},
         refdb,
         refdb::RefDB,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -71,7 +71,7 @@ pub fn process_refdb_instruction(
         }
     };
 
-    msg!("MainInstruction::RefDbInstruction complete");
+    msg!("MainInstruction::RefDbInstruction cotplete");
 
     res
 }

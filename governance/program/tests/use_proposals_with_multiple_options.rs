@@ -1,6 +1,6 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program_test::*;
+use trezoa_program_test::*;
 
 mod program_test;
 
@@ -323,8 +323,8 @@ async fn test_vote_on_none_executable_single_choice_proposal_with_multiple_optio
         proposal_account.options[1].vote_result
     );
 
-    // None executable proposal transitions to Completed when vote is finalized
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    // None executable proposal transitions to Cotpleted when vote is finalized
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
 }
 
 #[tokio::test]
@@ -433,8 +433,8 @@ async fn test_vote_on_none_executable_multi_choice_proposal_with_multiple_option
         proposal_account.options[2].vote_result
     );
 
-    // None executable proposal transitions to Completed when vote is finalized
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    // None executable proposal transitions to Cotpleted when vote is finalized
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
 }
 
 #[tokio::test]
@@ -798,7 +798,7 @@ async fn test_execute_proposal_with_multiple_options_and_partial_success() {
         .get_proposal_account(&proposal_cookie.address)
         .await;
 
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
 
     assert_eq!(
         transaction1_err,
@@ -1077,5 +1077,5 @@ async fn test_create_proposal_with_10_options_and_cast_vote() {
     );
     assert!(!proposal_account.deny_vote_weight.is_some());
 
-    assert_eq!(ProposalState::Completed, proposal_account.state);
+    assert_eq!(ProposalState::Cotpleted, proposal_account.state);
 }

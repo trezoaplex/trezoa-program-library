@@ -1,12 +1,12 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program::{instruction::AccountMeta, pubkey::Pubkey};
-use solana_program_test::*;
+use trezoa_program::{instruction::AccountMeta, pubkey::Pubkey};
+use trezoa_program_test::*;
 
 mod program_test;
 
 use program_test::*;
-use solana_sdk::signature::Keypair;
+use trezoa_sdk::signature::Keypair;
 use spl_governance::{error::GovernanceError, state::enums::VoteThreshold};
 
 #[tokio::test]

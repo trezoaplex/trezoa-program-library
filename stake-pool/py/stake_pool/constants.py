@@ -1,12 +1,12 @@
-"""SPL Stake Pool Constants."""
+"""TPL Stake Pool Constants."""
 
 from typing import Tuple
 
-from solana.publickey import PublicKey
+from trezoa.publickey import PublicKey
 from stake.constants import MINIMUM_DELEGATION
 
 STAKE_POOL_PROGRAM_ID: PublicKey = PublicKey("SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy")
-"""Public key that identifies the SPL Stake Pool program."""
+"""Public key that identifies the TPL Stake Pool program."""
 
 MAX_VALIDATORS_TO_UPDATE: int = 5
 """Maximum number of validators to update during UpdateValidatorListBalance."""

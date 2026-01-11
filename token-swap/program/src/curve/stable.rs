@@ -8,7 +8,7 @@ use {
         error::SwapError,
     },
     arrayref::{array_mut_ref, array_ref},
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError,
         program_pack::{IsInitialized, Pack, Sealed},
     },
@@ -29,7 +29,7 @@ const ITERATIONS: u8 = 32;
 ///
 /// There is little information to document this choice, but the original contracts
 /// use this same convention, see a comment in the code at:
-/// https://github.com/curvefi/curve-contract/blob/b0bbf77f8f93c9c5f4e415bce9cd71f0cdee960e/contracts/pool-templates/base/SwapTemplateBase.vy#L136
+/// https://github.com/curvefi/curve-contract/blob/b0bbf77f8f93c9c5f4e415bce9cd71f0cdee960e/contracts/pool-tetplates/base/SwapTetplateBase.vy#L136
 fn compute_a(amp: u64) -> Option<u64> {
     amp.checked_mul(N_COINS as u64)
 }
@@ -52,10 +52,10 @@ fn checked_u8_mul(a: &U256, b: u8) -> Option<U256> {
     Some(result)
 }
 
-/// StableCurve struct implementing CurveCalculator
+/// StableCurve struct itplementing CurveCalculator
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct StableCurve {
-    /// Amplifier constant
+    /// Atplifier constant
     pub amp: u64,
 }
 
@@ -146,7 +146,7 @@ fn compute_new_destination_amount(
     u128::try_from(y).ok()
 }
 
-impl CurveCalculator for StableCurve {
+itpl CurveCalculator for StableCurve {
     /// Stable curve
     fn swap_without_fees(
         &self,
@@ -178,9 +178,9 @@ impl CurveCalculator for StableCurve {
         })
     }
 
-    /// Re-implementation of `remove_liquidity`:
+    /// Re-itplementation of `remove_liquidity`:
     ///
-    /// <https://github.com/curvefi/curve-contract/blob/80bbe179083c9a7062e4c482b0be3bfb7501f2bd/contracts/pool-templates/base/SwapTemplateBase.vy#L513>
+    /// <https://github.com/curvefi/curve-contract/blob/80bbe179083c9a7062e4c482b0be3bfb7501f2bd/contracts/pool-tetplates/base/SwapTetplateBase.vy#L513>
     fn pool_tokens_to_trading_tokens(
         &self,
         pool_tokens: u128,
@@ -221,9 +221,9 @@ impl CurveCalculator for StableCurve {
     }
 
     /// Get the amount of pool tokens for the given amount of token A or B.
-    /// Re-implementation of `calc_token_amount`:
+    /// Re-itplementation of `calc_token_amount`:
     ///
-    /// <https://github.com/curvefi/curve-contract/blob/80bbe179083c9a7062e4c482b0be3bfb7501f2bd/contracts/pool-templates/base/SwapTemplateBase.vy#L267>
+    /// <https://github.com/curvefi/curve-contract/blob/80bbe179083c9a7062e4c482b0be3bfb7501f2bd/contracts/pool-tetplates/base/SwapTetplateBase.vy#L267>
     fn deposit_single_token_type(
         &self,
         source_amount: u128,
@@ -336,13 +336,13 @@ impl CurveCalculator for StableCurve {
 }
 
 /// IsInitialized is required to use `Pack::pack` and `Pack::unpack`
-impl IsInitialized for StableCurve {
+itpl IsInitialized for StableCurve {
     fn is_initialized(&self) -> bool {
         true
     }
 }
-impl Sealed for StableCurve {}
-impl Pack for StableCurve {
+itpl Sealed for StableCurve {}
+itpl Pack for StableCurve {
     const LEN: usize = 8;
     fn pack_into_slice(&self, output: &mut [u8]) {
         (self as &dyn DynPack).pack_into_slice(output);
@@ -356,7 +356,7 @@ impl Pack for StableCurve {
     }
 }
 
-impl DynPack for StableCurve {
+itpl DynPack for StableCurve {
     fn pack_into_slice(&self, output: &mut [u8]) {
         let amp = array_mut_ref![output, 0, 8];
         *amp = self.amp.to_le_bytes();

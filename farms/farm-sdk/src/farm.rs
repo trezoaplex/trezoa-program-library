@@ -6,7 +6,7 @@ use {
     num_enum::TryFromPrimitive,
     serde::{Deserialize, Serialize},
     serde_json::to_string,
-    solana_program::{program_error::ProgramError, pubkey::Pubkey},
+    trezoa_program::{program_error::ProgramError, pubkey::Pubkey},
 };
 
 #[allow(clippy::large_enum_variant)]
@@ -191,19 +191,19 @@ pub struct Farm {
     pub route: FarmRoute,
 }
 
-impl Named for Farm {
+itpl Named for Farm {
     fn name(&self) -> ArrayString64 {
         self.name
     }
 }
 
-impl Versioned for Farm {
+itpl Versioned for Farm {
     fn version(&self) -> u16 {
         self.version
     }
 }
 
-impl Farm {
+itpl Farm {
     pub const MAX_LEN: usize = 655;
     pub const RAYDIUM_FARM_LEN: usize = 400;
     pub const SABER_FARM_LEN: usize = 655;
@@ -614,7 +614,7 @@ impl Farm {
     }
 }
 
-impl std::fmt::Display for FarmType {
+itpl std::fmt::Display for FarmType {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match *self {
             FarmType::SingleReward => write!(f, "SingleReward"),
@@ -624,7 +624,7 @@ impl std::fmt::Display for FarmType {
     }
 }
 
-impl std::fmt::Display for Farm {
+itpl std::fmt::Display for Farm {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", to_string(&self).unwrap())
     }

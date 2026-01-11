@@ -1,8 +1,8 @@
 //! Remove liquidity from the Saber pool instruction
 
 use {
-    solana_farm_sdk::program::account,
-    solana_program::{
+    trezoa_farm_sdk::program::account,
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program::invoke,
         program_error::ProgramError,
     },
@@ -24,7 +24,7 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         pool_token_a_account,
         pool_token_b_account,
         lp_token_mint,
-        _spl_token_id,
+        _tpl_token_id,
         swap_account,
         swap_authority,
         fees_account_a,
@@ -46,7 +46,7 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         };
 
         let instruction = instruction::withdraw(
-            &spl_token::id(),
+            &tpl_token::id(),
             swap_account.key,
             swap_authority.key,
             user_account.key,
@@ -76,6 +76,6 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::RemoveLiquidity complete");
+    msg!("AmmInstruction::RemoveLiquidity cotplete");
     Ok(())
 }

@@ -1,8 +1,8 @@
 //! Stake LP tokens to a Saber farm instruction
 
 use {
-    solana_farm_sdk::program::account,
-    solana_program::{
+    trezoa_farm_sdk::program::account,
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         hash::Hasher,
@@ -23,7 +23,7 @@ pub fn stake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         user_account,
         user_lp_token_account,
         farm_program_id,
-        _spl_token_id,
+        _tpl_token_id,
         miner,
         miner_vault,
         quarry,
@@ -54,7 +54,7 @@ pub fn stake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
             AccountMeta::new(*quarry.key, false),
             AccountMeta::new(*miner_vault.key, false),
             AccountMeta::new(*user_lp_token_account.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*rewarder.key, false),
         ];
 
@@ -75,6 +75,6 @@ pub fn stake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Stake complete");
+    msg!("AmmInstruction::Stake cotplete");
     Ok(())
 }

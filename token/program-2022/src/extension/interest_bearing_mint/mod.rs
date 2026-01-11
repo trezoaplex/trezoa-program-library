@@ -4,7 +4,7 @@ use {
         pod::{OptionalNonZeroPubkey, PodI16, PodI64},
     },
     bytemuck::{Pod, Zeroable},
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
     std::convert::TryInto,
 };
 
@@ -44,7 +44,7 @@ pub struct InterestBearingConfig {
     /// Current rate, since the last update
     pub current_rate: BasisPoints,
 }
-impl InterestBearingConfig {
+itpl InterestBearingConfig {
     fn pre_update_timespan(&self) -> Option<i64> {
         i64::from(self.last_update_timestamp).checked_sub(self.initialization_timestamp.into())
     }
@@ -139,7 +139,7 @@ impl InterestBearingConfig {
         average_rate.try_into().ok()
     }
 }
-impl Extension for InterestBearingConfig {
+itpl Extension for InterestBearingConfig {
     const TYPE: ExtensionType = ExtensionType::InterestBearingConfig;
 }
 

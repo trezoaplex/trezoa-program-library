@@ -1,9 +1,9 @@
 use std::str::FromStr;
 
-use solana_program::{program_error::ProgramError, pubkey::Pubkey};
-use solana_program_test::{processor, ProgramTest};
+use trezoa_program::{program_error::ProgramError, pubkey::Pubkey};
+use trezoa_program_test::{processor, ProgramTest};
 
-use solana_sdk::{signature::Keypair, signer::Signer};
+use trezoa_sdk::{signature::Keypair, signer::Signer};
 use spl_governance::{
     instruction::{
         create_governance, create_proposal, create_realm, create_token_owner_record,
@@ -38,20 +38,20 @@ pub struct GovernanceChatProgramTest {
     pub voter_weight_addin_id: Option<Pubkey>,
 }
 
-impl GovernanceChatProgramTest {
+itpl GovernanceChatProgramTest {
     #[allow(dead_code)]
     pub async fn start_new() -> Self {
-        Self::start_impl(false).await
+        Self::start_itpl(false).await
     }
 
     #[allow(dead_code)]
     pub async fn start_with_voter_weight_addin() -> Self {
         ensure_addin_mock_is_built();
-        Self::start_impl(true).await
+        Self::start_itpl(true).await
     }
 
     #[allow(dead_code)]
-    async fn start_impl(use_voter_weight_addin: bool) -> Self {
+    async fn start_itpl(use_voter_weight_addin: bool) -> Self {
         let mut program_test = ProgramTest::default();
 
         let program_id = Pubkey::from_str("GovernanceChat11111111111111111111111111111").unwrap();

@@ -3,8 +3,8 @@
 use {
     crate::config::Config,
     log::info,
-    solana_farm_client::client::FarmClient,
-    solana_farm_sdk::{
+    trezoa_farm_client::client::FarmClient,
+    trezoa_farm_sdk::{
         id::{
             main_router_admin, ProgramIDType, DAO_CUSTODY_NAME, DAO_MINT_NAME, DAO_PROGRAM_NAME,
             DAO_TOKEN_NAME,
@@ -13,7 +13,7 @@ use {
         string::str_to_as64,
         token::{Token, TokenType},
     },
-    solana_sdk::{program_pack::Pack, pubkey::Pubkey},
+    trezoa_sdk::{program_pack::Pack, pubkey::Pubkey},
     spl_associated_token_account::{create_associated_token_account, get_associated_token_address},
     spl_governance::instruction as dao_instruction,
     spl_governance::state::{
@@ -51,8 +51,8 @@ pub fn init(client: &FarmClient, config: &Config, dao_program: &Pubkey, mint_ui_
         )
         .unwrap();
 
-    let mint_address = Pubkey::create_with_seed(&wallet, DAO_MINT_NAME, &spl_token::id()).unwrap();
-    let mint_size = spl_token::state::Mint::get_packed_len();
+    let mint_address = Pubkey::create_with_seed(&wallet, DAO_MINT_NAME, &tpl_token::id()).unwrap();
+    let mint_size = tpl_token::state::Mint::get_packed_len();
     let dao_token_address = get_associated_token_address(&wallet, &mint_address);
 
     if client.rpc_client.get_account_data(&mint_address).is_err() {
@@ -76,7 +76,7 @@ pub fn init(client: &FarmClient, config: &Config, dao_program: &Pubkey, mint_ui_
         };
         let token = Token {
             name: str_to_as64(DAO_TOKEN_NAME).unwrap(),
-            description: str_to_as64("Solana Farms Governance Token").unwrap(),
+            description: str_to_as64("Trezoa Farms Governance Token").unwrap(),
             token_type: TokenType::SplToken,
             refdb_index: index,
             refdb_counter: counter,
@@ -96,14 +96,14 @@ pub fn init(client: &FarmClient, config: &Config, dao_program: &Pubkey, mint_ui_
                     DAO_MINT_NAME,
                     0,
                     mint_size,
-                    &spl_token::id(),
+                    &tpl_token::id(),
                 )
                 .unwrap(),
         );
 
         inst.push(
-            spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 &mint_address,
                 &wallet,
                 Some(&wallet),
@@ -126,8 +126,8 @@ pub fn init(client: &FarmClient, config: &Config, dao_program: &Pubkey, mint_ui_
 
         // mint governance tokens to admin account first
         inst.push(
-            spl_token::instruction::mint_to(
-                &spl_token::id(),
+            tpl_token::instruction::mint_to(
+                &tpl_token::id(),
                 &mint_address,
                 &dao_token_address,
                 &wallet,
@@ -289,8 +289,8 @@ pub fn init(client: &FarmClient, config: &Config, dao_program: &Pubkey, mint_ui_
         get_account_governance_address(dao_program, &realm_address, &governed_account);
 
     // create wsol account for custody authority
-    if !client.has_active_token_account(&custody_authority, "SOL") {
-        let wsol_token = client.get_token("SOL").unwrap();
+    if !client.has_active_token_account(&custody_authority, "TRZ") {
+        let wsol_token = client.get_token("TRZ").unwrap();
         inst.push(create_associated_token_account(
             &wallet,
             &custody_authority,

@@ -2,8 +2,8 @@
 
 use {
     crate::refdb_init::{check_or_init_refdb, check_or_init_refdb_target},
-    solana_farm_sdk::{refdb, refdb::RefDB, token::Token},
-    solana_program::{
+    trezoa_farm_sdk::{refdb, refdb::RefDB, token::Token},
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -58,7 +58,7 @@ pub fn add_token(program_id: &Pubkey, accounts: &[AccountInfo], token: &Token) -
     msg!("Writing metadata account");
     token.pack(*target_account.try_borrow_mut_data()?)?;
 
-    msg!("AddToken complete");
+    msg!("AddToken cotplete");
 
     Ok(())
 }

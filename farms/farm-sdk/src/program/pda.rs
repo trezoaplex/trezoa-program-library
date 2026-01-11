@@ -6,7 +6,7 @@ use {
         refdb,
         string::ArrayString64,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, program, program_error::ProgramError,
         program_pack::Pack, pubkey::Pubkey, rent::Rent, system_instruction, sysvar, sysvar::Sysvar,
     },
@@ -69,15 +69,15 @@ pub fn init_token_account<'a, 'b>(
     init_system_account(
         funding_account,
         target_account,
-        &spl_token::id(),
+        &tpl_token::id(),
         base_address,
         seeds,
-        spl_token::state::Account::get_packed_len(),
+        tpl_token::state::Account::get_packed_len(),
     )?;
 
     program::invoke(
-        &spl_token::instruction::initialize_account(
-            &spl_token::id(),
+        &tpl_token::instruction::initialize_account(
+            &tpl_token::id(),
             target_account.key,
             mint_account.key,
             owner_account.key,
@@ -131,8 +131,8 @@ pub fn close_token_account<'a, 'b>(
     let (_, bump) = Pubkey::find_program_address(seeds, base_address);
 
     program::invoke_signed(
-        &spl_token::instruction::close_account(
-            &spl_token::id(),
+        &tpl_token::instruction::close_account(
+            &tpl_token::id(),
             target_account.key,
             receiving_account.key,
             authority_account.key,
@@ -159,8 +159,8 @@ pub fn transfer_tokens_with_seeds<'a, 'b>(
         return Err(ProgramError::InvalidArgument);
     }
     program::invoke_signed(
-        &spl_token::instruction::transfer(
-            &spl_token::id(),
+        &tpl_token::instruction::transfer(
+            &tpl_token::id(),
             source_account.key,
             destination_account.key,
             authority_account.key,
@@ -241,19 +241,19 @@ pub fn init_mint<'a, 'b>(
         return Ok(());
     }
 
-    let acc_size = spl_token::state::Mint::get_packed_len();
+    let acc_size = tpl_token::state::Mint::get_packed_len();
     init_system_account(
         funding_account,
         mint_account,
-        &spl_token::id(),
+        &tpl_token::id(),
         base_address,
         seeds,
         acc_size,
     )?;
 
     program::invoke(
-        &spl_token::instruction::initialize_mint(
-            &spl_token::id(),
+        &tpl_token::instruction::initialize_mint(
+            &tpl_token::id(),
             mint_account.key,
             owner_account.key,
             Some(owner_account.key),
@@ -274,9 +274,9 @@ pub fn mint_to_with_seeds<'a, 'b>(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    solana_program::program::invoke_signed(
-        &spl_token::instruction::mint_to(
-            &spl_token::id(),
+    trezoa_program::program::invoke_signed(
+        &tpl_token::instruction::mint_to(
+            &tpl_token::id(),
             mint_account.key,
             target_token_account.key,
             mint_authority_account.key,

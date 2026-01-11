@@ -1,7 +1,7 @@
 #![deny(missing_docs)]
 #![cfg_attr(not(test), forbid(unsafe_code))]
 
-//! An ERC20-like Token program for the Solana blockchain
+//! An ERC20-like Token program for the Trezoa blockchain
 
 pub mod error;
 pub mod instruction;
@@ -13,8 +13,8 @@ pub mod state;
 mod entrypoint;
 
 // Export current sdk types for downstream users building with a different sdk version
-pub use solana_program;
-use solana_program::{entrypoint::ProgramResult, program_error::ProgramError, pubkey::Pubkey};
+pub use trezoa_program;
+use trezoa_program::{entrypoint::ProgramResult, program_error::ProgramError, pubkey::Pubkey};
 
 /// Convert the UI representation of a token amount (using the decimals field defined in its mint)
 /// to the raw amount
@@ -76,11 +76,11 @@ pub fn try_ui_amount_into_amount(ui_amount: String, decimals: u8) -> Result<u64,
         .map_err(|_| ProgramError::InvalidArgument)
 }
 
-solana_program::declare_id!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+trezoa_program::declare_id!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 
-/// Checks that the supplied program ID is the correct one for SPL-token
-pub fn check_program_account(spl_token_program_id: &Pubkey) -> ProgramResult {
-    if spl_token_program_id != &id() {
+/// Checks that the supplied program ID is the correct one for TPL-token
+pub fn check_program_account(tpl_token_program_id: &Pubkey) -> ProgramResult {
+    if tpl_token_program_id != &id() {
         return Err(ProgramError::IncorrectProgramId);
     }
     Ok(())

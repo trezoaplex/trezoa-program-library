@@ -2,13 +2,13 @@
 #![cfg(feature = "test-bpf")]
 
 use {
-    solana_program::{
+    trezoa_program::{
         feature::{self, Feature},
         program_option::COption,
         system_program,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::Transaction,
     },
@@ -61,7 +61,7 @@ async fn test_basic() {
 
     // Confirm mint account state
     let mint = banks_client
-        .get_packed_account_data::<spl_token::state::Mint>(mint_address)
+        .get_packed_account_data::<tpl_token::state::Mint>(mint_address)
         .await
         .unwrap();
     assert_eq!(mint.supply, 42);
@@ -71,7 +71,7 @@ async fn test_basic() {
 
     // Confirm distributor token account state
     let distributor_token = banks_client
-        .get_packed_account_data::<spl_token::state::Account>(distributor_token_address)
+        .get_packed_account_data::<tpl_token::state::Account>(distributor_token_address)
         .await
         .unwrap();
     assert_eq!(distributor_token.amount, 42);
@@ -81,7 +81,7 @@ async fn test_basic() {
 
     // Confirm acceptance token account state
     let acceptance_token = banks_client
-        .get_packed_account_data::<spl_token::state::Account>(acceptance_token_address)
+        .get_packed_account_data::<tpl_token::state::Account>(acceptance_token_address)
         .await
         .unwrap();
     assert_eq!(acceptance_token.amount, 0);
@@ -115,8 +115,8 @@ async fn test_basic() {
 
     // Transfer tokens to the acceptance account
     let mut transaction = Transaction::new_with_payer(
-        &[spl_token::instruction::transfer(
-            &spl_token::id(),
+        &[tpl_token::instruction::transfer(
+            &tpl_token::id(),
             &distributor_token_address,
             &acceptance_token_address,
             &feature_proposal.pubkey(),

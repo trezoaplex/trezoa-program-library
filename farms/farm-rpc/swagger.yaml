@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
-  title: Solana Farms RPC Service
-  description: RPC service for interaction with pools, farms and vaults built on Solana
+  title: Trezoa Farms RPC Service
+  description: RPC service for interaction with pools, farms and vaults built on Trezoa
   version: "0.1"
 servers:
   - url: "http://127.0.0.1:9090"
@@ -408,7 +408,7 @@ paths:
           description: Json object or error string
   /api/v1/account_balance:
     get:
-      description: Returns native SOL balance
+      description: Returns native TRZ balance
       parameters:
         - name: wallet_address
           in: query
@@ -543,7 +543,7 @@ paths:
           description: Json object or error string
   /api/v1/new_instruction_transfer:
     get:
-      description: Creates the native SOL transfer instruction
+      description: Creates the native TRZ transfer instruction
       parameters:
         - name: wallet_address
           in: query
@@ -912,7 +912,7 @@ paths:
           description: Json object or error string
   /api/v1/transfer:
     post:
-      description: Transfers native SOL from the wallet to the destination
+      description: Transfers native TRZ from the wallet to the destination
       parameters:
         - name: wallet_keypair
           in: query
@@ -931,7 +931,7 @@ paths:
           description: Json object or error string
   /api/v1/transfer_sol_to_wsol:
     post:
-      description: Transfers native SOL from the wallet to the associated Wrapped SOL account.
+      description: Transfers native TRZ from the wallet to the associated Wrapped TRZ account.
       parameters:
         - name: wallet_keypair
           in: query
@@ -969,7 +969,7 @@ paths:
           description: Json object or error string
   /api/v1/sync_token_balance:
     post:
-      description: Updates token balance of the account, usefull after transfer SOL to WSOL account
+      description: Updates token balance of the account, usefull after transfer TRZ to WSOL account
       parameters:
         - name: wallet_keypair
           in: query

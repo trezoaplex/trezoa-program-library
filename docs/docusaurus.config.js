@@ -1,22 +1,22 @@
 module.exports = {
-  title: "Solana Program Library Docs",
+  title: "Trezoa Program Library Docs",
   tagline:
-    "Solana is an open source project implementing a new, high-performance, permissionless blockchain.",
-  url: "https://spl.solana.com",
+    "Trezoa is an open source project itplementing a new, high-performance, permissionless blockchain.",
+  url: "https://spl.trezoa.com",
   baseUrl: "/",
   favicon: "img/favicon.ico",
-  organizationName: "solana-labs", // Usually your GitHub org/user name.
-  projectName: "solana-program-library", // Usually your repo name.
+  organizationName: "trezoa-labs", // Usually your GitHub org/user name.
+  projectName: "trezoa-program-library", // Usually your repo name.
   themeConfig: {
     navbar: {
       logo: {
-        alt: "Solana Logo",
+        alt: "Trezoa Logo",
         src: "img/logo-horizontal.svg",
         srcDark: "img/logo-horizontal-dark.svg",
       },
       items: [
         {
-          href: "https://docs.solana.com/",
+          href: "https://docs.trezoa.com/",
           label: "Docs »",
           position: "left",
         },
@@ -27,7 +27,7 @@ module.exports = {
         },
 
         {
-          href: "https://github.com/solana-labs/solana-program-library",
+          href: "https://github.com/trezoa-labs/trezoa-program-library",
           label: "GitHub",
           position: "right",
         },
@@ -45,11 +45,11 @@ module.exports = {
             },
             {
               label: "Twitter",
-              href: "https://twitter.com/solana",
+              href: "https://twitter.com/trezoa",
             },
             {
               label: "Forums",
-              href: "https://forums.solana.com",
+              href: "https://forums.trezoa.com",
             },
           ],
         },
@@ -58,12 +58,12 @@ module.exports = {
           items: [
             {
               label: "GitHub",
-              href: "https://github.com/solana-labs/solana-program-library",
+              href: "https://github.com/trezoa-labs/trezoa-program-library",
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Solana Foundation`,
+      copyright: `Copyright © ${new Date().getFullYear()} Trezoa Foundation`,
     },
   },
   plugins: [require.resolve('docusaurus-lunr-search')],

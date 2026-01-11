@@ -31,16 +31,16 @@ fn rerun_if_changed(directory: &Path) {
 
 fn main() {
     let cwd = env::current_dir().expect("Unable to get current working directory");
-    let spl_token_2022_dir = cwd
+    let tpl_token_2022_dir = cwd
         .parent()
         .expect("Unable to get parent directory of current working dir")
         .join("program-2022");
-    rerun_if_changed(&spl_token_2022_dir);
+    rerun_if_changed(&tpl_token_2022_dir);
     println!("cargo:rerun-if-changed=build.rs");
 
-    let spl_token_2022_toml = spl_token_2022_dir.join("Cargo.toml");
-    let spl_token_2022_toml = format!("{}", spl_token_2022_toml.display());
-    let args = vec!["build-bpf", "--manifest-path", &spl_token_2022_toml];
+    let tpl_token_2022_toml = tpl_token_2022_dir.join("Cargo.toml");
+    let tpl_token_2022_toml = format!("{}", tpl_token_2022_toml.display());
+    let args = vec!["build-bpf", "--manifest-path", &tpl_token_2022_toml];
     let output = Command::new("cargo")
         .args(&args)
         .output()
@@ -53,11 +53,11 @@ fn main() {
     }
 
     // Set the temporary `twoxtx` cfg if `../twoxtx-setup.sh` was run
-    let twoxtx_solana_dir = cwd
+    let twoxtx_trezoa_dir = cwd
         .parent()
         .expect("Unable to get parent directory of current working dir")
-        .join("twoxtx-solana");
-    if twoxtx_solana_dir.exists() {
+        .join("twoxtx-trezoa");
+    if twoxtx_trezoa_dir.exists() {
         println!("cargo:rustc-cfg=twoxtx");
     }
 }

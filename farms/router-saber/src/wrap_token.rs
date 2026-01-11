@@ -1,8 +1,8 @@
 //! Wrap token to a Saber decimal token instruction
 
 use {
-    solana_farm_sdk::program::{account, protocol::saber},
-    solana_program::{
+    trezoa_farm_sdk::program::{account, protocol::saber},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
@@ -17,7 +17,7 @@ pub fn wrap_token(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         user_account,
         user_underlying_token_account,
         underlying_token_mint,
-        _spl_token_id,
+        _tpl_token_id,
         decimal_wrapper_program,
         user_wrapped_token_account,
         wrapped_token_mint,
@@ -58,6 +58,6 @@ pub fn wrap_token(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::WrapToken complete");
+    msg!("AmmInstruction::WrapToken cotplete");
     Ok(())
 }

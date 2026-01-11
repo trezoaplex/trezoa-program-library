@@ -1,15 +1,15 @@
-//! Solana Farm Client Orca Farms accounts builder
+//! Trezoa Farm Client Orca Farms accounts builder
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::farm::FarmRoute,
-    solana_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
+    trezoa_farm_sdk::farm::FarmRoute,
+    trezoa_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey},
     std::vec::Vec,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns instruction accounts for tokens staking in an Orca farm
     pub fn get_stake_accounts_orca(
         &self,
@@ -67,7 +67,7 @@ impl FarmClient {
             accounts.push(AccountMeta::new_readonly(farm.farm_program_id, false));
             accounts.push(AccountMeta::new(base_token_vault, false));
             accounts.push(AccountMeta::new(reward_token_vault, false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(farm_id, false));
             accounts.push(AccountMeta::new_readonly(farm_authority, false));
         }
@@ -132,7 +132,7 @@ impl FarmClient {
             accounts.push(AccountMeta::new_readonly(farm.farm_program_id, false));
             accounts.push(AccountMeta::new(base_token_vault, false));
             accounts.push(AccountMeta::new(reward_token_vault, false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(farm_id, false));
             accounts.push(AccountMeta::new_readonly(farm_authority, false));
         }
@@ -179,7 +179,7 @@ impl FarmClient {
             accounts.push(AccountMeta::new_readonly(farm.farm_program_id, false));
             accounts.push(AccountMeta::new(base_token_vault, false));
             accounts.push(AccountMeta::new(reward_token_vault, false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(farm_id, false));
             accounts.push(AccountMeta::new_readonly(farm_authority, false));
         }

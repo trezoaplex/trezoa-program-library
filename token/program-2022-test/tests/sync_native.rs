@@ -3,16 +3,16 @@
 mod program_test;
 use {
     program_test::{TestContext, TokenContext},
-    solana_program_test::{
+    trezoa_program_test::{
         tokio::{self, sync::Mutex},
         ProgramTestContext,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         pubkey::Pubkey, signature::Signer, signer::keypair::Keypair, system_instruction,
         transaction::Transaction,
     },
-    spl_token_2022::extension::ExtensionType,
-    spl_token_client::{client::ProgramBanksClientProcessTransaction, token::Token},
+    tpl_token_2022::extension::ExtensionType,
+    tpl_token_client::{client::ProgramBanksClientProcessTransaction, token::Token},
     std::sync::Arc,
 };
 

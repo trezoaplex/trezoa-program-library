@@ -1,6 +1,6 @@
 use {
     crate::{check_program_account, error::TokenError, instruction::TokenInstruction},
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         program_error::ProgramError,
         program_option::COption,
@@ -141,7 +141,7 @@ pub enum TransferFeeInstruction {
         maximum_fee: u64,
     },
 }
-impl TransferFeeInstruction {
+itpl TransferFeeInstruction {
     /// Unpacks a byte buffer into a TransferFeeInstruction
     pub fn unpack(input: &[u8]) -> Result<(Self, &[u8]), ProgramError> {
         use TokenError::InvalidInstruction;

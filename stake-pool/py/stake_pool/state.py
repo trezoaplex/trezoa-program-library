@@ -1,12 +1,12 @@
-"""SPL Stake Pool State."""
+"""TPL Stake Pool State."""
 
 from enum import IntEnum
 from typing import List, NamedTuple, Optional
 from construct import Container, Struct, Switch, Int8ul, Int32ul, Int64ul, Pass  # type: ignore
 
-from solana.publickey import PublicKey
-from solana.utils.helpers import decode_byte_string
-from solana._layouts.shared import PUBLIC_KEY_LAYOUT
+from trezoa.publickey import PublicKey
+from trezoa.utils.helpers import decode_byte_string
+from trezoa._layouts.shared import PUBLIC_KEY_LAYOUT
 from stake.state import Lockup, LOCKUP_LAYOUT
 
 

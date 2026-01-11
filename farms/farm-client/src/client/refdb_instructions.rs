@@ -1,8 +1,8 @@
-//! Solana Farm Client RefDB Instructions
+//! Trezoa Farm Client RefDB Instructions
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         farm::Farm,
         id::{main_router, ProgramIDType},
         instruction::{main_router::MainInstruction, refdb::RefDbInstruction},
@@ -13,7 +13,7 @@ use {
         token::Token,
         vault::Vault,
     },
-    solana_sdk::{
+    trezoa_sdk::{
         instruction::{AccountMeta, Instruction},
         pubkey::Pubkey,
         system_program,
@@ -23,7 +23,7 @@ use {
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Creates a new instruction for writing the record into on-chain RefDB
     fn new_instruction_refdb_write(
         &self,

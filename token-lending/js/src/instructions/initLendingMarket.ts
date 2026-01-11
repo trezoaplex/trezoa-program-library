@@ -1,8 +1,8 @@
-import { TOKEN_PROGRAM_ID } from '@solana/spl-token';
-import { PublicKey, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@solana/web3.js';
-import { blob, struct, u8 } from '@solana/buffer-layout';
+import { TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
+import { PublicKey, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@trezoa/web3.js';
+import { blob, struct, u8 } from '@trezoa/buffer-layout';
 import { LENDING_PROGRAM_ID, ORACLE_PROGRAM_ID } from '../constants';
-import { publicKey } from '@solana/buffer-layout-utils';
+import { publicKey } from '@trezoa/buffer-layout-utils';
 import { LendingInstruction } from './instruction';
 
 interface Data {

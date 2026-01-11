@@ -1,11 +1,11 @@
-import { Keypair } from '@solana/web3.js';
+import { Keypair } from '@trezoa/web3.js';
 import chai, { expect } from 'chai';
 import chaiAsPromised from 'chai-as-promised';
 import { createInitializeMintCloseAuthorityInstruction, TOKEN_2022_PROGRAM_ID } from '../../src';
 
 chai.use(chaiAsPromised);
 
-describe('spl-token-2022 instructions', () => {
+describe('tpl-token-2022 instructions', () => {
     it('InitializeMintCloseAuthority', () => {
         const ix = createInitializeMintCloseAuthorityInstruction(
             Keypair.generate().publicKey,

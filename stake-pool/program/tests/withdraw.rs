@@ -6,15 +6,15 @@ use {
     bincode::deserialize,
     borsh::BorshSerialize,
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         borsh::try_from_slice_unchecked,
         hash::Hash,
         instruction::{AccountMeta, Instruction, InstructionError},
         pubkey::Pubkey,
         stake, sysvar,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::{Transaction, TransactionError},
         transport::TransportError,
@@ -23,7 +23,7 @@ use {
         error::StakePoolError, id, instruction, minimum_stake_lamports, state,
         MINIMUM_ACTIVE_STAKE, MINIMUM_RESERVE_LAMPORTS,
     },
-    spl_token::error::TokenError,
+    tpl_token::error::TokenError,
 };
 
 async fn setup() -> (
@@ -49,7 +49,7 @@ async fn setup() -> (
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -57,7 +57,7 @@ async fn setup() -> (
     )
     .await;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -181,7 +181,7 @@ async fn _success(test_type: SuccessTestType) {
     .unwrap();
 
     if let SuccessTestType::UninitializedManagerFee = test_type {
-        transfer_spl_tokens(
+        transfer_tpl_tokens(
             &mut banks_client,
             &payer,
             &recent_blockhash,
@@ -349,7 +349,7 @@ async fn fail_with_wrong_stake_program() {
         AccountMeta::new(stake_pool_accounts.pool_fee_account.pubkey(), false),
         AccountMeta::new(stake_pool_accounts.pool_mint.pubkey(), false),
         AccountMeta::new_readonly(sysvar::clock::id(), false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
         AccountMeta::new_readonly(wrong_stake_program, false),
     ];
     let instruction = Instruction {
@@ -654,7 +654,7 @@ async fn fail_without_token_approval() {
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -662,7 +662,7 @@ async fn fail_without_token_approval() {
     )
     .await;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -730,7 +730,7 @@ async fn fail_with_low_delegation() {
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -738,7 +738,7 @@ async fn fail_with_low_delegation() {
     )
     .await;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -818,7 +818,7 @@ async fn fail_overdraw_validator() {
         tokens_to_burn,
     ) = setup().await;
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -866,7 +866,7 @@ async fn success_with_reserve() {
         .await
         .unwrap();
 
-    let validator_stake = simple_add_validator_to_pool(
+    let validator_stake = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -878,7 +878,7 @@ async fn success_with_reserve() {
     let stake_rent = rent.minimum_balance(std::mem::size_of::<stake::state::StakeState>());
     let deposit_lamports = (MINIMUM_ACTIVE_STAKE + stake_rent) * 2;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1125,7 +1125,7 @@ async fn fail_with_wrong_preferred_withdraw() {
         tokens_to_burn,
     ) = setup().await;
 
-    let preferred_validator = simple_add_validator_to_pool(
+    let preferred_validator = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -1161,7 +1161,7 @@ async fn fail_with_wrong_preferred_withdraw() {
     assert!(error.is_none());
 
     // deposit into preferred, then fail
-    let _preferred_deposit = simple_deposit_stake(
+    let _preferred_deposit = sitple_deposit_stake(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -1224,7 +1224,7 @@ async fn fail_withdraw_from_transient() {
         .unwrap();
 
     // add a preferred withdraw validator, keep it empty, to be sure that this works
-    let preferred_validator = simple_add_validator_to_pool(
+    let preferred_validator = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1242,7 +1242,7 @@ async fn fail_withdraw_from_transient() {
         )
         .await;
 
-    let validator_stake = simple_add_validator_to_pool(
+    let validator_stake = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1254,7 +1254,7 @@ async fn fail_withdraw_from_transient() {
     let stake_rent = rent.minimum_balance(std::mem::size_of::<stake::state::StakeState>());
     let deposit_lamports = (MINIMUM_ACTIVE_STAKE + stake_rent) * 2;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1343,7 +1343,7 @@ async fn success_withdraw_from_transient() {
         .unwrap();
 
     // add a preferred withdraw validator, keep it empty, to be sure that this works
-    let preferred_validator = simple_add_validator_to_pool(
+    let preferred_validator = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1361,7 +1361,7 @@ async fn success_withdraw_from_transient() {
         )
         .await;
 
-    let validator_stake = simple_add_validator_to_pool(
+    let validator_stake = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1375,7 +1375,7 @@ async fn success_withdraw_from_transient() {
     // compensate for the fee and the minimum balance in the transient stake account
     let deposit_lamports = (MINIMUM_ACTIVE_STAKE + stake_rent) * 3;
 
-    let deposit_info = simple_deposit_stake(
+    let deposit_info = sitple_deposit_stake(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -1456,7 +1456,7 @@ async fn success_withdraw_all_fee_tokens() {
     ) = setup().await;
 
     // move tokens to fee account
-    transfer_spl_tokens(
+    transfer_tpl_tokens(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -1525,7 +1525,7 @@ async fn success_empty_out_stake_with_fee() {
     ) = setup().await;
 
     // add another validator and deposit into it
-    let other_validator_stake_account = simple_add_validator_to_pool(
+    let other_validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -1533,7 +1533,7 @@ async fn success_empty_out_stake_with_fee() {
     )
     .await;
 
-    let other_deposit_info = simple_deposit_stake(
+    let other_deposit_info = sitple_deposit_stake(
         &mut banks_client,
         &payer,
         &recent_blockhash,
@@ -1545,7 +1545,7 @@ async fn success_empty_out_stake_with_fee() {
     .unwrap();
 
     // move tokens to new account
-    transfer_spl_tokens(
+    transfer_tpl_tokens(
         &mut banks_client,
         &payer,
         &recent_blockhash,

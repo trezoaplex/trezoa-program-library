@@ -15,7 +15,7 @@ use {
         error::SwapError,
     },
     arrayref::{array_mut_ref, array_ref},
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError,
         program_pack::{IsInitialized, Pack, Sealed},
     },
@@ -30,7 +30,7 @@ pub struct OffsetCurve {
     pub token_b_offset: u64,
 }
 
-impl CurveCalculator for OffsetCurve {
+itpl CurveCalculator for OffsetCurve {
     /// Constant product swap ensures token a * (token b + offset) = constant
     /// This is guaranteed to work for all values such that:
     ///  - 1 <= source_amount <= u64::MAX
@@ -132,7 +132,7 @@ impl CurveCalculator for OffsetCurve {
     }
 
     /// Offset curves can cause arbitrage opportunities if outside users are
-    /// allowed to deposit.  For example, in the offset curve, if there's swap
+    /// allowed to deposit.  For exatple, in the offset curve, if there's swap
     /// with 1 million of token A against an offset of 2 million token B,
     /// someone else can deposit 1 million A and 2 million B for LP tokens.
     /// The pool creator can then use their LP tokens to steal the 2 million B,
@@ -140,7 +140,7 @@ impl CurveCalculator for OffsetCurve {
         false
     }
 
-    /// The normalized value of the offset curve simply needs to add the offset to
+    /// The normalized value of the offset curve sitply needs to add the offset to
     /// the token B side before calculating
     fn normalized_value(
         &self,
@@ -156,13 +156,13 @@ impl CurveCalculator for OffsetCurve {
 }
 
 /// IsInitialized is required to use `Pack::pack` and `Pack::unpack`
-impl IsInitialized for OffsetCurve {
+itpl IsInitialized for OffsetCurve {
     fn is_initialized(&self) -> bool {
         true
     }
 }
-impl Sealed for OffsetCurve {}
-impl Pack for OffsetCurve {
+itpl Sealed for OffsetCurve {}
+itpl Pack for OffsetCurve {
     const LEN: usize = 8;
     fn pack_into_slice(&self, output: &mut [u8]) {
         (self as &dyn DynPack).pack_into_slice(output);
@@ -176,7 +176,7 @@ impl Pack for OffsetCurve {
     }
 }
 
-impl DynPack for OffsetCurve {
+itpl DynPack for OffsetCurve {
     fn pack_into_slice(&self, output: &mut [u8]) {
         let token_b_offset = array_mut_ref![output, 0, 8];
         *token_b_offset = self.token_b_offset.to_le_bytes();

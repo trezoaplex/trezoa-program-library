@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use solana_program::{
+use trezoa_program::{
     bpf_loader_upgradeable::{self, UpgradeableLoaderState},
     clock::{Slot, UnixTimestamp},
     instruction::{AccountMeta, Instruction},
@@ -10,9 +10,9 @@ use solana_program::{
     system_instruction,
 };
 
-use solana_program_test::*;
+use trezoa_program_test::*;
 
-use solana_sdk::signature::{Keypair, Signer};
+use trezoa_sdk::signature::{Keypair, Signer};
 
 use spl_governance::{
     instruction::{
@@ -101,10 +101,10 @@ pub struct GovernanceProgramTest {
     pub max_voter_weight_addin_id: Option<Pubkey>,
 }
 
-impl GovernanceProgramTest {
+itpl GovernanceProgramTest {
     #[allow(dead_code)]
     pub async fn start_new() -> Self {
-        Self::start_impl(false, false).await
+        Self::start_itpl(false, false).await
     }
 
     #[allow(dead_code)]
@@ -133,11 +133,11 @@ impl GovernanceProgramTest {
         //       And we can't use build.rs script because cargo build-bpf hangs when executed from the script
         ensure_addin_mock_is_built();
 
-        Self::start_impl(use_voter_weight_addin, use_max_voter_weight_addin).await
+        Self::start_itpl(use_voter_weight_addin, use_max_voter_weight_addin).await
     }
 
     #[allow(dead_code)]
-    async fn start_impl(use_voter_weight_addin: bool, use_max_voter_weight_addin: bool) -> Self {
+    async fn start_itpl(use_voter_weight_addin: bool, use_max_voter_weight_addin: bool) -> Self {
         let mut program_test = ProgramTest::default();
 
         let program_id = Pubkey::from_str("Governance111111111111111111111111111111111").unwrap();
@@ -917,7 +917,7 @@ impl GovernanceProgramTest {
     }
 
     #[allow(dead_code)]
-    pub async fn set_realm_authority_impl(
+    pub async fn set_realm_authority_itpl(
         &mut self,
         realm_cookie: &RealmCookie,
         new_realm_authority: Option<&Pubkey>,
@@ -1140,19 +1140,19 @@ impl GovernanceProgramTest {
     pub async fn with_governed_mint(&mut self) -> GovernedMintCookie {
         let mint_authority = Keypair::new();
 
-        self.with_governed_mint_impl(&mint_authority, None).await
+        self.with_governed_mint_itpl(&mint_authority, None).await
     }
 
     #[allow(dead_code)]
     pub async fn with_freezable_governed_mint(&mut self) -> GovernedMintCookie {
         let mint_authority = Keypair::new();
 
-        self.with_governed_mint_impl(&mint_authority, Some(&mint_authority.pubkey()))
+        self.with_governed_mint_itpl(&mint_authority, Some(&mint_authority.pubkey()))
             .await
     }
 
     #[allow(dead_code)]
-    pub async fn with_governed_mint_impl(
+    pub async fn with_governed_mint_itpl(
         &mut self,
         mint_authority: &Keypair,
         freeze_authority: Option<&Pubkey>,
@@ -1252,7 +1252,7 @@ impl GovernanceProgramTest {
                 None
             };
 
-        self.with_governance_impl(
+        self.with_governance_itpl(
             realm_cookie,
             governed_account_cookie,
             Some(&token_owner_record_cookie.address),
@@ -1265,7 +1265,7 @@ impl GovernanceProgramTest {
     }
 
     #[allow(dead_code)]
-    pub async fn with_governance_impl(
+    pub async fn with_governance_itpl(
         &mut self,
         realm_cookie: &RealmCookie,
         governed_account_cookie: &GovernedAccountCookie,
@@ -1329,8 +1329,8 @@ impl GovernanceProgramTest {
 
         let program_data_address = get_program_data_address(&program_keypair.pubkey());
 
-        // Load solana_bpf_rust_upgradeable program taken from solana test programs
-        let path_buf = find_file("solana_bpf_rust_upgradeable.so").unwrap();
+        // Load trezoa_bpf_rust_upgradeable program taken from trezoa test programs
+        let path_buf = find_file("trezoa_bpf_rust_upgradeable.so").unwrap();
         let program_data = read_file(path_buf);
 
         let program_buffer_rent = self
@@ -1710,7 +1710,7 @@ impl GovernanceProgramTest {
         use_deny_option: bool,
         vote_type: VoteType,
     ) -> Result<ProposalCookie, ProgramError> {
-        self.with_proposal_using_instruction_impl(
+        self.with_proposal_using_instruction_itpl(
             token_owner_record_cookie,
             governance_cookie,
             options,
@@ -1750,7 +1750,7 @@ impl GovernanceProgramTest {
     ) -> Result<ProposalCookie, ProgramError> {
         let options = vec!["Yes".to_string()];
 
-        self.with_proposal_using_instruction_impl(
+        self.with_proposal_using_instruction_itpl(
             token_owner_record_cookie,
             governance_cookie,
             options,
@@ -1762,7 +1762,7 @@ impl GovernanceProgramTest {
     }
 
     #[allow(dead_code)]
-    pub async fn with_proposal_using_instruction_impl<F: Fn(&mut Instruction)>(
+    pub async fn with_proposal_using_instruction_itpl<F: Fn(&mut Instruction)>(
         &mut self,
         token_owner_record_cookie: &TokenOwnerRecordCookie,
         governance_cookie: &mut GovernanceCookie,
@@ -1844,7 +1844,7 @@ impl GovernanceProgramTest {
 
             voting_at: None,
             voting_at_slot: None,
-            voting_completed_at: None,
+            voting_cotpleted_at: None,
             executing_at: None,
             closed_at: None,
 
@@ -2269,8 +2269,8 @@ impl GovernanceProgramTest {
             )
             .await;
 
-        let mut instruction = spl_token::instruction::mint_to(
-            &spl_token::id(),
+        let mut instruction = tpl_token::instruction::mint_to(
+            &tpl_token::id(),
             &governed_mint_cookie.address,
             &token_account_keypair.pubkey(),
             &proposal_cookie.account.governance,
@@ -2307,8 +2307,8 @@ impl GovernanceProgramTest {
             )
             .await;
 
-        let mut instruction = spl_token::instruction::transfer(
-            &spl_token::id(),
+        let mut instruction = tpl_token::instruction::transfer(
+            &tpl_token::id(),
             &governed_token_cookie.address,
             &token_account_keypair.pubkey(),
             &proposal_cookie.account.governance,
@@ -2364,8 +2364,8 @@ impl GovernanceProgramTest {
         let program_buffer_keypair = Keypair::new();
         let buffer_authority_keypair = Keypair::new();
 
-        // Load solana_bpf_rust_upgraded program taken from solana test programs
-        let path_buf = find_file("solana_bpf_rust_upgraded.so").unwrap();
+        // Load trezoa_bpf_rust_upgraded program taken from trezoa test programs
+        let path_buf = find_file("trezoa_bpf_rust_upgraded.so").unwrap();
         let program_data = read_file(path_buf);
 
         let program_buffer_rent = self
@@ -2733,12 +2733,12 @@ impl GovernanceProgramTest {
     }
 
     #[allow(dead_code)]
-    pub async fn get_token_account(&mut self, address: &Pubkey) -> spl_token::state::Account {
+    pub async fn get_token_account(&mut self, address: &Pubkey) -> tpl_token::state::Account {
         self.get_packed_account(address).await
     }
 
     #[allow(dead_code)]
-    pub async fn get_mint_account(&mut self, address: &Pubkey) -> spl_token::state::Mint {
+    pub async fn get_mint_account(&mut self, address: &Pubkey) -> tpl_token::state::Mint {
         self.get_packed_account(address).await
     }
 
@@ -2749,12 +2749,12 @@ impl GovernanceProgramTest {
         &mut self,
         token_owner_record_cookie: &mut TokenOwnerRecordCookie,
     ) -> Result<VoterWeightRecordCookie, ProgramError> {
-        self.with_voter_weight_addin_record_impl(token_owner_record_cookie, 120, None, None, None)
+        self.with_voter_weight_addin_record_itpl(token_owner_record_cookie, 120, None, None, None)
             .await
     }
 
     #[allow(dead_code)]
-    pub async fn with_voter_weight_addin_record_impl(
+    pub async fn with_voter_weight_addin_record_itpl(
         &mut self,
         token_owner_record_cookie: &mut TokenOwnerRecordCookie,
         voter_weight: u64,
@@ -2809,12 +2809,12 @@ impl GovernanceProgramTest {
         &mut self,
         token_owner_record_cookie: &mut TokenOwnerRecordCookie,
     ) -> Result<MaxVoterWeightRecordCookie, ProgramError> {
-        self.with_max_voter_weight_addin_record_impl(token_owner_record_cookie, 200, None)
+        self.with_max_voter_weight_addin_record_itpl(token_owner_record_cookie, 200, None)
             .await
     }
 
     #[allow(dead_code)]
-    pub async fn with_max_voter_weight_addin_record_impl(
+    pub async fn with_max_voter_weight_addin_record_itpl(
         &mut self,
         token_owner_record_cookie: &mut TokenOwnerRecordCookie,
         max_voter_weight: u64,

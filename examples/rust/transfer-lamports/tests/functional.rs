@@ -1,11 +1,11 @@
 use {
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         pubkey::Pubkey,
     },
-    solana_program_test::*,
-    solana_sdk::{account::Account, signature::Signer, transaction::Transaction},
-    spl_example_transfer_lamports::processor::process_instruction,
+    trezoa_program_test::*,
+    trezoa_sdk::{account::Account, signature::Signer, transaction::Transaction},
+    spl_exatple_transfer_lamports::processor::process_instruction,
     std::str::FromStr,
 };
 
@@ -15,7 +15,7 @@ async fn test_lamport_transfer() {
     let source_pubkey = Pubkey::new_unique();
     let destination_pubkey = Pubkey::new_unique();
     let mut program_test = ProgramTest::new(
-        "spl_example_transfer_lamports",
+        "spl_exatple_transfer_lamports",
         program_id,
         processor!(process_instruction),
     );

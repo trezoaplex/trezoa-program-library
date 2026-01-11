@@ -1,12 +1,12 @@
 import assert from 'assert';
 import BN from 'bn.js';
 import {Buffer} from 'buffer';
-import * as BufferLayout from '@solana/buffer-layout';
+import * as BufferLayout from '@trezoa/buffer-layout';
 import type {
   ConfirmOptions,
   Connection,
   TransactionSignature,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import {
   Account,
   PublicKey,
@@ -14,7 +14,7 @@ import {
   Transaction,
   TransactionInstruction,
   sendAndConfirmTransaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 
 import * as Layout from './layout';
 import {loadAccount} from './util/account';

@@ -2,11 +2,11 @@
 
 use {
     crate::{clock::check_min_crank_interval, vault_info::VaultInfo},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         program::{account, protocol::saber},
         vault::{Vault, VaultStrategy},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
     },
 };
@@ -19,7 +19,7 @@ pub fn crank5(vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
         _vault_metadata,
         vault_info_account,
         vault_authority,
-        spl_token_program,
+        tpl_token_program,
         lp_token_custody,
         farm_program,
         vault_stake_info,
@@ -77,7 +77,7 @@ pub fn crank5(vault: &Vault, accounts: &[AccountInfo]) -> ProgramResult {
                 vault_authority.clone(),
                 lp_token_custody.clone(),
                 farm_program.clone(),
-                spl_token_program.clone(),
+                tpl_token_program.clone(),
                 vault_stake_info.clone(),
                 vault_miner_account.clone(),
                 quarry.clone(),

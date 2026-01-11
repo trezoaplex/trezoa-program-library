@@ -1,12 +1,12 @@
-//! Orca router implementation.
+//! Orca router itplementation.
 
 use {
     crate::{
         add_liquidity::add_liquidity, harvest::harvest, remove_liquidity::remove_liquidity,
         stake::stake, swap::swap, unstake::unstake,
     },
-    solana_farm_sdk::{instruction::amm::AmmInstruction, log::sol_log_params_short},
-    solana_program::{
+    trezoa_farm_sdk::{instruction::amm::AmmInstruction, log::sol_log_params_short},
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, log::sol_log_compute_units, msg,
         pubkey::Pubkey,
     },

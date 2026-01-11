@@ -3,7 +3,7 @@
 use {
     crate::{id::zero, pack::check_data_len, program::account},
     arrayref::{array_ref, array_refs},
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         hash::Hasher,
@@ -53,7 +53,7 @@ pub struct Miner {
     pub index: u64,
 }
 
-impl Miner {
+itpl Miner {
     pub const LEN: usize = 145;
 
     pub fn get_size(&self) -> usize {
@@ -233,7 +233,7 @@ fn decimal_wrapper_invoke<'a, 'b>(
         AccountMeta::new_readonly(*owner.key, true),
         AccountMeta::new(*underlying_token_account.key, false),
         AccountMeta::new(*wrapped_token_account.key, false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
     ];
 
     if seeds[0][0].is_empty() {
@@ -308,7 +308,7 @@ pub fn user_init_with_seeds(accounts: &[AccountInfo], seeds: &[&[&[u8]]]) -> Pro
             AccountMeta::new(*funding_account.key, true),
             AccountMeta::new(*lp_token_mint.key, false),
             AccountMeta::new(*miner_vault.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
         ];
 
         let instruction = Instruction {
@@ -328,7 +328,7 @@ pub fn add_liquidity(
     max_token_a_amount: u64,
     max_token_b_amount: u64,
 ) -> ProgramResult {
-    if let [user_account, user_token_a_account, user_token_b_account, user_lp_token_account, pool_program_id, pool_token_a_account, pool_token_b_account, lp_token_mint, _spl_token_id, _clock_id, swap_account, swap_authority] =
+    if let [user_account, user_token_a_account, user_token_b_account, user_lp_token_account, pool_program_id, pool_token_a_account, pool_token_b_account, lp_token_mint, _tpl_token_id, _clock_id, swap_account, swap_authority] =
         accounts
     {
         if &stable_swap_client::id() != pool_program_id.key {
@@ -336,7 +336,7 @@ pub fn add_liquidity(
         }
 
         let instruction = instruction::deposit(
-            &spl_token::id(),
+            &tpl_token::id(),
             swap_account.key,
             swap_authority.key,
             user_account.key,
@@ -363,7 +363,7 @@ pub fn add_liquidity_with_seeds(
     max_token_a_amount: u64,
     max_token_b_amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_token_a_account, pool_token_b_account, lp_token_mint, _spl_token_id, _clock_id, swap_account, swap_authority] =
+    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_token_a_account, pool_token_b_account, lp_token_mint, _tpl_token_id, _clock_id, swap_account, swap_authority] =
         accounts
     {
         if &stable_swap_client::id() != pool_program_id.key {
@@ -371,7 +371,7 @@ pub fn add_liquidity_with_seeds(
         }
 
         let instruction = instruction::deposit(
-            &spl_token::id(),
+            &tpl_token::id(),
             swap_account.key,
             swap_authority.key,
             authority_account.key,
@@ -397,7 +397,7 @@ pub fn remove_liquidity_with_seeds(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_token_a_account, pool_token_b_account, lp_token_mint, _spl_token_id, swap_account, swap_authority, fees_account_a, fees_account_b] =
+    if let [authority_account, token_a_custody_account, token_b_custody_account, lp_token_custody_account, pool_program_id, pool_token_a_account, pool_token_b_account, lp_token_mint, _tpl_token_id, swap_account, swap_authority, fees_account_a, fees_account_b] =
         accounts
     {
         if &stable_swap_client::id() != pool_program_id.key {
@@ -405,7 +405,7 @@ pub fn remove_liquidity_with_seeds(
         }
 
         let instruction = instruction::withdraw(
-            &spl_token::id(),
+            &tpl_token::id(),
             swap_account.key,
             swap_authority.key,
             authority_account.key,
@@ -433,7 +433,7 @@ pub fn stake_with_seeds(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, lp_token_custody_account, farm_program_id, _spl_token_id, miner, miner_vault, quarry, rewarder] =
+    if let [authority_account, lp_token_custody_account, farm_program_id, _tpl_token_id, miner, miner_vault, quarry, rewarder] =
         accounts
     {
         if &quarry_mine::id() != farm_program_id.key {
@@ -452,7 +452,7 @@ pub fn stake_with_seeds(
             AccountMeta::new(*quarry.key, false),
             AccountMeta::new(*miner_vault.key, false),
             AccountMeta::new(*lp_token_custody_account.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*rewarder.key, false),
         ];
 
@@ -469,7 +469,7 @@ pub fn stake_with_seeds(
 }
 
 pub fn claim_rewards_with_seeds(accounts: &[AccountInfo], seeds: &[&[&[u8]]]) -> ProgramResult {
-    if let [authority_account, iou_token_custody_account, farm_program_id, _spl_token_id, _zero_id, miner, rewarder, minter, mint_wrapper, mint_wrapper_program, iou_token_mint, iou_fees_account, quarry] =
+    if let [authority_account, iou_token_custody_account, farm_program_id, _tpl_token_id, _zero_id, miner, rewarder, minter, mint_wrapper, mint_wrapper_program, iou_token_mint, iou_fees_account, quarry] =
         accounts
     {
         if &quarry_mine::id() != farm_program_id.key
@@ -496,7 +496,7 @@ pub fn claim_rewards_with_seeds(accounts: &[AccountInfo], seeds: &[&[&[u8]]]) ->
             AccountMeta::new(*quarry.key, false),
             AccountMeta::new(zero::id(), false),
             AccountMeta::new(zero::id(), false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*rewarder.key, false),
         ];
 
@@ -513,7 +513,7 @@ pub fn claim_rewards_with_seeds(accounts: &[AccountInfo], seeds: &[&[&[u8]]]) ->
 }
 
 pub fn redeem_rewards_with_seeds(accounts: &[AccountInfo], seeds: &[&[&[u8]]]) -> ProgramResult {
-    if let [authority_account, iou_token_custody_account, sbr_token_custody_account, _spl_token_id, redeemer, redeemer_program, sbr_token_mint, iou_token_mint, saber_vault, saber_mint_proxy_program, mint_proxy_authority, mint_proxy_state, minter_info] =
+    if let [authority_account, iou_token_custody_account, sbr_token_custody_account, _tpl_token_id, redeemer, redeemer_program, sbr_token_mint, iou_token_mint, saber_vault, saber_mint_proxy_program, mint_proxy_authority, mint_proxy_state, minter_info] =
         accounts
     {
         // convert IOU to Saber
@@ -527,7 +527,7 @@ pub fn redeem_rewards_with_seeds(accounts: &[AccountInfo], seeds: &[&[&[u8]]]) -
             AccountMeta::new(*iou_token_mint.key, false),
             AccountMeta::new(*sbr_token_mint.key, false),
             AccountMeta::new(*saber_vault.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*authority_account.key, true),
             AccountMeta::new(*iou_token_custody_account.key, false),
             AccountMeta::new(*sbr_token_custody_account.key, false),
@@ -555,7 +555,7 @@ pub fn swap_with_seeds(
     amount_in: u64,
     min_amount_out: u64,
 ) -> ProgramResult {
-    if let [authority_account, token_a_custody_account, token_b_custody_account, pool_program_id, pool_token_a_account, pool_token_b_account, _spl_token_id, _clock_id, swap_account, swap_authority, fees_account] =
+    if let [authority_account, token_a_custody_account, token_b_custody_account, pool_program_id, pool_token_a_account, pool_token_b_account, _tpl_token_id, _clock_id, swap_account, swap_authority, fees_account] =
         accounts
     {
         if &stable_swap_client::id() != pool_program_id.key {
@@ -563,7 +563,7 @@ pub fn swap_with_seeds(
         }
 
         let instruction = instruction::swap(
-            &spl_token::id(),
+            &tpl_token::id(),
             swap_account.key,
             swap_authority.key,
             authority_account.key,
@@ -587,7 +587,7 @@ pub fn unstake_with_seeds(
     seeds: &[&[&[u8]]],
     amount: u64,
 ) -> ProgramResult {
-    if let [authority_account, lp_token_custody_account, farm_program_id, _spl_token_id, miner, miner_vault, quarry, rewarder] =
+    if let [authority_account, lp_token_custody_account, farm_program_id, _tpl_token_id, miner, miner_vault, quarry, rewarder] =
         accounts
     {
         if &quarry_mine::id() != farm_program_id.key {
@@ -606,7 +606,7 @@ pub fn unstake_with_seeds(
             AccountMeta::new(*quarry.key, false),
             AccountMeta::new(*miner_vault.key, false),
             AccountMeta::new(*lp_token_custody_account.key, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new_readonly(*rewarder.key, false),
         ];
 

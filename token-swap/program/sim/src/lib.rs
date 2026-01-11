@@ -22,7 +22,7 @@ pub struct StableSwapModel {
     pub pool_tokens: u128,
 }
 
-impl StableSwapModel {
+itpl StableSwapModel {
     pub fn new(amp_factor: u128, balances: Vec<u128>, n_coins: u8) -> StableSwapModel {
         let mut src_file = File::open(FILE_PATH).unwrap();
         let mut src_content = String::new();
@@ -158,7 +158,7 @@ impl StableSwapModel {
         &self,
         py: Python,
         method_name: &str,
-        args: impl IntoPy<Py<PyTuple>>,
+        args: itpl IntoPy<Py<PyTuple>>,
     ) -> Result<PyObject, PyErr> {
         let sim = PyModule::from_code(py, &self.py_src, FILE_NAME, MODULE_NAME).unwrap();
         let model = sim

@@ -1,7 +1,7 @@
 use {
     crate::client::{ProgramClient, ProgramClientError, SendTransaction},
-    solana_program_test::tokio::time,
-    solana_sdk::{
+    trezoa_program_test::tokio::time,
+    trezoa_sdk::{
         account::Account as BaseAccount,
         epoch_info::EpochInfo,
         hash::Hash,
@@ -15,13 +15,13 @@ use {
     spl_associated_token_account::{
         get_associated_token_address_with_program_id, instruction::create_associated_token_account,
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         extension::{
             confidential_transfer, default_account_state, interest_bearing_mint, memo_transfer,
             transfer_fee, ExtensionType, StateWithExtensionsOwned,
         },
         instruction, native_mint,
-        solana_zk_token_sdk::{
+        trezoa_zk_token_sdk::{
             encryption::{auth_encryption::*, elgamal::*},
             errors::ProofError,
             instruction::transfer_with_fee::FeeParameters,
@@ -60,7 +60,7 @@ pub enum TokenError {
     #[error("not enough funds in account")]
     NotEnoughFunds,
 }
-impl PartialEq for TokenError {
+itpl PartialEq for TokenError {
     fn eq(&self, other: &Self) -> bool {
         match (self, other) {
             // TODO not great, but workable for tests
@@ -97,7 +97,7 @@ pub enum ExtensionInitializationParams {
         rate: i16,
     },
 }
-impl ExtensionInitializationParams {
+itpl ExtensionInitializationParams {
     /// Get the extension type associated with the init params
     pub fn extension(&self) -> ExtensionType {
         match self {
@@ -172,7 +172,7 @@ pub struct Token<T, S> {
     memo: Arc<RwLock<Option<String>>>,
 }
 
-impl<T, S> fmt::Debug for Token<T, S>
+itpl<T, S> fmt::Debug for Token<T, S>
 where
     S: Signer,
 {
@@ -185,7 +185,7 @@ where
     }
 }
 
-impl<T, S> Token<T, S>
+itpl<T, S> Token<T, S>
 where
     T: SendTransaction,
     S: Signer,
@@ -1106,7 +1106,7 @@ where
         .await
     }
 
-    /// Deposit SPL Tokens into the pending balance of a confidential token account
+    /// Deposit TPL Tokens into the pending balance of a confidential token account
     pub async fn confidential_transfer_deposit<S2: Signer>(
         &self,
         source_token_account: &Pubkey,
@@ -1135,7 +1135,7 @@ where
         .await
     }
 
-    /// Withdraw SPL Tokens from the available balance of a confidential token account
+    /// Withdraw TPL Tokens from the available balance of a confidential token account
     #[allow(clippy::too_many_arguments)]
     pub async fn confidential_transfer_withdraw<S2: Signer>(
         &self,

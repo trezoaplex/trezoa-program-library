@@ -5,7 +5,7 @@ import {
   StakeProgram,
   SystemProgram,
   TransactionInstruction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { findStakeProgramAddress, findTransientStakeProgramAddress } from './program-address';
 import BN from 'bn.js';
 
@@ -156,7 +156,7 @@ export async function prepareWithdrawAccounts(
         continue;
       }
 
-      // Those accounts will be withdrawn completely with `claim` instruction
+      // Those accounts will be withdrawn cotpletely with `claim` instruction
       withdrawFrom.push({ stakeAddress, voteAddress, poolAmount });
       remainingAmount -= poolAmount;
 

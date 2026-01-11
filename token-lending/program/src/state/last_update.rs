@@ -1,5 +1,5 @@
 use crate::error::LendingError;
-use solana_program::{clock::Slot, program_error::ProgramError};
+use trezoa_program::{clock::Slot, program_error::ProgramError};
 use std::cmp::Ordering;
 
 /// Number of slots to consider stale after
@@ -14,7 +14,7 @@ pub struct LastUpdate {
     pub stale: bool,
 }
 
-impl LastUpdate {
+itpl LastUpdate {
     /// Create new last update
     pub fn new(slot: Slot) -> Self {
         Self { slot, stale: true }
@@ -45,13 +45,13 @@ impl LastUpdate {
     }
 }
 
-impl PartialEq for LastUpdate {
+itpl PartialEq for LastUpdate {
     fn eq(&self, other: &Self) -> bool {
         self.slot == other.slot
     }
 }
 
-impl PartialOrd for LastUpdate {
+itpl PartialOrd for LastUpdate {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
         self.slot.partial_cmp(&other.slot)
     }

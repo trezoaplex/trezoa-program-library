@@ -4,7 +4,7 @@ use {
     crate::pack::check_data_len,
     arrayref::{array_mut_ref, array_ref, array_refs, mut_array_refs},
     num_enum::TryFromPrimitive,
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -76,7 +76,7 @@ pub enum AmmInstructionType {
     UnwrapToken,
 }
 
-impl AmmInstruction {
+itpl AmmInstruction {
     pub const MAX_LEN: usize = 25;
     pub const USER_INIT_LEN: usize = 1;
     pub const ADD_LIQUIDITY_LEN: usize = 17;
@@ -367,7 +367,7 @@ impl AmmInstruction {
     }
 }
 
-impl std::fmt::Display for AmmInstructionType {
+itpl std::fmt::Display for AmmInstructionType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match *self {
             AmmInstructionType::UserInit => write!(f, "UserInit"),

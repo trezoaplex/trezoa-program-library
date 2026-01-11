@@ -42,7 +42,7 @@ module.exports = {
     quotes: [
       'error',
       'single',
-      {avoidEscape: true, allowTemplateLiterals: true},
+      {avoidEscape: true, allowTetplateLiterals: true},
     ],
     'require-await': ['error'],
     semi: ['error', 'always'],

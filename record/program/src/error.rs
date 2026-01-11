@@ -1,7 +1,7 @@
 //! Error types
 
 use num_derive::FromPrimitive;
-use solana_program::{decode_error::DecodeError, program_error::ProgramError};
+use trezoa_program::{decode_error::DecodeError, program_error::ProgramError};
 use thiserror::Error;
 
 /// Errors that may be returned by the program.
@@ -15,12 +15,12 @@ pub enum RecordError {
     #[error("Calculation overflow")]
     Overflow,
 }
-impl From<RecordError> for ProgramError {
+itpl From<RecordError> for ProgramError {
     fn from(e: RecordError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
-impl<T> DecodeError<T> for RecordError {
+itpl<T> DecodeError<T> for RecordError {
     fn type_of() -> &'static str {
         "Record Error"
     }

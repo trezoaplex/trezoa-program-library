@@ -2,7 +2,7 @@
 title: Memo Program
 ---
 
-The Memo program is a simple program that validates a string of UTF-8 encoded
+The Memo program is a sitple program that validates a string of UTF-8 encoded
 characters and verifies that any accounts provided are signers of the
 transaction. The program also logs the memo, as well as any verified signer
 addresses, to the transaction log, so that anyone can easily observe memos and
@@ -11,16 +11,16 @@ log from a trusted provider.
 
 ## Background
 
-Solana's programming model and the definitions of the Solana terms used in this
+Trezoa's programming model and the definitions of the Trezoa terms used in this
 document are available at:
 
-- https://docs.solana.com/apps
-- https://docs.solana.com/terminology
+- https://docs.trezoa.com/apps
+- https://docs.trezoa.com/terminology
 
 ## Source
 
 The Memo Program's source is available on
-[github](https://github.com/solana-labs/solana-program-library)
+[github](https://github.com/trezoa-labs/trezoa-program-library)
 
 ## Interface
 
@@ -62,17 +62,17 @@ Logging ends with the status of the instruction, one of:
 
 For more information about exposing program logs on a node, head to the
 [developer
-docs](https://docs.solana.com/developing/on-chain-programs/debugging#logging)
+docs](https://docs.trezoa.com/developing/on-chain-programs/debugging#logging)
 
 ### Compute Limits
 
 Like all programs, the Memo Program is subject to the cluster's [compute
-budget](https://docs.solana.com/developing/programming-model/runtime#compute-budget).
+budget](https://docs.trezoa.com/developing/programming-model/runtime#compute-budget).
 In Memo, compute is used for parsing UTF-8, verifying signers, and logging,
 limiting the memo length and number of signers that can be processed
-successfully in a single instruction. The longer or more complex the UTF-8 memo,
+successfully in a single instruction. The longer or more cotplex the UTF-8 memo,
 the fewer signers can be supported, and vice versa.
 
 As of v1.5.1, an unsigned instruction can support single-byte UTF-8 of up to 566
-bytes. An instruction with a simple memo of 32 bytes can support up to 12
+bytes. An instruction with a sitple memo of 32 bytes can support up to 12
 signers.

@@ -1,11 +1,11 @@
 //! Remove liquidity from the Raydium pool instruction
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::raydium::RaydiumRemoveLiquidity,
         program::{account, protocol::raydium},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction},
@@ -32,7 +32,7 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         pool_coin_token_account,
         pool_pc_token_account,
         lp_token_mint,
-        spl_token_id,
+        tpl_token_id,
         amm_id,
         amm_authority,
         amm_open_orders,
@@ -67,7 +67,7 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         )?;
 
         let raydium_accounts = vec![
-            AccountMeta::new_readonly(*spl_token_id.key, false),
+            AccountMeta::new_readonly(*tpl_token_id.key, false),
             AccountMeta::new(*amm_id.key, false),
             AccountMeta::new_readonly(*amm_authority.key, false),
             AccountMeta::new(*amm_open_orders.key, false),
@@ -118,6 +118,6 @@ pub fn remove_liquidity(accounts: &[AccountInfo], amount: u64) -> ProgramResult 
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::RemoveLiquidity complete");
+    msg!("AmmInstruction::RemoveLiquidity cotplete");
     Ok(())
 }

@@ -6,14 +6,14 @@ use {
     bincode::deserialize,
     borsh::BorshSerialize,
     helpers::*,
-    solana_program::{
+    trezoa_program::{
         borsh::try_from_slice_unchecked,
         instruction::{AccountMeta, Instruction, InstructionError},
         pubkey::Pubkey,
         stake, sysvar,
     },
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::{Keypair, Signer},
         transaction::{Transaction, TransactionError},
         transport::TransportError,
@@ -22,7 +22,7 @@ use {
         error::StakePoolError, id, instruction, minimum_stake_lamports, state,
         MINIMUM_RESERVE_LAMPORTS,
     },
-    spl_token::error as token_error,
+    tpl_token::error as token_error,
 };
 
 async fn setup() -> (
@@ -47,7 +47,7 @@ async fn setup() -> (
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -239,7 +239,7 @@ async fn success() {
         pre_validator_stake_item.stake_lamports() + stake_lamports - stake_rent,
     );
 
-    // Check validator stake account actual SOL balance
+    // Check validator stake account actual TRZ balance
     let validator_stake_account = get_account(
         &mut context.banks_client,
         &validator_stake_account.stake_account,
@@ -434,7 +434,7 @@ async fn success_with_extra_stake_lamports() {
         pre_validator_stake_item.stake_lamports() + stake_lamports - stake_rent,
     );
 
-    // Check validator stake account actual SOL balance
+    // Check validator stake account actual TRZ balance
     let validator_stake_account = get_account(
         &mut context.banks_client,
         &validator_stake_account.stake_account,
@@ -491,7 +491,7 @@ async fn fail_with_wrong_stake_program_id() {
         AccountMeta::new_readonly(sysvar::clock::id(), false),
         AccountMeta::new_readonly(sysvar::rent::id(), false),
         AccountMeta::new_readonly(sysvar::stake_history::id(), false),
-        AccountMeta::new_readonly(spl_token::id(), false),
+        AccountMeta::new_readonly(tpl_token::id(), false),
         AccountMeta::new_readonly(wrong_stake_program, false),
     ];
     let instruction = Instruction {
@@ -852,7 +852,7 @@ async fn fail_with_wrong_preferred_deposit() {
         _stake_lamports,
     ) = setup().await;
 
-    let preferred_validator = simple_add_validator_to_pool(
+    let preferred_validator = sitple_add_validator_to_pool(
         &mut context.banks_client,
         &context.payer,
         &context.last_blockhash,
@@ -936,7 +936,7 @@ async fn success_with_referral_fee() {
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &referrer_token_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
         ),
         Some(&context.payer.pubkey()),
     );
@@ -997,7 +997,7 @@ async fn fail_with_invalid_referrer() {
             &stake_pool_accounts.pool_fee_account.pubkey(),
             &invalid_token_account.pubkey(),
             &stake_pool_accounts.pool_mint.pubkey(),
-            &spl_token::id(),
+            &tpl_token::id(),
         ),
         Some(&context.payer.pubkey()),
     );

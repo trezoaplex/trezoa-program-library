@@ -4,10 +4,10 @@ mod program_test;
 
 use {
     program_test::program_test_2022,
-    solana_program::{instruction::*, pubkey::Pubkey},
-    solana_program_test::*,
-    solana_sdk::{
-        account::Account as SolanaAccount,
+    trezoa_program::{instruction::*, pubkey::Pubkey},
+    trezoa_program_test::*,
+    trezoa_sdk::{
+        account::Account as TrezoaAccount,
         program_option::COption,
         program_pack::Pack,
         signature::Signer,
@@ -22,7 +22,7 @@ use {
             create_associated_token_account, create_associated_token_account_idempotent,
         },
     },
-    spl_token_2022::{
+    tpl_token_2022::{
         extension::ExtensionType,
         instruction::initialize_account,
         state::{Account, AccountState},
@@ -36,7 +36,7 @@ async fn success_account_exists() {
     let associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let (mut banks_client, payer, recent_blockhash) =
@@ -50,7 +50,7 @@ async fn success_account_exists() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let transaction = Transaction::new_signed_with_payer(
@@ -68,7 +68,7 @@ async fn success_account_exists() {
         .expect("get_account")
         .expect("associated_account not none");
     assert_eq!(associated_account.data.len(), expected_token_account_len);
-    assert_eq!(associated_account.owner, spl_token_2022::id());
+    assert_eq!(associated_account.owner, tpl_token_2022::id());
     assert_eq!(associated_account.lamports, expected_token_account_balance);
 
     // Unchecked instruction fails
@@ -76,7 +76,7 @@ async fn success_account_exists() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let transaction = Transaction::new_signed_with_payer(
@@ -104,7 +104,7 @@ async fn success_account_exists() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let transaction = Transaction::new_signed_with_payer(
@@ -122,7 +122,7 @@ async fn success_account_exists() {
         .expect("get_account")
         .expect("associated_account not none");
     assert_eq!(associated_account.data.len(), expected_token_account_len);
-    assert_eq!(associated_account.owner, spl_token_2022::id());
+    assert_eq!(associated_account.owner, tpl_token_2022::id());
     assert_eq!(associated_account.lamports, expected_token_account_balance);
 }
 
@@ -133,12 +133,12 @@ async fn fail_account_exists_with_wrong_owner() {
     let associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let wrong_owner = Pubkey::new_unique();
     let mut associated_token_account =
-        SolanaAccount::new(1_000_000_000, Account::LEN, &spl_token_2022::id());
+        TrezoaAccount::new(1_000_000_000, Account::LEN, &tpl_token_2022::id());
     let token_account = Account {
         mint: token_mint_address,
         owner: wrong_owner,
@@ -159,7 +159,7 @@ async fn fail_account_exists_with_wrong_owner() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
     let transaction = Transaction::new_signed_with_payer(
         &[instruction],
@@ -201,10 +201,10 @@ async fn fail_non_ata() {
                 &account.pubkey(),
                 token_account_balance,
                 token_account_len as u64,
-                &spl_token_2022::id(),
+                &tpl_token_2022::id(),
             ),
             initialize_account(
-                &spl_token_2022::id(),
+                &tpl_token_2022::id(),
                 &account.pubkey(),
                 &token_mint_address,
                 &wallet_address,
@@ -221,7 +221,7 @@ async fn fail_non_ata() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
     instruction.accounts[1] = AccountMeta::new(account.pubkey(), false); // <-- Invalid associated_account_address
 

@@ -5,16 +5,16 @@ mod program_test;
 
 use {
     program_test::program_test_2022,
-    solana_program::{instruction::*, pubkey::Pubkey, system_instruction, sysvar},
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program::{instruction::*, pubkey::Pubkey, system_instruction, sysvar},
+    trezoa_program_test::*,
+    trezoa_sdk::{
         signature::Signer,
         transaction::{Transaction, TransactionError},
     },
     spl_associated_token_account::{
         get_associated_token_address_with_program_id, instruction::create_associated_token_account,
     },
-    spl_token_2022::{extension::ExtensionType, state::Account},
+    tpl_token_2022::{extension::ExtensionType, state::Account},
 };
 
 #[tokio::test]
@@ -24,7 +24,7 @@ async fn test_associated_token_address() {
     let associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let (mut banks_client, payer, recent_blockhash) =
@@ -49,7 +49,7 @@ async fn test_associated_token_address() {
             &payer.pubkey(),
             &wallet_address,
             &token_mint_address,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         )],
         Some(&payer.pubkey()),
     );
@@ -63,7 +63,7 @@ async fn test_associated_token_address() {
         .expect("get_account")
         .expect("associated_account not none");
     assert_eq!(associated_account.data.len(), expected_token_account_len,);
-    assert_eq!(associated_account.owner, spl_token_2022::id());
+    assert_eq!(associated_account.owner, tpl_token_2022::id());
     assert_eq!(associated_account.lamports, expected_token_account_balance);
 }
 
@@ -74,7 +74,7 @@ async fn test_create_with_fewer_lamports() {
     let associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let (mut banks_client, payer, recent_blockhash) =
@@ -111,7 +111,7 @@ async fn test_create_with_fewer_lamports() {
             &payer.pubkey(),
             &wallet_address,
             &token_mint_address,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         )],
         Some(&payer.pubkey()),
     );
@@ -134,7 +134,7 @@ async fn test_create_with_excess_lamports() {
     let associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let (mut banks_client, payer, recent_blockhash) =
@@ -171,7 +171,7 @@ async fn test_create_with_excess_lamports() {
             &payer.pubkey(),
             &wallet_address,
             &token_mint_address,
-            &spl_token_2022::id(),
+            &tpl_token_2022::id(),
         )],
         Some(&payer.pubkey()),
     );
@@ -194,7 +194,7 @@ async fn test_create_account_mismatch() {
     let _associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let (mut banks_client, payer, recent_blockhash) =
@@ -204,7 +204,7 @@ async fn test_create_account_mismatch() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
     instruction.accounts[1] = AccountMeta::new(Pubkey::default(), false); // <-- Invalid associated_account_address
 
@@ -223,7 +223,7 @@ async fn test_create_account_mismatch() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
     instruction.accounts[2] = AccountMeta::new(Pubkey::default(), false); // <-- Invalid wallet_address
 
@@ -242,7 +242,7 @@ async fn test_create_account_mismatch() {
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
     instruction.accounts[3] = AccountMeta::new(Pubkey::default(), false); // <-- Invalid token_mint_address
 
@@ -259,13 +259,13 @@ async fn test_create_account_mismatch() {
 }
 
 #[tokio::test]
-async fn test_create_associated_token_account_using_legacy_implicit_instruction() {
+async fn test_create_associated_token_account_using_legacy_itplicit_instruction() {
     let wallet_address = Pubkey::new_unique();
     let token_mint_address = Pubkey::new_unique();
     let associated_token_address = get_associated_token_address_with_program_id(
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
     let (mut banks_client, payer, recent_blockhash) =
@@ -288,10 +288,10 @@ async fn test_create_associated_token_account_using_legacy_implicit_instruction(
         &payer.pubkey(),
         &wallet_address,
         &token_mint_address,
-        &spl_token_2022::id(),
+        &tpl_token_2022::id(),
     );
 
-    // Use implicit  instruction and rent account to replicate the legacy invocation
+    // Use itplicit  instruction and rent account to replicate the legacy invocation
     create_associated_token_account_ix.data = vec![];
     create_associated_token_account_ix
         .accounts
@@ -309,6 +309,6 @@ async fn test_create_associated_token_account_using_legacy_implicit_instruction(
         .expect("get_account")
         .expect("associated_account not none");
     assert_eq!(associated_account.data.len(), expected_token_account_len);
-    assert_eq!(associated_account.owner, spl_token_2022::id());
+    assert_eq!(associated_account.owner, tpl_token_2022::id());
     assert_eq!(associated_account.lamports, expected_token_account_balance);
 }

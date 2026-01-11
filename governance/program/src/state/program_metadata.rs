@@ -1,7 +1,7 @@
 //! ProgramMetadata Account
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo, clock::Slot, program_error::ProgramError,
     program_pack::IsInitialized, pubkey::Pubkey,
 };
@@ -9,7 +9,7 @@ use spl_governance_tools::account::{get_account_data, AccountMaxSize};
 
 use crate::state::enums::GovernanceAccountType;
 
-/// Program metadata account. It stores information about the particular SPL-Governance program instance
+/// Program metadata account. It stores information about the particular TPL-Governance program instance
 #[derive(Clone, Debug, PartialEq, BorshDeserialize, BorshSerialize, BorshSchema)]
 pub struct ProgramMetadata {
     /// Governance account type
@@ -26,13 +26,13 @@ pub struct ProgramMetadata {
     pub reserved: [u8; 64],
 }
 
-impl AccountMaxSize for ProgramMetadata {
+itpl AccountMaxSize for ProgramMetadata {
     fn get_max_size(&self) -> Option<usize> {
         Some(88)
     }
 }
 
-impl IsInitialized for ProgramMetadata {
+itpl IsInitialized for ProgramMetadata {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::ProgramMetadata
     }

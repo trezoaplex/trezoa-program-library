@@ -3,11 +3,11 @@
 use {
     crate::{math, pack::check_data_len},
     arrayref::array_ref,
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program::invoke,
         program_error::ProgramError, program_pack::Pack, pubkey::Pubkey,
     },
-    spl_token::state::{Account, Mint},
+    tpl_token::state::{Account, Mint},
     std::cmp::Ordering,
 };
 
@@ -15,7 +15,7 @@ use {
 /// Extrats supply field without unpacking entire struct.
 pub fn get_token_supply(token_mint: &AccountInfo) -> Result<u64, ProgramError> {
     let data = token_mint.try_borrow_data()?;
-    check_data_len(&data, spl_token::state::Mint::get_packed_len())?;
+    check_data_len(&data, tpl_token::state::Mint::get_packed_len())?;
     let supply = array_ref![data, 36, 8];
 
     Ok(u64::from_le_bytes(*supply))
@@ -25,7 +25,7 @@ pub fn get_token_supply(token_mint: &AccountInfo) -> Result<u64, ProgramError> {
 /// Extrats decimals field without unpacking entire struct.
 pub fn get_token_decimals(token_mint: &AccountInfo) -> Result<u8, ProgramError> {
     let data = token_mint.try_borrow_data()?;
-    check_data_len(&data, spl_token::state::Mint::get_packed_len())?;
+    check_data_len(&data, tpl_token::state::Mint::get_packed_len())?;
     let decimals = array_ref![data, 44, 1];
 
     Ok(decimals[0])
@@ -35,7 +35,7 @@ pub fn get_token_decimals(token_mint: &AccountInfo) -> Result<u8, ProgramError> 
 /// Extrats balance field without unpacking entire struct.
 pub fn get_token_balance(token_account: &AccountInfo) -> Result<u64, ProgramError> {
     let data = token_account.try_borrow_data()?;
-    check_data_len(&data, spl_token::state::Account::get_packed_len())?;
+    check_data_len(&data, tpl_token::state::Account::get_packed_len())?;
     let amount = array_ref![data, 64, 8];
 
     Ok(u64::from_le_bytes(*amount))
@@ -45,7 +45,7 @@ pub fn get_token_balance(token_account: &AccountInfo) -> Result<u64, ProgramErro
 /// Extrats owner field without unpacking entire struct.
 pub fn get_token_account_owner(token_account: &AccountInfo) -> Result<Pubkey, ProgramError> {
     let data = token_account.try_borrow_data()?;
-    check_data_len(&data, spl_token::state::Account::get_packed_len())?;
+    check_data_len(&data, tpl_token::state::Account::get_packed_len())?;
     let owner = array_ref![data, 32, 32];
 
     Ok(Pubkey::new_from_array(*owner))
@@ -55,7 +55,7 @@ pub fn get_token_account_owner(token_account: &AccountInfo) -> Result<Pubkey, Pr
 /// Extrats mint field without unpacking entire struct.
 pub fn get_token_account_mint(token_account: &AccountInfo) -> Result<Pubkey, ProgramError> {
     let data = token_account.try_borrow_data()?;
-    check_data_len(&data, spl_token::state::Account::get_packed_len())?;
+    check_data_len(&data, tpl_token::state::Account::get_packed_len())?;
     let mint = array_ref![data, 0, 32];
 
     Ok(Pubkey::new_from_array(*mint))
@@ -251,8 +251,8 @@ pub fn transfer_tokens<'a, 'b>(
     amount: u64,
 ) -> ProgramResult {
     invoke(
-        &spl_token::instruction::transfer(
-            &spl_token::id(),
+        &tpl_token::instruction::transfer(
+            &tpl_token::id(),
             source_account.key,
             destination_account.key,
             authority_account.key,
@@ -275,8 +275,8 @@ pub fn burn_tokens<'a, 'b>(
     amount: u64,
 ) -> ProgramResult {
     invoke(
-        &spl_token::instruction::burn(
-            &spl_token::id(),
+        &tpl_token::instruction::burn(
+            &tpl_token::id(),
             from_token_account.key,
             mint_account.key,
             authority_account.key,
@@ -324,8 +324,8 @@ pub fn close_token_account<'a, 'b>(
     authority_account: &'a AccountInfo<'b>,
 ) -> ProgramResult {
     invoke(
-        &spl_token::instruction::close_account(
-            &spl_token::id(),
+        &tpl_token::instruction::close_account(
+            &tpl_token::id(),
             receiving_account.key,
             target_account.key,
             authority_account.key,
@@ -343,7 +343,7 @@ pub fn close_token_account<'a, 'b>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use spl_token::state::{Account, Mint};
+    use tpl_token::state::{Account, Mint};
 
     #[test]
     fn test_mint_supply_offset() {

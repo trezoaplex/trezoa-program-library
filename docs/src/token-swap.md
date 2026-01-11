@@ -2,8 +2,8 @@
 title: Token Swap Program
 ---
 
-A Uniswap-like exchange for the Token program on the Solana blockchain,
-implementing multiple automated market maker (AMM) curves.
+A Uniswap-like exchange for the Token program on the Trezoa blockchain,
+itplementing multiple automated market maker (AMM) curves.
 
 ## Available Deployments
 
@@ -21,18 +21,18 @@ maintained.
 
 For devnet and testnet, please use the maintainted deployment at
 `SwapsVeCiPHMUAtzQWZw7RjsKjgCjhwU55QGu4U1Szw`, and for mainnet, please use any
-other AMM project on Solana. Almost all of these were based on Token Swap!
+other AMM project on Trezoa. Almost all of these were based on Token Swap!
 
 Check out
-[program repository](https://github.com/solana-labs/solana-program-library/tree/master/token-swap)
+[program repository](https://github.com/trezoa-labs/trezoa-program-library/tree/master/token-swap)
 for more developer information.
 
 ## Overview
 
-The Token Swap Program allows simple trading of token pairs without a
+The Token Swap Program allows sitple trading of token pairs without a
 centralized limit order book. The program uses a mathematical formula called
 "curve" to calculate the price of all trades.  Curves aim to mimic normal market
-dynamics: for example, as traders buy a lot of one token type, the value of the
+dynamics: for exatple, as traders buy a lot of one token type, the value of the
 other token type goes up.
 
 Depositors in the pool provide liquidity for the token pair. That
@@ -48,40 +48,40 @@ excellent documentation and whitepapers.
 
 ## Background
 
-Solana's programming model and the definitions of the Solana terms used in this
+Trezoa's programming model and the definitions of the Trezoa terms used in this
 document are available at:
 
-- https://docs.solana.com/apps
-- https://docs.solana.com/terminology
+- https://docs.trezoa.com/apps
+- https://docs.trezoa.com/terminology
 
 ## Source
 
 The Token Swap Program's source is available on
-[github](https://github.com/solana-labs/solana-program-library).
+[github](https://github.com/trezoa-labs/trezoa-program-library).
 
 ## Interface
 
 [JavaScript
-bindings](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/js/src/index.ts)
+bindings](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/js/src/index.ts)
 are available that support loading the Token Swap Program on to a chain and
 issuing instructions.
 
-Example user interface built and maintained by Serum team is available
+Exatple user interface built and maintained by Serum team is available
 [here](https://github.com/project-serum/oyster-swap)
 
 ## Operational overview
 
 The following explains the instructions available in the Token Swap Program.
-Note that each instruction has a simple code example that can be found in the
-[end-to-end tests](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/js/cli/token-swap-test.ts).
+Note that each instruction has a sitple code exatple that can be found in the
+[end-to-end tests](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/js/cli/token-swap-test.ts).
 
 ### Creating a new token swap pool
 
 The creation of a pool showcases the account, instruction, and authorization
-models on Solana, which can be very different compared to other blockchains.
+models on Trezoa, which can be very different compared to other blockchains.
 
 Initialization of a pool between two token types, which we'll call "A" 
-and "B" for simplicity, requires the following accounts:
+and "B" for sitplicity, requires the following accounts:
 
 * empty pool state account
 * pool authority
@@ -92,20 +92,20 @@ and "B" for simplicity, requires the following accounts:
 * pool token recipient account
 * token program
 
-The pool state account simply needs to be created using
+The pool state account sitply needs to be created using
 `system_instruction::create_account` with the correct size and enough lamports
 to be rent-free.
 
 The pool authority is a
-[program derived address](https://docs.solana.com/developing/programming-model/calling-between-programs#program-derived-addresses)
+[program derived address](https://docs.trezoa.com/developing/programming-model/calling-between-programs#program-derived-addresses)
 that can "sign" instructions towards other programs. This is
 required for the Token Swap Program to mint pool tokens and transfer tokens from
 its token A and B accounts.
 
 The token A / B accounts, pool token mint, and pool token accounts must all be 
 created (using `system_instruction::create_account`) and initialized (using 
-`spl_token::instruction::initialize_mint` or 
-`spl_token::instruction::initialize_account`).  The token A and B accounts must
+`tpl_token::instruction::initialize_mint` or 
+`tpl_token::instruction::initialize_account`).  The token A and B accounts must
 be funded with tokens, and their owner set to the swap authority, and the mint
 must also be owned by the swap authority.
 
@@ -122,12 +122,12 @@ the `swap` instruction.  The swap instruction transfers tokens from a user's sou
 account into the swap's source token account, and then transfers tokens from
 its destination token account into the user's destination token account.
 
-Since Solana programs require all accounts to be declared in the instruction,
+Since Trezoa programs require all accounts to be declared in the instruction,
 users need to gather all account information from the pool state account:
 the token A and B accounts, pool token mint, and fee account.
 
 Additionally, the user must allow for tokens to be transferred from their source
-token account.  The best practice is to `spl_token::instruction::approve` a
+token account.  The best practice is to `tpl_token::instruction::approve` a
 precise amount to a new throwaway Keypair, and then have that new Keypair sign
 the swap transaction.  This limits the amount of tokens that can be taken
 from the user's account by the program.
@@ -158,17 +158,17 @@ from the user's account by the program.
 
 ## Curves
 
-The Token Swap Program is completely customizable for any possible trading curve
-that implements the
-[CurveCalculator](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/calculator.rs)
-trait.  If you would like to implement a new automated market maker, it may be 
-as easy as forking the Token Swap Program and implementing a new curve.  The
+The Token Swap Program is cotpletely customizable for any possible trading curve
+that itplements the
+[CurveCalculator](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/calculator.rs)
+trait.  If you would like to itplement a new automated market maker, it may be 
+as easy as forking the Token Swap Program and itplementing a new curve.  The
 following curves are all provided out of the box for reference.
 
 ### Constant product
 
 The [constant product
-curve](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
+curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
 is the well-known Uniswap and Balancer style curve that preserves an invariant
 on all swaps, expressed as the product of the quantity of token A and token B
 in the swap.
@@ -184,7 +184,7 @@ for token B becomes:
 (A_total + A_in) * (B_total - B_out) = invariant
 ```
 
-For example, if the swap has 100 token A and 5,000 token B, and a trader wishes
+For exatple, if the swap has 100 token A and 5,000 token B, and a trader wishes
 to put in 10 token A, we can solve for the `invariant` and then `B_out`:
 
 ```
@@ -207,10 +207,10 @@ whitepaper](https://balancer.finance/whitepaper/).
 
 ### Constant price
 
-The [constant price curve](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/constant_price.rs)
-is a simple curve that always maintains the price of token A with respect to
+The [constant price curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_price.rs)
+is a sitple curve that always maintains the price of token A with respect to
 token B.  At initialization, the swap creator sets the cost for 1 token B in
-terms of token A. For example, if the price is set to 17, 17 token A will always
+terms of token A. For exatple, if the price is set to 17, 17 token A will always
 be required to receive 1 token B, and 1 token B will always be required to
 receive 17 token A.
 
@@ -218,7 +218,7 @@ Note that this curve does not follow traditional market dynamics, since the
 price is always the same.
 
 Constant price curves are most useful for fixed offerings of new tokens that
-explicitly should not have market dynamics. For example, a decentralized
+explicitly should not have market dynamics. For exatple, a decentralized
 game creator wants to sell new "SOLGAME" tokens to be used in their
 game, so they create a constant price swap of 2 USDC per SOLGAME, and supply all
 of the SOLGAME tokens at swap creation. Users can go to the swap and purchase all
@@ -227,25 +227,25 @@ expensive.
 
 ### Stable (under construction)
 
-The [stable curve](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/stable.rs)
+The [stable curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/stable.rs)
 from [curve.fi](https://www.curve.fi/), has a different shape to prioritize 
 "stable" trading, meaning prices that stay constant through trading. Most 
 importantly, prices don't change as quickly as the constant product curve, so a
 stable swap between two coins that represent the same value should be as close 
-to 1:1 as possible. For example, stablecoins that represent a value in USD (USDC,
+to 1:1 as possible. For exatple, stablecoins that represent a value in USD (USDC,
 TUSD, USDT, DAI), should not have big price discrepancies due to the amount of
 tokens in the swap.
 
 The curve mirrors the dynamics of the curve 
 More information can be found on their [whitepaper](https://www.curve.fi/stableswap-paper.pdf).
 
-The Token Swap Program implementation of the stable curve is under construction,
-and a more complete version can be found at the
+The Token Swap Program itplementation of the stable curve is under construction,
+and a more cotplete version can be found at the
 [stable-swap-program](https://github.com/michaelhly/stable-swap-program/).
 
 ### Offset
 
-The [offset curve](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/offset.rs)
+The [offset curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/offset.rs)
 can be seen as a combination of the constant price and constant product curve.
 It follows the constant product curve dynamics, but allows for the pool
 creator to set an "offset" on one side. The invariant for the curve is:
@@ -261,7 +261,7 @@ constant price curve, but the key difference is that the offset curve captures
 normal market dynamics, in that the offered token price will increase as it is
 bought.
 
-For example, a decentralized betting application creator wants to sell new "SOLBET"
+For exatple, a decentralized betting application creator wants to sell new "SOLBET"
 tokens on the market in exchange for USDC, and they believe each token is worth
 at least 4 USDC.  They create a pool between SOLBET and USDC, funding
 one side with 1,000 SOLBET, and the other side with 0 USDC, but an offset
@@ -297,9 +297,9 @@ crate, we test specific mathematical properties of curves, specifically to avoid
 leaking value on any trades, deposits, or withdrawals.  It is out of scope of
 this document to explain property testing, but the specific property tests for
 the Token Swap Program can be found in the
-[curves](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
+[curves](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
 and
-[math](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/src/curve/math.rs)
+[math](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/math.rs)
 portions of the repo.
 
 ### Fuzzing
@@ -307,7 +307,7 @@ portions of the repo.
 Using [honggfuzz](https://github.com/rust-fuzz/honggfuzz-rs), we regularly
 test all possible inputs to the Token Swap Program, ensuring that the program
 does not crash unexpectedly or leak tokens.  It is out of scope of this document
-to explain fuzzing, but the specific implementation for the program can be found
+to explain fuzzing, but the specific itplementation for the program can be found
 in the [instruction fuzz
-tests](https://github.com/solana-labs/solana-program-library/blob/master/token-swap/program/fuzz/src/instructions.rs)
+tests](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/fuzz/src/instructions.rs)
 of the repo.

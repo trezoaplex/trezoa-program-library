@@ -1,5 +1,5 @@
-use solana_program::{instruction::Instruction, pubkey::Pubkey};
-use solana_sdk::signature::Keypair;
+use trezoa_program::{instruction::Instruction, pubkey::Pubkey};
+use trezoa_sdk::signature::Keypair;
 use spl_governance::state::{
     governance::GovernanceV2, native_treasury::NativeTreasury, program_metadata::ProgramMetadata,
     proposal::ProposalV2, proposal_transaction::ProposalTransactionV2, realm::RealmV2,
@@ -59,11 +59,11 @@ pub struct TokenOwnerRecordCookie {
 
     pub voter_weight_record: Option<VoterWeightRecordCookie>,
 
-    // This doesn't belong to TokenOwnerRecord and I put it here for simplicity for now
+    // This doesn't belong to TokenOwnerRecord and I put it here for sitplicity for now
     pub max_voter_weight_record: Option<MaxVoterWeightRecordCookie>,
 }
 
-impl TokenOwnerRecordCookie {
+itpl TokenOwnerRecordCookie {
     pub fn get_governance_authority(&self) -> &Keypair {
         self.governance_authority
             .as_ref()
@@ -84,7 +84,7 @@ pub struct GovernedProgramCookie {
     pub transfer_upgrade_authority: bool,
 }
 
-impl AccountCookie for GovernedProgramCookie {
+itpl AccountCookie for GovernedProgramCookie {
     fn get_address(&self) -> Pubkey {
         self.address
     }
@@ -97,7 +97,7 @@ pub struct GovernedMintCookie {
     pub transfer_mint_authority: bool,
 }
 
-impl AccountCookie for GovernedMintCookie {
+itpl AccountCookie for GovernedMintCookie {
     fn get_address(&self) -> Pubkey {
         self.address
     }
@@ -111,7 +111,7 @@ pub struct GovernedTokenCookie {
     pub token_mint: Pubkey,
 }
 
-impl AccountCookie for GovernedTokenCookie {
+itpl AccountCookie for GovernedTokenCookie {
     fn get_address(&self) -> Pubkey {
         self.address
     }
@@ -122,7 +122,7 @@ pub struct GovernedAccountCookie {
     pub address: Pubkey,
 }
 
-impl AccountCookie for GovernedAccountCookie {
+itpl AccountCookie for GovernedAccountCookie {
     fn get_address(&self) -> Pubkey {
         self.address
     }

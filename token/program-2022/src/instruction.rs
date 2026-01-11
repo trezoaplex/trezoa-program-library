@@ -1,16 +1,16 @@
 //! Instruction types
 
-#![allow(deprecated)] // needed to avoid deprecation warning when generating serde implementation for TokenInstruction
+#![allow(deprecated)] // needed to avoid deprecation warning when generating serde itplementation for TokenInstruction
 
 use {
     crate::{
-        check_program_account, check_spl_token_program_account,
+        check_program_account, check_tpl_token_program_account,
         error::TokenError,
         extension::{transfer_fee::instruction::TransferFeeInstruction, ExtensionType},
         pod::{pod_from_bytes, pod_get_packed_len},
     },
     bytemuck::Pod,
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         program_error::ProgramError,
         program_option::COption,
@@ -72,7 +72,7 @@ pub enum TokenInstruction<'a> {
     },
     /// Initializes a new account to hold tokens.  If this account is associated
     /// with the native mint then the token balance of the initialized account
-    /// will be equal to the amount of SOL in the account. If this account is
+    /// will be equal to the amount of TRZ in the account. If this account is
     /// associated with another mint, that mint must be initialized before this
     /// command can succeed.
     ///
@@ -118,7 +118,7 @@ pub enum TokenInstruction<'a> {
     ///
     /// Transfers tokens from one account to another either directly or via a
     /// delegate.  If this account is associated with the native mint then equal
-    /// amounts of SOL and Tokens will be transferred to the destination
+    /// amounts of TRZ and Tokens will be transferred to the destination
     /// account.
     ///
     /// If either account contains an `TransferFeeAmount` extension, this will fail.
@@ -233,7 +233,7 @@ pub enum TokenInstruction<'a> {
         /// The amount of tokens to burn.
         amount: u64,
     },
-    /// Close an account by transferring all its SOL to the destination account.
+    /// Close an account by transferring all its TRZ to the destination account.
     /// Non-native accounts may only be closed if its token amount is zero.
     ///
     /// Accounts with the `TransferFeeAmount` extension may only be closed if the withheld
@@ -293,7 +293,7 @@ pub enum TokenInstruction<'a> {
 
     /// Transfers tokens from one account to another either directly or via a
     /// delegate.  If this account is associated with the native mint then equal
-    /// amounts of SOL and Tokens will be transferred to the destination
+    /// amounts of TRZ and Tokens will be transferred to the destination
     /// account.
     ///
     /// This instruction differs from Transfer in that the token mint and
@@ -415,9 +415,9 @@ pub enum TokenInstruction<'a> {
         /// The new account's owner/multisignature.
         owner: Pubkey,
     },
-    /// Given a wrapped / native token account (a token account containing SOL)
+    /// Given a wrapped / native token account (a token account containing TRZ)
     /// updates its amount field based on the account's underlying `lamports`.
-    /// This is useful if a non-wrapped SOL account uses `system_instruction::transfer`
+    /// This is useful if a non-wrapped TRZ account uses `system_instruction::transfer`
     /// to move lamports to a wrapped token account, and needs to have its token
     /// `amount` field updated.
     ///
@@ -577,7 +577,7 @@ pub enum TokenInstruction<'a> {
     /// Creates the native mint.
     ///
     /// This instruction only needs to be invoked once after deployment and is permissionless,
-    /// Wrapped SOL (`native_mint::id()`) will not be available until this instruction is
+    /// Wrapped TRZ (`native_mint::id()`) will not be available until this instruction is
     /// successfully executed.
     ///
     /// Accounts expected by this instruction:
@@ -606,7 +606,7 @@ pub enum TokenInstruction<'a> {
     /// further details about the extended instructions that share this instruction prefix
     InterestBearingMintExtension,
 }
-impl<'a> TokenInstruction<'a> {
+itpl<'a> TokenInstruction<'a> {
     /// Unpacks a byte buffer into a [TokenInstruction](enum.TokenInstruction.html).
     pub fn unpack(input: &'a [u8]) -> Result<Self, ProgramError> {
         use TokenError::InvalidInstruction;
@@ -970,7 +970,7 @@ pub enum AuthorityType {
     InterestRate,
 }
 
-impl AuthorityType {
+itpl AuthorityType {
     fn into(&self) -> u8 {
         match self {
             AuthorityType::MintTokens => 0,
@@ -1007,7 +1007,7 @@ pub fn initialize_mint(
     freeze_authority_pubkey: Option<&Pubkey>,
     decimals: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let freeze_authority = freeze_authority_pubkey.cloned().into();
     let data = TokenInstruction::InitializeMint {
         mint_authority: *mint_authority_pubkey,
@@ -1036,7 +1036,7 @@ pub fn initialize_mint2(
     freeze_authority_pubkey: Option<&Pubkey>,
     decimals: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let freeze_authority = freeze_authority_pubkey.cloned().into();
     let data = TokenInstruction::InitializeMint2 {
         mint_authority: *mint_authority_pubkey,
@@ -1061,7 +1061,7 @@ pub fn initialize_account(
     mint_pubkey: &Pubkey,
     owner_pubkey: &Pubkey,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::InitializeAccount.pack();
 
     let accounts = vec![
@@ -1085,7 +1085,7 @@ pub fn initialize_account2(
     mint_pubkey: &Pubkey,
     owner_pubkey: &Pubkey,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::InitializeAccount2 {
         owner: *owner_pubkey,
     }
@@ -1111,7 +1111,7 @@ pub fn initialize_account3(
     mint_pubkey: &Pubkey,
     owner_pubkey: &Pubkey,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::InitializeAccount3 {
         owner: *owner_pubkey,
     }
@@ -1136,7 +1136,7 @@ pub fn initialize_multisig(
     signer_pubkeys: &[&Pubkey],
     m: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     if !is_valid_signer_index(m as usize)
         || !is_valid_signer_index(signer_pubkeys.len())
         || m as usize > signer_pubkeys.len()
@@ -1166,7 +1166,7 @@ pub fn initialize_multisig2(
     signer_pubkeys: &[&Pubkey],
     m: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     if !is_valid_signer_index(m as usize)
         || !is_valid_signer_index(signer_pubkeys.len())
         || m as usize > signer_pubkeys.len()
@@ -1201,7 +1201,7 @@ pub fn transfer(
     signer_pubkeys: &[&Pubkey],
     amount: u64,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     #[allow(deprecated)]
     let data = TokenInstruction::Transfer { amount }.pack();
 
@@ -1232,7 +1232,7 @@ pub fn approve(
     signer_pubkeys: &[&Pubkey],
     amount: u64,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::Approve { amount }.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1260,7 +1260,7 @@ pub fn revoke(
     owner_pubkey: &Pubkey,
     signer_pubkeys: &[&Pubkey],
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::Revoke.pack();
 
     let mut accounts = Vec::with_capacity(2 + signer_pubkeys.len());
@@ -1289,7 +1289,7 @@ pub fn set_authority(
     owner_pubkey: &Pubkey,
     signer_pubkeys: &[&Pubkey],
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let new_authority = new_authority_pubkey.cloned().into();
     let data = TokenInstruction::SetAuthority {
         authority_type,
@@ -1323,7 +1323,7 @@ pub fn mint_to(
     signer_pubkeys: &[&Pubkey],
     amount: u64,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::MintTo { amount }.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1353,7 +1353,7 @@ pub fn burn(
     signer_pubkeys: &[&Pubkey],
     amount: u64,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::Burn { amount }.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1382,7 +1382,7 @@ pub fn close_account(
     owner_pubkey: &Pubkey,
     signer_pubkeys: &[&Pubkey],
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::CloseAccount.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1411,7 +1411,7 @@ pub fn freeze_account(
     owner_pubkey: &Pubkey,
     signer_pubkeys: &[&Pubkey],
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::FreezeAccount.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1440,7 +1440,7 @@ pub fn thaw_account(
     owner_pubkey: &Pubkey,
     signer_pubkeys: &[&Pubkey],
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::ThawAccount.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1473,7 +1473,7 @@ pub fn transfer_checked(
     amount: u64,
     decimals: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::TransferChecked { amount, decimals }.pack();
 
     let mut accounts = Vec::with_capacity(4 + signer_pubkeys.len());
@@ -1507,7 +1507,7 @@ pub fn approve_checked(
     amount: u64,
     decimals: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::ApproveChecked { amount, decimals }.pack();
 
     let mut accounts = Vec::with_capacity(4 + signer_pubkeys.len());
@@ -1539,7 +1539,7 @@ pub fn mint_to_checked(
     amount: u64,
     decimals: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::MintToChecked { amount, decimals }.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1570,7 +1570,7 @@ pub fn burn_checked(
     amount: u64,
     decimals: u8,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     let data = TokenInstruction::BurnChecked { amount, decimals }.pack();
 
     let mut accounts = Vec::with_capacity(3 + signer_pubkeys.len());
@@ -1596,7 +1596,7 @@ pub fn sync_native(
     token_program_id: &Pubkey,
     account_pubkey: &Pubkey,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
 
     Ok(Instruction {
         program_id: *token_program_id,
@@ -1611,7 +1611,7 @@ pub fn get_account_data_size(
     mint_pubkey: &Pubkey,
     extension_types: &[ExtensionType],
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     Ok(Instruction {
         program_id: *token_program_id,
         accounts: vec![AccountMeta::new_readonly(*mint_pubkey, false)],
@@ -1642,7 +1642,7 @@ pub fn initialize_immutable_owner(
     token_program_id: &Pubkey,
     token_account: &Pubkey,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
     Ok(Instruction {
         program_id: *token_program_id,
         accounts: vec![AccountMeta::new(*token_account, false)],
@@ -1656,7 +1656,7 @@ pub fn amount_to_ui_amount(
     mint_pubkey: &Pubkey,
     amount: u64,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
 
     Ok(Instruction {
         program_id: *token_program_id,
@@ -1671,7 +1671,7 @@ pub fn ui_amount_to_amount(
     mint_pubkey: &Pubkey,
     ui_amount: &str,
 ) -> Result<Instruction, ProgramError> {
-    check_spl_token_program_account(token_program_id)?;
+    check_tpl_token_program_account(token_program_id)?;
 
     Ok(Instruction {
         program_id: *token_program_id,
@@ -2057,7 +2057,7 @@ mod test {
 
     macro_rules! test_instruction {
         ($a:ident($($b:tt)*)) => {
-            let instruction_v3 = spl_token::instruction::$a($($b)*).unwrap();
+            let instruction_v3 = tpl_token::instruction::$a($($b)*).unwrap();
             let instruction_2022 = $a($($b)*).unwrap();
             assert_eq!(instruction_v3, instruction_2022);
         }
@@ -2065,7 +2065,7 @@ mod test {
 
     #[test]
     fn test_v3_compatibility() {
-        let token_program_id = spl_token::id();
+        let token_program_id = tpl_token::id();
         let mint_pubkey = Pubkey::new_unique();
         let mint_authority_pubkey = Pubkey::new_unique();
         let freeze_authority_pubkey = Pubkey::new_unique();
@@ -2183,11 +2183,11 @@ mod test {
 
         // set_authority
         {
-            let instruction_v3 = spl_token::instruction::set_authority(
+            let instruction_v3 = tpl_token::instruction::set_authority(
                 &token_program_id,
                 &owned_pubkey,
                 Some(&new_authority_pubkey),
-                spl_token::instruction::AuthorityType::AccountOwner,
+                tpl_token::instruction::AuthorityType::AccountOwner,
                 &owner_pubkey,
                 &signer_pubkeys,
             )
@@ -2264,7 +2264,7 @@ mod test {
         // get_account_data_size
         {
             let instruction_v3 =
-                spl_token::instruction::get_account_data_size(&token_program_id, &mint_pubkey)
+                tpl_token::instruction::get_account_data_size(&token_program_id, &mint_pubkey)
                     .unwrap();
             let instruction_2022 =
                 get_account_data_size(&token_program_id, &mint_pubkey, &[]).unwrap();

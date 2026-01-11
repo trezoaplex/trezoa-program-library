@@ -25,7 +25,7 @@ fn zero() -> InnerUint {
     InnerUint::from(0)
 }
 
-impl PreciseNumber {
+itpl PreciseNumber {
     /// Correction to apply to avoid truncation errors on division.  Since
     /// integer operations will always floor the result, we artifically bump it
     /// up by one half to get the expect result.
@@ -53,7 +53,7 @@ impl PreciseNumber {
     const MAX_APPROXIMATION_ITERATIONS: u128 = 100;
 
     /// Minimum base allowed when calculating exponents in checked_pow_fraction
-    /// and checked_pow_approximation.  This simply avoids 0 as a base.
+    /// and checked_pow_approximation.  This sitply avoids 0 as a base.
     fn min_pow_base() -> InnerUint {
         InnerUint::from(1)
     }
@@ -229,7 +229,7 @@ impl PreciseNumber {
     /// x  = a  + n * a    (x - a) + --- * n * (n - 1) a     (x - a)  + ...
     ///                               2!
     ///
-    /// More simply, this means refining the term at each iteration with:
+    /// More sitply, this means refining the term at each iteration with:
     ///
     /// t_k+1 = t_k * (x - a) * (n + 1 - k) / k
     ///

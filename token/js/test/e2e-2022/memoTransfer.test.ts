@@ -10,8 +10,8 @@ import {
     Signer,
     SystemProgram,
     Transaction,
-} from '@solana/web3.js';
-import { createMemoInstruction } from '@solana/spl-memo';
+} from '@trezoa/web3.js';
+import { createMemoInstruction } from '@trezoa/spl-memo';
 import {
     createAccount,
     createMint,

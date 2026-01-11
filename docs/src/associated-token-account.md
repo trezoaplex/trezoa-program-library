@@ -24,41 +24,41 @@ campaigns difficult and just generally increases the friction of token
 transfers. AToken allows the sender to create the associated token account for
 the receiver, so the token transfer just works.
 
-See the [SPL Token](token.mdx) program for more information about tokens in
+See the [TPL Token](token.mdx) program for more information about tokens in
 general.
 
 ## Background
 
-Solana's programming model and the definitions of the Solana terms used in this
+Trezoa's programming model and the definitions of the Trezoa terms used in this
 document are available at:
 
-- https://docs.solana.com/apps
-- https://docs.solana.com/terminology
+- https://docs.trezoa.com/apps
+- https://docs.trezoa.com/terminology
 
 ## Source
 
 The Associated Token Account Program's source is available on
-[github](https://github.com/solana-labs/solana-program-library).
+[github](https://github.com/trezoa-labs/trezoa-program-library).
 
 
 ## Interface
 The Associated Token Account Program is written in Rust and available on
-[crates.io](https://crates.io/crates/spl-associated-token-account) and
-[docs.rs](https://docs.rs/spl-associated-token-account).
+[crates.io](https://crates.io/crates/tpl-associated-token-account) and
+[docs.rs](https://docs.rs/tpl-associated-token-account).
 
 
 ### Finding the Associated Token Account address
-The associated token account for a given wallet address is simply a
+The associated token account for a given wallet address is sitply a
 program-derived account consisting of the wallet address itself and the token mint.
 
-The [get_associated_token_address](https://docs.rs/spl-associated-token-account/latest/spl_associated_token_account/fn.get_associated_token_address.html)
+The [get_associated_token_address](https://docs.rs/tpl-associated-token-account/latest/spl_associated_token_account/fn.get_associated_token_address.html)
 Rust function may be used by clients to derive the wallet's associated token address.
 
 
 The associated account address can be derived in TypeScript with:
 ```ts
-import { PublicKey } from '@solana/web3.js';
-import { TOKEN_PROGRAM_ID } from '@solana/spl-token';
+import { PublicKey } from '@trezoa/web3.js';
+import { TOKEN_PROGRAM_ID } from '@trezoa/tpl-token';
 
 const SPL_ASSOCIATED_TOKEN_ACCOUNT_PROGRAM_ID: PublicKey = new PublicKey(
   'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL',
@@ -84,7 +84,7 @@ async function findAssociatedTokenAddress(
 
 If the associated token account for a given wallet address does not yet exist,
 it may be created by *anybody* by issuing a transaction containing the
-instruction returned by [create_associated_token_account](https://docs.rs/spl-associated-token-account/latest/spl_associated_token_account/fn.create_associated_token_account.html).
+instruction returned by [create_associated_token_account](https://docs.rs/tpl-associated-token-account/latest/spl_associated_token_account/fn.create_associated_token_account.html).
 
 Regardless of creator the new associated token account will be fully owned by
 the wallet, as if the wallet itself had created it.

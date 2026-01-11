@@ -1,5 +1,5 @@
-use solana_program::pubkey::Pubkey;
-use solana_sdk::signature::Keypair;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_sdk::signature::Keypair;
 use spl_governance_chat::state::ChatMessage;
 
 #[derive(Debug)]

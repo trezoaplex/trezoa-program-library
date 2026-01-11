@@ -1,7 +1,7 @@
 import pytest
-from solana.keypair import Keypair
+from trezoa.keypair import Keypair
 
-from spl_token.actions import create_mint, create_associated_token_account
+from tpl_token.actions import create_mint, create_associated_token_account
 
 
 @pytest.mark.asyncio

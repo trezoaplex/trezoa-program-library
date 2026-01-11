@@ -7,7 +7,7 @@ import {
     Signer,
     SystemProgram,
     Transaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { createInitializeMultisigInstruction } from '../instructions/index';
 import { getMinimumBalanceForRentExemptMultisig, MULTISIG_SIZE } from '../state/index';
@@ -21,7 +21,7 @@ import { getMinimumBalanceForRentExemptMultisig, MULTISIG_SIZE } from '../state/
  * @param m              Number of required signatures
  * @param keypair        Optional keypair, defaulting to a new random one
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Address of the new multisig
  */

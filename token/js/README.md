@@ -1,10 +1,10 @@
-# `@solana/spl-token`
+# `@trezoa/tpl-token`
 
-A TypeScript library for interacting with the SPL Token program.
+A TypeScript library for interacting with the TPL Token program.
 
 ## Links
 
-- [TypeScript Docs](https://solana-labs.github.io/solana-program-library/token/js/)
+- [TypeScript Docs](https://trezoa-labs.github.io/trezoa-program-library/token/js/)
 - [FAQ (Frequently Asked Questions)](./FAQ.md)
 - [Install](#install)
 - [Build from Source](#build-from-source)
@@ -12,19 +12,19 @@ A TypeScript library for interacting with the SPL Token program.
 ## Install
 
 ```shell
-yarn add @solana/spl-token
+yarn add @trezoa/tpl-token
 ```
 
 ## Build from Source
 
-1. Clone the project:
+1. Clone the trezoa:
 ```shell
-git clone https://github.com/solana-labs/solana-program-library.git
+git clone https://github.com/trezoa-labs/trezoa-program-library.git
 ```
 
 2. Navigate to the library:
 ```shell
-cd solana-program-library/token/js
+cd trezoa-program-library/token/js
 ```
 
 3. Install the dependencies:
@@ -47,7 +47,7 @@ yarn test:build-programs
 yarn test
 ```
 
-7. Run the example:
+7. Run the exatple:
 ```shell
-yarn example
+yarn exatple
 ```

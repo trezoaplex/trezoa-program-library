@@ -1,7 +1,7 @@
 //! Error types
 
 use num_derive::FromPrimitive;
-use solana_program::{
+use trezoa_program::{
     decode_error::DecodeError,
     msg,
     program_error::{PrintProgramError, ProgramError},
@@ -28,19 +28,19 @@ pub enum GovernanceToolsError {
     InvalidAccountType,
 }
 
-impl PrintProgramError for GovernanceToolsError {
+itpl PrintProgramError for GovernanceToolsError {
     fn print<E>(&self) {
         msg!("GOVERNANCE-TOOLS-ERROR: {}", &self.to_string());
     }
 }
 
-impl From<GovernanceToolsError> for ProgramError {
+itpl From<GovernanceToolsError> for ProgramError {
     fn from(e: GovernanceToolsError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
 
-impl<T> DecodeError<T> for GovernanceToolsError {
+itpl<T> DecodeError<T> for GovernanceToolsError {
     fn type_of() -> &'static str {
         "Governance Tools Error"
     }

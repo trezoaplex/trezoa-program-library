@@ -14,7 +14,7 @@ use {
     },
     borsh::{BorshDeserialize, BorshSerialize},
     num_traits::FromPrimitive,
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         borsh::try_from_slice_unchecked,
         clock::{Clock, Epoch},
@@ -29,7 +29,7 @@ use {
         stake, system_instruction, system_program,
         sysvar::Sysvar,
     },
-    spl_token::state::Mint,
+    tpl_token::state::Mint,
 };
 
 /// Deserialize the stake state from AccountInfo
@@ -224,7 +224,7 @@ fn create_pda_account<'a>(
 
 /// Program state handler.
 pub struct Processor {}
-impl Processor {
+itpl Processor {
     /// Issue a delegate_stake instruction.
     #[allow(clippy::too_many_arguments)]
     fn stake_delegate<'a>(
@@ -468,7 +468,7 @@ impl Processor {
         )
     }
 
-    /// Issue a spl_token `Burn` instruction.
+    /// Issue a tpl_token `Burn` instruction.
     #[allow(clippy::too_many_arguments)]
     fn token_burn<'a>(
         token_program: AccountInfo<'a>,
@@ -477,7 +477,7 @@ impl Processor {
         authority: AccountInfo<'a>,
         amount: u64,
     ) -> Result<(), ProgramError> {
-        let ix = spl_token::instruction::burn(
+        let ix = tpl_token::instruction::burn(
             token_program.key,
             burn_account.key,
             mint.key,
@@ -489,7 +489,7 @@ impl Processor {
         invoke(&ix, &[burn_account, mint, authority, token_program])
     }
 
-    /// Issue a spl_token `MintTo` instruction.
+    /// Issue a tpl_token `MintTo` instruction.
     #[allow(clippy::too_many_arguments)]
     fn token_mint_to<'a>(
         stake_pool: &Pubkey,
@@ -505,7 +505,7 @@ impl Processor {
         let authority_signature_seeds = [&me_bytes[..32], authority_type, &[bump_seed]];
         let signers = &[&authority_signature_seeds[..]];
 
-        let ix = spl_token::instruction::mint_to(
+        let ix = tpl_token::instruction::mint_to(
             token_program.key,
             mint.key,
             destination.key,
@@ -517,7 +517,7 @@ impl Processor {
         invoke_signed(&ix, &[mint, destination, authority, token_program], signers)
     }
 
-    /// Issue a spl_token `Transfer` instruction.
+    /// Issue a tpl_token `Transfer` instruction.
     #[allow(clippy::too_many_arguments)]
     fn token_transfer<'a>(
         token_program: AccountInfo<'a>,
@@ -526,7 +526,7 @@ impl Processor {
         authority: AccountInfo<'a>,
         amount: u64,
     ) -> Result<(), ProgramError> {
-        let ix = spl_token::instruction::transfer(
+        let ix = tpl_token::instruction::transfer(
             token_program.key,
             source.key,
             destination.key,
@@ -543,7 +543,7 @@ impl Processor {
         system_program: AccountInfo<'a>,
         amount: u64,
     ) -> Result<(), ProgramError> {
-        let ix = solana_program::system_instruction::transfer(source.key, destination.key, amount);
+        let ix = trezoa_program::system_instruction::transfer(source.key, destination.key, amount);
         invoke(&ix, &[source, destination, system_program])
     }
 
@@ -632,10 +632,10 @@ impl Processor {
             return Err(StakePoolError::FeeTooHigh.into());
         }
 
-        if *token_program_info.key != spl_token::id() {
+        if *token_program_info.key != tpl_token::id() {
             msg!(
-                "Only the SPL token program is currently supported, expected {}, received {}",
-                spl_token::id(),
+                "Only the TPL token program is currently supported, expected {}, received {}",
+                tpl_token::id(),
                 *token_program_info.key
             );
             return Err(ProgramError::IncorrectProgramId);
@@ -650,7 +650,7 @@ impl Processor {
         }
 
         if *pool_mint_info.key
-            != spl_token::state::Account::unpack_from_slice(&manager_fee_info.data.borrow())?.mint
+            != tpl_token::state::Account::unpack_from_slice(&manager_fee_info.data.borrow())?.mint
         {
             return Err(StakePoolError::WrongAccountMint.into());
         }
@@ -2621,7 +2621,7 @@ impl Processor {
         if let stake::state::StakeState::Initialized(meta) = stake_state {
             let minimum_reserve_lamports = minimum_reserve_lamports(&meta);
             if new_reserve_lamports < minimum_reserve_lamports {
-                msg!("Attempting to withdraw {} lamports, maximum possible SOL withdrawal is {} lamports",
+                msg!("Attempting to withdraw {} lamports, maximum possible TRZ withdrawal is {} lamports",
                     withdraw_lamports,
                     reserve_stake_info.lamports().saturating_sub(minimum_reserve_lamports)
                 );
@@ -2699,7 +2699,7 @@ impl Processor {
         }
 
         if stake_pool.pool_mint
-            != spl_token::state::Account::unpack_from_slice(&new_manager_fee_info.data.borrow())?
+            != tpl_token::state::Account::unpack_from_slice(&new_manager_fee_info.data.borrow())?
                 .mint
         {
             return Err(StakePoolError::WrongAccountMint.into());
@@ -2920,7 +2920,7 @@ impl Processor {
     }
 }
 
-impl PrintProgramError for StakePoolError {
+itpl PrintProgramError for StakePoolError {
     fn print<E>(&self)
     where
         E: 'static + std::error::Error + DecodeError<E> + PrintProgramError + FromPrimitive,
@@ -2959,11 +2959,11 @@ impl PrintProgramError for StakePoolError {
             StakePoolError::WithdrawalTooSmall => msg!("Error: Not enough pool tokens provided to withdraw 1-lamport stake"),
             StakePoolError::DepositTooSmall => msg!("Error: Not enough lamports provided for deposit to result in one pool token"),
             StakePoolError::InvalidStakeDepositAuthority => msg!("Error: Provided stake deposit authority does not match the program's"),
-            StakePoolError::InvalidSolDepositAuthority => msg!("Error: Provided sol deposit authority does not match the program's"),
+            StakePoolError::InvalidSolDepositAuthority => msg!("Error: Provided trz deposit authority does not match the program's"),
             StakePoolError::InvalidPreferredValidator => msg!("Error: Provided preferred validator is invalid"),
             StakePoolError::TransientAccountInUse => msg!("Error: Provided validator stake account already has a transient stake account in use"),
-            StakePoolError::InvalidSolWithdrawAuthority => msg!("Error: Provided sol withdraw authority does not match the program's"),
-            StakePoolError::SolWithdrawalTooLarge => msg!("Error: Too much SOL withdrawn from the stake pool's reserve account"),
+            StakePoolError::InvalidSolWithdrawAuthority => msg!("Error: Provided trz withdraw authority does not match the program's"),
+            StakePoolError::SolWithdrawalTooLarge => msg!("Error: Too much TRZ withdrawn from the stake pool's reserve account"),
         }
     }
 }

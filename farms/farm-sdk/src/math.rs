@@ -1,7 +1,7 @@
 //! Common math routines.
 
 use {
-    solana_program::{msg, program_error::ProgramError},
+    trezoa_program::{msg, program_error::ProgramError},
     std::fmt::Display,
 };
 

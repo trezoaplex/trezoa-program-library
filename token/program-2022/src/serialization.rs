@@ -7,7 +7,7 @@ pub mod coption_fromstr {
             de::{Error, Unexpected, Visitor},
             Deserializer, Serializer,
         },
-        solana_program::program_option::COption,
+        trezoa_program::program_option::COption,
         std::{
             fmt::{self, Display},
             marker::PhantomData,
@@ -31,7 +31,7 @@ pub mod coption_fromstr {
         s: PhantomData<T>,
     }
 
-    impl<'de, T> Visitor<'de> for COptionVisitor<T>
+    itpl<'de, T> Visitor<'de> for COptionVisitor<T>
     where
         T: FromStr,
     {

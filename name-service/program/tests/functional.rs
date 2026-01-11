@@ -1,11 +1,11 @@
 #![cfg(feature = "test-bpf")]
 use std::str::FromStr;
 
-use solana_program::{instruction::Instruction, program_pack::Pack, pubkey::Pubkey};
-use solana_program_test::{processor, tokio, ProgramTest, ProgramTestContext};
+use trezoa_program::{instruction::Instruction, program_pack::Pack, pubkey::Pubkey};
+use trezoa_program_test::{processor, tokio, ProgramTest, ProgramTestContext};
 
-use solana_program::hash::hashv;
-use solana_sdk::{
+use trezoa_program::hash::hashv;
+use trezoa_sdk::{
     signature::{Keypair, Signer},
     transaction::Transaction,
     transport::TransportError,

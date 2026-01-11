@@ -1,15 +1,15 @@
 //! Native treasury account
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::pubkey::Pubkey;
+use trezoa_program::pubkey::Pubkey;
 use spl_governance_tools::account::AccountMaxSize;
 
 /// Treasury account
-/// The account has no data and can be used as a payer for instruction signed by Governance PDAs or as a native SOL treasury
+/// The account has no data and can be used as a payer for instruction signed by Governance PDAs or as a native TRZ treasury
 #[derive(Clone, Debug, PartialEq, BorshDeserialize, BorshSerialize, BorshSchema)]
 pub struct NativeTreasury {}
 
-impl AccountMaxSize for NativeTreasury {
+itpl AccountMaxSize for NativeTreasury {
     fn get_max_size(&self) -> Option<usize> {
         Some(0)
     }

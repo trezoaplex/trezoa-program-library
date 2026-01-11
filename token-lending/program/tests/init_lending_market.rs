@@ -3,21 +3,21 @@
 mod helpers;
 
 use helpers::*;
-use solana_program_test::*;
-use solana_sdk::{
+use trezoa_program_test::*;
+use trezoa_sdk::{
     instruction::InstructionError,
     signature::Signer,
     transaction::{Transaction, TransactionError},
 };
-use spl_token_lending::{
+use tpl_token_lending::{
     error::LendingError, instruction::init_lending_market, processor::process_instruction,
 };
 
 #[tokio::test]
 async fn test_success() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
@@ -34,8 +34,8 @@ async fn test_success() {
 #[tokio::test]
 async fn test_already_initialized() {
     let mut test = ProgramTest::new(
-        "spl_token_lending",
-        spl_token_lending::id(),
+        "tpl_token_lending",
+        tpl_token_lending::id(),
         processor!(process_instruction),
     );
 
@@ -44,7 +44,7 @@ async fn test_already_initialized() {
 
     let mut transaction = Transaction::new_with_payer(
         &[init_lending_market(
-            spl_token_lending::id(),
+            tpl_token_lending::id(),
             existing_market.owner.pubkey(),
             existing_market.quote_currency,
             existing_market.pubkey,

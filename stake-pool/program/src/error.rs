@@ -2,7 +2,7 @@
 
 use {
     num_derive::FromPrimitive,
-    solana_program::{decode_error::DecodeError, program_error::ProgramError},
+    trezoa_program::{decode_error::DecodeError, program_error::ProgramError},
     thiserror::Error,
 };
 
@@ -115,7 +115,7 @@ pub enum StakePoolError {
     /// Provided stake deposit authority does not match the program's
     #[error("InvalidStakeDepositAuthority")]
     InvalidStakeDepositAuthority,
-    /// Provided sol deposit authority does not match the program's
+    /// Provided trz deposit authority does not match the program's
     #[error("InvalidSolDepositAuthority")]
     InvalidSolDepositAuthority,
     /// Provided preferred validator is invalid
@@ -124,21 +124,21 @@ pub enum StakePoolError {
     /// Provided validator stake account already has a transient stake account in use
     #[error("TransientAccountInUse")]
     TransientAccountInUse,
-    /// Provided sol withdraw authority does not match the program's
+    /// Provided trz withdraw authority does not match the program's
     #[error("InvalidSolWithdrawAuthority")]
     InvalidSolWithdrawAuthority,
 
     // 35.
-    /// Too much SOL withdrawn from the stake pool's reserve account
+    /// Too much TRZ withdrawn from the stake pool's reserve account
     #[error("SolWithdrawalTooLarge")]
     SolWithdrawalTooLarge,
 }
-impl From<StakePoolError> for ProgramError {
+itpl From<StakePoolError> for ProgramError {
     fn from(e: StakePoolError) -> Self {
         ProgramError::Custom(e as u32)
     }
 }
-impl<T> DecodeError<T> for StakePoolError {
+itpl<T> DecodeError<T> for StakePoolError {
     fn type_of() -> &'static str {
         "Stake Pool Error"
     }

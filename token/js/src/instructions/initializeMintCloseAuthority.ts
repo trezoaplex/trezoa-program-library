@@ -1,6 +1,6 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { publicKey } from '@solana/buffer-layout-utils';
-import { AccountMeta, PublicKey, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { publicKey } from '@trezoa/buffer-layout-utils';
+import { AccountMeta, PublicKey, TransactionInstruction } from '@trezoa/web3.js';
 import {
     TokenUnsupportedInstructionError,
     TokenInvalidInstructionDataError,
@@ -30,7 +30,7 @@ export const initializeMintCloseAuthorityInstructionData = struct<InitializeMint
  *
  * @param mint            Token mint account
  * @param closeAuthority  Optional authority that can close the mint
- * @param programId       SPL Token program account
+ * @param programId       TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -73,7 +73,7 @@ export interface DecodedInitializeMintCloseAuthorityInstruction {
  * Decode an InitializeMintCloseAuthority instruction and validate it
  *
  * @param instruction Transaction instruction to decode
- * @param programId   SPL Token program account
+ * @param programId   TPL Token program account
  *
  * @return Decoded, valid instruction
  */

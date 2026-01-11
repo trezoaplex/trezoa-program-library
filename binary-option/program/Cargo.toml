@@ -9,9 +9,9 @@ no-entrypoint = []
 test-bpf = []
 
 [dependencies]
-solana-program = "1.10.29"
+trezoa-program = "1.10.29"
 thiserror = "1.0"
-spl-token = {version = "3.1.1", path = "../../token/program", features = ["no-entrypoint"]}
+tpl-token = {version = "3.1.1", path = "../../token/program", features = ["no-entrypoint"]}
 arrayref = "0.3.6"
 borsh = "0.9"
 uint = "0.9"

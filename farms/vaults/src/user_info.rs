@@ -2,14 +2,14 @@
 
 use {
     crate::clock,
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         math::checked_add,
         refdb,
         refdb::{RefDB, Reference, ReferenceType},
         string::{str_to_as64, ArrayString64},
         vault::Vault,
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, clock::UnixTimestamp, entrypoint::ProgramResult,
         program_error::ProgramError, pubkey::Pubkey,
     },
@@ -21,7 +21,7 @@ pub struct UserInfo<'a, 'b> {
     pub data: RefMut<'a, &'b mut [u8]>,
 }
 
-impl<'a, 'b> UserInfo<'a, 'b> {
+itpl<'a, 'b> UserInfo<'a, 'b> {
     pub const LEN: usize = 681; //StorageType::get_storage_size_for_records(ReferenceType::U64, 8);
     pub const LAST_DEPOSIT_INDEX: usize = 0;
     pub const LAST_WITHDRAWAL_INDEX: usize = 1;

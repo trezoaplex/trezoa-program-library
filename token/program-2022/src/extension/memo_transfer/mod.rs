@@ -6,7 +6,7 @@ use {
         state::Account,
     },
     bytemuck::{Pod, Zeroable},
-    solana_program::{
+    trezoa_program::{
         instruction::get_processed_sibling_instruction, program_error::ProgramError, pubkey::Pubkey,
     },
 };
@@ -24,7 +24,7 @@ pub struct MemoTransfer {
     /// Require transfers into this account to be accompanied by a memo
     pub require_incoming_transfer_memos: PodBool,
 }
-impl Extension for MemoTransfer {
+itpl Extension for MemoTransfer {
     const TYPE: ExtensionType = ExtensionType::MemoTransfer;
 }
 

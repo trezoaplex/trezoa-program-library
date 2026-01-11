@@ -1,6 +1,6 @@
 //! Program state processor
 
-use solana_program::{
+use trezoa_program::{
     account_info::{next_account_info, AccountInfo},
     clock::Clock,
     entrypoint::ProgramResult,
@@ -116,7 +116,7 @@ pub fn process_relinquish_vote(program_id: &Pubkey, accounts: &[AccountInfo]) ->
             .checked_sub(1)
             .unwrap();
     } else {
-        // After Proposal voting time ends and it's not tipped then it enters implicit (time based) Finalizing state
+        // After Proposal voting time ends and it's not tipped then it enters itplicit (time based) Finalizing state
         // and releasing tokens in this state should be disallowed
         // In other words releasing tokens is only possible once Proposal is manually finalized using FinalizeVote
         if proposal_data.state == ProposalState::Voting {

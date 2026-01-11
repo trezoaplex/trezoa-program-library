@@ -1,12 +1,12 @@
 //! Unstake LP tokens from a Raydium farm instruction
 
 use {
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         id::zero,
         instruction::raydium::RaydiumUnstake,
         program::{account, protocol::raydium},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         entrypoint::ProgramResult,
         instruction::{AccountMeta, Instruction},
@@ -33,7 +33,7 @@ pub fn unstake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         farm_reward_token_a_account,
         farm_reward_token_b_account,
         clock_id,
-        spl_token_id,
+        tpl_token_id,
         farm_id,
         farm_authority
         ] = accounts
@@ -60,7 +60,7 @@ pub fn unstake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         raydium_accounts.push(AccountMeta::new(*user_reward_token_a_account.key, false));
         raydium_accounts.push(AccountMeta::new(*farm_reward_token_a_account.key, false));
         raydium_accounts.push(AccountMeta::new_readonly(*clock_id.key, false));
-        raydium_accounts.push(AccountMeta::new_readonly(*spl_token_id.key, false));
+        raydium_accounts.push(AccountMeta::new_readonly(*tpl_token_id.key, false));
         if dual_rewards {
             raydium_accounts.push(AccountMeta::new(*user_reward_token_b_account.key, false));
             raydium_accounts.push(AccountMeta::new(*farm_reward_token_b_account.key, false));
@@ -102,6 +102,6 @@ pub fn unstake(accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         return Err(ProgramError::NotEnoughAccountKeys);
     }
 
-    msg!("AmmInstruction::Unstake complete");
+    msg!("AmmInstruction::Unstake cotplete");
     Ok(())
 }

@@ -1,6 +1,6 @@
 use {
     borsh::{BorshDeserialize, BorshSerialize},
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo,
         msg,
         program_error::ProgramError,
@@ -21,15 +21,15 @@ pub struct NameRecordHeader {
     // The owner of this name
     pub owner: Pubkey,
 
-    // The class of data this account represents (DNS record, twitter handle, SPL Token name/symbol, etc)
+    // The class of data this account represents (DNS record, twitter handle, TPL Token name/symbol, etc)
     //
     // If `Pubkey::default()` the data is unspecified.
     pub class: Pubkey,
 }
 
-impl Sealed for NameRecordHeader {}
+itpl Sealed for NameRecordHeader {}
 
-impl Pack for NameRecordHeader {
+itpl Pack for NameRecordHeader {
     const LEN: usize = 96;
 
     fn pack_into_slice(&self, dst: &mut [u8]) {
@@ -46,7 +46,7 @@ impl Pack for NameRecordHeader {
     }
 }
 
-impl IsInitialized for NameRecordHeader {
+itpl IsInitialized for NameRecordHeader {
     fn is_initialized(&self) -> bool {
         self.owner == Pubkey::default()
     }
@@ -59,7 +59,7 @@ pub fn write_data(account: &AccountInfo, input: &[u8], offset: usize) {
 
 ////////////////////////////////////////////////////////////
 
-pub const HASH_PREFIX: &str = "SPL Name Service";
+pub const HASH_PREFIX: &str = "TPL Name Service";
 
 ////////////////////////////////////////////////////////////
 

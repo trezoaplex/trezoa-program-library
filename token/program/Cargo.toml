@@ -1,9 +1,9 @@
 [package]
-name = "spl-token"
+name = "tpl-token"
 version = "3.3.0"
-description = "Solana Program Library Token"
-authors = ["Solana Maintainers <maintainers@solana.foundation>"]
-repository = "https://github.com/solana-labs/solana-program-library"
+description = "Trezoa Program Library Token"
+authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
+repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 exclude = ["js/**"]
@@ -18,14 +18,14 @@ bytemuck = "1.7.2"
 num-derive = "0.3"
 num-traits = "0.2"
 num_enum = "0.5.4"
-solana-program = "1.10.29"
+trezoa-program = "1.10.29"
 thiserror = "1.0"
 
 [dev-dependencies]
 lazy_static = "1.4.0"
 serial_test = "0.5.1"
-solana-program-test = "1.10.29"
-solana-sdk = "1.10.29"
+trezoa-program-test = "1.10.29"
+trezoa-sdk = "1.10.29"
 
 [lib]
 crate-type = ["cdylib", "lib"]

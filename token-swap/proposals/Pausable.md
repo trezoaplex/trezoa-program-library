@@ -1,6 +1,6 @@
 # Pausable & Ownable 
 
-Implement two programs for SPL that can be used to extend contracts with ability to pause, resume and check for the owner before instructions are executed.
+Itplement two programs for TPL that can be used to extend contracts with ability to pause, resume and check for the owner before instructions are executed.
 
 An Owner program with the instructions you've listed:
 
@@ -19,8 +19,8 @@ Given an Owner program, compose it with the Pause program.
 
 Note: only owner can pause/resume normal operations
 
-For both programs provide example usage from other programs via CPI and unit tests.
+For both programs provide exatple usage from other programs via CPI and unit tests.
 
 Links: 
-* [Pausable solidity contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/24a0bc23cfe3fbc76f8f2510b78af1e948ae6651/contracts/security/Pausable.sol)
-* [Ownable solidity contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/24a0bc23cfe3fbc76f8f2510b78af1e948ae6651/contracts/access/Ownable.sol)
+* [Pausable solidity contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/24a0bc23cfe3fbc76f8f2510b78af1e948ae6651/contracts/security/Pausable.trz)
+* [Ownable solidity contract](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/24a0bc23cfe3fbc76f8f2510b78af1e948ae6651/contracts/access/Ownable.trz)

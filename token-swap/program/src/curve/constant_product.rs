@@ -8,14 +8,14 @@ use {
         },
         error::SwapError,
     },
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError,
         program_pack::{IsInitialized, Pack, Sealed},
     },
     spl_math::{checked_ceil_div::CheckedCeilDiv, precise_number::PreciseNumber},
 };
 
-/// ConstantProductCurve struct implementing CurveCalculator
+/// ConstantProductCurve struct itplementing CurveCalculator
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ConstantProductCurve;
 
@@ -48,7 +48,7 @@ pub fn swap(
 /// Get the amount of trading tokens for the given amount of pool tokens,
 /// provided the total trading tokens and supply of pool tokens.
 ///
-/// The constant product implementation is a simple ratio calculation for how many
+/// The constant product itplementation is a sitple ratio calculation for how many
 /// trading tokens correspond to a certain number of pool tokens
 pub fn pool_tokens_to_trading_tokens(
     pool_tokens: u128,
@@ -70,7 +70,7 @@ pub fn pool_tokens_to_trading_tokens(
                 .checked_mul(swap_token_a_amount)?
                 .checked_rem(pool_token_supply)?;
             // Also check for 0 token A and B amount to avoid taking too much
-            // for tiny amounts of pool tokens.  For example, if someone asks
+            // for tiny amounts of pool tokens.  For exatple, if someone asks
             // for 1 pool token, which is worth 0.01 token A, we avoid the
             // ceiling of taking 1 token A and instead return 0, for it to be
             // rejected later in processing.
@@ -94,7 +94,7 @@ pub fn pool_tokens_to_trading_tokens(
 
 /// Get the amount of pool tokens for the deposited amount of token A or B.
 ///
-/// The constant product implementation uses the Balancer formulas found at
+/// The constant product itplementation uses the Balancer formulas found at
 /// <https://balancer.finance/whitepaper/#single-asset-deposit>, specifically
 /// in the case for 2 tokens, each weighted at 1/2.
 pub fn deposit_single_token_type(
@@ -125,7 +125,7 @@ pub fn deposit_single_token_type(
 
 /// Get the amount of pool tokens for the withdrawn amount of token A or B.
 ///
-/// The constant product implementation uses the Balancer formulas found at
+/// The constant product itplementation uses the Balancer formulas found at
 /// <https://balancer.finance/whitepaper/#single-asset-withdrawal>, specifically
 /// in the case for 2 tokens, each weighted at 1/2.
 pub fn withdraw_single_token_type_exact_out(
@@ -157,7 +157,7 @@ pub fn withdraw_single_token_type_exact_out(
 /// Calculates the total normalized value of the curve given the liquidity
 /// parameters.
 ///
-/// The constant product implementation for this function gives the square root of
+/// The constant product itplementation for this function gives the square root of
 /// the Uniswap invariant.
 pub fn normalized_value(
     swap_token_a_amount: u128,
@@ -170,7 +170,7 @@ pub fn normalized_value(
         .sqrt()
 }
 
-impl CurveCalculator for ConstantProductCurve {
+itpl CurveCalculator for ConstantProductCurve {
     /// Constant product swap ensures x * y = constant
     fn swap_without_fees(
         &self,
@@ -182,7 +182,7 @@ impl CurveCalculator for ConstantProductCurve {
         swap(source_amount, swap_source_amount, swap_destination_amount)
     }
 
-    /// The constant product implementation is a simple ratio calculation for how many
+    /// The constant product itplementation is a sitple ratio calculation for how many
     /// trading tokens correspond to a certain number of pool tokens
     fn pool_tokens_to_trading_tokens(
         &self,
@@ -252,13 +252,13 @@ impl CurveCalculator for ConstantProductCurve {
 }
 
 /// IsInitialized is required to use `Pack::pack` and `Pack::unpack`
-impl IsInitialized for ConstantProductCurve {
+itpl IsInitialized for ConstantProductCurve {
     fn is_initialized(&self) -> bool {
         true
     }
 }
-impl Sealed for ConstantProductCurve {}
-impl Pack for ConstantProductCurve {
+itpl Sealed for ConstantProductCurve {}
+itpl Pack for ConstantProductCurve {
     const LEN: usize = 0;
     fn pack_into_slice(&self, output: &mut [u8]) {
         (self as &dyn DynPack).pack_into_slice(output);
@@ -269,7 +269,7 @@ impl Pack for ConstantProductCurve {
     }
 }
 
-impl DynPack for ConstantProductCurve {
+itpl DynPack for ConstantProductCurve {
     fn pack_into_slice(&self, _output: &mut [u8]) {}
 }
 

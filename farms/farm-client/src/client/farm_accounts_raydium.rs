@@ -1,15 +1,15 @@
-//! Solana Farm Client Raydium Farms accounts builder
+//! Trezoa Farm Client Raydium Farms accounts builder
 
 use {
     crate::error::FarmClientError,
-    solana_farm_sdk::{farm::FarmRoute, id::zero},
-    solana_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey, sysvar},
+    trezoa_farm_sdk::{farm::FarmRoute, id::zero},
+    trezoa_sdk::{instruction::AccountMeta, program_error::ProgramError, pubkey::Pubkey, sysvar},
     std::vec::Vec,
 };
 
 use super::FarmClient;
 
-impl FarmClient {
+itpl FarmClient {
     /// Returns instruction accounts for tokens staking in a Raydium farm
     pub fn get_stake_accounts_raydium(
         &self,
@@ -70,7 +70,7 @@ impl FarmClient {
                 false,
             ));
             accounts.push(AccountMeta::new_readonly(sysvar::clock::id(), false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(farm_id, false));
             accounts.push(AccountMeta::new_readonly(farm_authority, false));
         }
@@ -138,7 +138,7 @@ impl FarmClient {
                 false,
             ));
             accounts.push(AccountMeta::new_readonly(sysvar::clock::id(), false));
-            accounts.push(AccountMeta::new_readonly(spl_token::id(), false));
+            accounts.push(AccountMeta::new_readonly(tpl_token::id(), false));
             accounts.push(AccountMeta::new(farm_id, false));
             accounts.push(AccountMeta::new_readonly(farm_authority, false));
         }

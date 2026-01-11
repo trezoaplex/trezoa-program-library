@@ -2,7 +2,7 @@ use {
     crate::error::NameServiceError,
     crate::processor::Processor,
     num_traits::FromPrimitive,
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, decode_error::DecodeError, entrypoint,
         entrypoint::ProgramResult, msg, program_error::PrintProgramError, pubkey::Pubkey,
     },
@@ -24,7 +24,7 @@ pub fn process_instruction(
     Ok(())
 }
 
-impl PrintProgramError for NameServiceError {
+itpl PrintProgramError for NameServiceError {
     fn print<E>(&self)
     where
         E: 'static + std::error::Error + DecodeError<E> + PrintProgramError + FromPrimitive,

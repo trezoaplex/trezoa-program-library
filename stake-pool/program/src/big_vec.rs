@@ -3,7 +3,7 @@
 use {
     arrayref::array_ref,
     borsh::{BorshDeserialize, BorshSerialize},
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError, program_memory::sol_memmove, program_pack::Pack,
     },
     std::marker::PhantomData,
@@ -18,7 +18,7 @@ pub struct BigVec<'data> {
 
 const VEC_SIZE_BYTES: usize = 4;
 
-impl<'data> BigVec<'data> {
+itpl<'data> BigVec<'data> {
     /// Get the length of the vector
     pub fn len(&self) -> u32 {
         let vec_len = array_ref![self.data, 0, VEC_SIZE_BYTES];
@@ -195,7 +195,7 @@ pub struct Iter<'data, 'vec, T> {
     phantom: PhantomData<T>,
 }
 
-impl<'data, 'vec, T: Pack + 'data> Iterator for Iter<'data, 'vec, T> {
+itpl<'data, 'vec, T: Pack + 'data> Iterator for Iter<'data, 'vec, T> {
     type Item = &'data T;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -222,7 +222,7 @@ pub struct IterMut<'data, 'vec, T> {
     phantom: PhantomData<T>,
 }
 
-impl<'data, 'vec, T: Pack + 'data> Iterator for IterMut<'data, 'vec, T> {
+itpl<'data, 'vec, T: Pack + 'data> Iterator for IterMut<'data, 'vec, T> {
     type Item = &'data mut T;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -244,7 +244,7 @@ impl<'data, 'vec, T: Pack + 'data> Iterator for IterMut<'data, 'vec, T> {
 mod tests {
     use {
         super::*,
-        solana_program::{program_memory::sol_memcmp, program_pack::Sealed},
+        trezoa_program::{program_memory::sol_memcmp, program_pack::Sealed},
     };
 
     #[derive(Debug, PartialEq)]
@@ -252,9 +252,9 @@ mod tests {
         value: u64,
     }
 
-    impl Sealed for TestStruct {}
+    itpl Sealed for TestStruct {}
 
-    impl Pack for TestStruct {
+    itpl Pack for TestStruct {
         const LEN: usize = 8;
         fn pack_into_slice(&self, data: &mut [u8]) {
             let mut data = data;
@@ -267,7 +267,7 @@ mod tests {
         }
     }
 
-    impl TestStruct {
+    itpl TestStruct {
         fn new(value: u64) -> Self {
             Self { value }
         }

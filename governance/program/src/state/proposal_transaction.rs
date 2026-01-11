@@ -13,7 +13,7 @@ use crate::{
     PROGRAM_AUTHORITY_SEED,
 };
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::AccountInfo,
     borsh::try_from_slice_unchecked,
     clock::UnixTimestamp,
@@ -46,7 +46,7 @@ pub struct AccountMetaData {
     pub is_writable: bool,
 }
 
-impl From<Instruction> for InstructionData {
+itpl From<Instruction> for InstructionData {
     fn from(instruction: Instruction) -> Self {
         InstructionData {
             program_id: instruction.program_id,
@@ -64,7 +64,7 @@ impl From<Instruction> for InstructionData {
     }
 }
 
-impl From<&InstructionData> for Instruction {
+itpl From<&InstructionData> for Instruction {
     fn from(instruction: &InstructionData) -> Self {
         Instruction {
             program_id: instruction.program_id,
@@ -102,7 +102,7 @@ pub struct ProposalTransactionV2 {
 
     /// Instructions to execute
     /// The instructions will be signed by Governance PDA the Proposal belongs to
-    // For example for ProgramGovernance the instruction to upgrade program will be signed by ProgramGovernance PDA
+    // For exatple for ProgramGovernance the instruction to upgrade program will be signed by ProgramGovernance PDA
     // All instructions will be executed within a single transaction
     pub instructions: Vec<InstructionData>,
 
@@ -117,7 +117,7 @@ pub struct ProposalTransactionV2 {
     pub reserved_v2: [u8; 8],
 }
 
-impl AccountMaxSize for ProposalTransactionV2 {
+itpl AccountMaxSize for ProposalTransactionV2 {
     fn get_max_size(&self) -> Option<usize> {
         let instructions_size = self
             .instructions
@@ -129,13 +129,13 @@ impl AccountMaxSize for ProposalTransactionV2 {
     }
 }
 
-impl IsInitialized for ProposalTransactionV2 {
+itpl IsInitialized for ProposalTransactionV2 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::ProposalTransactionV2
     }
 }
 
-impl ProposalTransactionV2 {
+itpl ProposalTransactionV2 {
     /// Serializes account into the target buffer
     pub fn serialize<W: Write>(self, writer: &mut W) -> Result<(), ProgramError> {
         if self.account_type == GovernanceAccountType::ProposalTransactionV2 {
@@ -217,7 +217,7 @@ pub fn get_proposal_transaction_data(
         return Ok(ProposalTransactionV2 {
             account_type,
             proposal: proposal_transaction_data_v1.proposal,
-            option_index: 0, // V1 has a single implied option at index 0
+            option_index: 0, // V1 has a single itplied option at index 0
             transaction_index: proposal_transaction_data_v1.instruction_index,
             hold_up_time: proposal_transaction_data_v1.hold_up_time,
             instructions: vec![proposal_transaction_data_v1.instruction],
@@ -251,7 +251,7 @@ mod test {
 
     use std::str::FromStr;
 
-    use solana_program::{bpf_loader_upgradeable, clock::Epoch};
+    use trezoa_program::{bpf_loader_upgradeable, clock::Epoch};
 
     use super::*;
 

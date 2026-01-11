@@ -1,7 +1,7 @@
 //! VoterWeight Addin interface
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::{clock::Slot, program_pack::IsInitialized, pubkey::Pubkey};
+use trezoa_program::{clock::Slot, program_pack::IsInitialized, pubkey::Pubkey};
 use spl_governance_tools::account::AccountMaxSize;
 
 /// The governance action VoterWeight is evaluated for
@@ -29,7 +29,7 @@ pub enum VoterWeightAction {
 #[derive(Clone, Debug, PartialEq, BorshDeserialize, BorshSerialize, BorshSchema)]
 pub struct VoterWeightRecord {
     /// VoterWeightRecord discriminator sha256("account:VoterWeightRecord")[..8]
-    /// Note: The discriminator size must match the addin implementing program discriminator size
+    /// Note: The discriminator size must match the addin itplementing program discriminator size
     /// to ensure it's stored in the private space of the account data and it's unique
     pub account_discriminator: [u8; 8],
 
@@ -51,7 +51,7 @@ pub struct VoterWeightRecord {
 
     /// The slot when the voting weight expires
     /// It should be set to None if the weight never expires
-    /// If the voter weight decays with time, for example for time locked based weights, then the expiry must be set
+    /// If the voter weight decays with time, for exatple for time locked based weights, then the expiry must be set
     /// As a common pattern Revise instruction to update the weight should be invoked before governance instruction within the same transaction
     /// and the expiry set to the current slot to provide up to date weight
     pub voter_weight_expiry: Option<Slot>,
@@ -63,7 +63,7 @@ pub struct VoterWeightRecord {
 
     /// The target the voter's weight  action pertains to
     /// It allows to provided voter's weight specific to the target the weight is evaluated for
-    /// For example when addin supplies weight to vote on a particular proposal then it must specify the proposal as the action target
+    /// For exatple when addin supplies weight to vote on a particular proposal then it must specify the proposal as the action target
     /// When the target is provided then the governance program asserts the target is the same as specified by the addin
     pub weight_action_target: Option<Pubkey>,
 
@@ -71,17 +71,17 @@ pub struct VoterWeightRecord {
     pub reserved: [u8; 8],
 }
 
-impl VoterWeightRecord {
+itpl VoterWeightRecord {
     /// sha256("account:VoterWeightRecord")[..8]
     pub const ACCOUNT_DISCRIMINATOR: [u8; 8] = [46, 249, 155, 75, 153, 248, 116, 9];
 }
 
-impl AccountMaxSize for VoterWeightRecord {}
+itpl AccountMaxSize for VoterWeightRecord {}
 
-impl IsInitialized for VoterWeightRecord {
+itpl IsInitialized for VoterWeightRecord {
     fn is_initialized(&self) -> bool {
         self.account_discriminator == VoterWeightRecord::ACCOUNT_DISCRIMINATOR
-            // Check for legacy discriminator which is not compatible with Anchor but is used by older plugins
+            // Check for legacy discriminator which is not compatible with Trezoa but is used by older plugins
             || self.account_discriminator == *b"2ef99b4b"
     }
 }

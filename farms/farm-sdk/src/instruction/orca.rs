@@ -5,7 +5,7 @@
 use {
     crate::pack::check_data_len,
     arrayref::{array_mut_ref, mut_array_refs},
-    solana_program::program_error::ProgramError,
+    trezoa_program::program_error::ProgramError,
 };
 
 #[repr(u8)]
@@ -36,7 +36,7 @@ pub struct OrcaUnstake {
 #[derive(Clone, Copy, Debug)]
 pub struct OrcaHarvest {}
 
-impl OrcaUserInit {
+itpl OrcaUserInit {
     pub const LEN: usize = 1;
 
     pub fn get_size(&self) -> usize {
@@ -62,7 +62,7 @@ impl OrcaUserInit {
     }
 }
 
-impl OrcaStake {
+itpl OrcaStake {
     pub const LEN: usize = 9;
 
     pub fn get_size(&self) -> usize {
@@ -92,7 +92,7 @@ impl OrcaStake {
     }
 }
 
-impl OrcaUnstake {
+itpl OrcaUnstake {
     pub const LEN: usize = 9;
 
     pub fn get_size(&self) -> usize {
@@ -122,7 +122,7 @@ impl OrcaUnstake {
     }
 }
 
-impl OrcaHarvest {
+itpl OrcaHarvest {
     pub const LEN: usize = 1;
 
     pub fn get_size(&self) -> usize {

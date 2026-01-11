@@ -1,7 +1,7 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program::pubkey::Pubkey;
-use solana_program_test::*;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program_test::*;
 
 mod program_test;
 
@@ -267,7 +267,7 @@ async fn test_create_governance_with_voter_weight_action_error() {
         .await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(
+        .with_voter_weight_addin_record_itpl(
             &mut token_owner_record_cookie,
             100,
             None,
@@ -305,7 +305,7 @@ async fn test_create_governance_with_voter_weight_expiry_error() {
         .await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(
+        .with_voter_weight_addin_record_itpl(
             &mut token_owner_record_cookie,
             100,
             Some(1), // Past slot
@@ -345,7 +345,7 @@ async fn test_cast_vote_with_voter_weight_action_error() {
         .await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(&mut token_owner_record_cookie, 100, None, None, None)
+        .with_voter_weight_addin_record_itpl(&mut token_owner_record_cookie, 100, None, None, None)
         .await
         .unwrap();
 
@@ -366,7 +366,7 @@ async fn test_cast_vote_with_voter_weight_action_error() {
     governance_test.advance_clock().await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(
+        .with_voter_weight_addin_record_itpl(
             &mut token_owner_record_cookie,
             100,
             None,
@@ -401,7 +401,7 @@ async fn test_create_governance_with_voter_weight_action_target_error() {
         .await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(
+        .with_voter_weight_addin_record_itpl(
             &mut token_owner_record_cookie,
             100,
             None,
@@ -444,7 +444,7 @@ async fn test_create_proposal_with_voter_weight_action_error() {
         .await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(
+        .with_voter_weight_addin_record_itpl(
             &mut token_owner_record_cookie,
             100,
             None,
@@ -491,7 +491,7 @@ async fn test_create_governance_with_voter_weight_record() {
     let clock = governance_test.bench.get_clock().await;
 
     governance_test
-        .with_voter_weight_addin_record_impl(
+        .with_voter_weight_addin_record_itpl(
             &mut token_owner_record_cookie,
             100,
             Some(clock.slot),

@@ -1,5 +1,5 @@
-import { struct, u8 } from '@solana/buffer-layout';
-import { PublicKey, Signer, TransactionInstruction } from '@solana/web3.js';
+import { struct, u8 } from '@trezoa/buffer-layout';
+import { PublicKey, Signer, TransactionInstruction } from '@trezoa/web3.js';
 import { TokenInstruction } from '../../instructions/types';
 import { programSupportsExtensions, TOKEN_2022_PROGRAM_ID } from '../../constants';
 import { TokenUnsupportedInstructionError } from '../../errors';
@@ -27,7 +27,7 @@ export const memoTransferInstructionData = struct<MemoTransferInstructionData>([
  * @param account         Token account to update
  * @param authority       The account's owner/delegate
  * @param signers         The signer account(s)
- * @param programId       SPL Token program account
+ * @param programId       TPL Token program account
  *
  * @return Instruction to add to a transaction
  */
@@ -46,7 +46,7 @@ export function createEnableRequiredMemoTransfersInstruction(
  * @param account         Token account to update
  * @param authority       The account's owner/delegate
  * @param signers         The signer account(s)
- * @param programId       SPL Token program account
+ * @param programId       TPL Token program account
  *
  * @return Instruction to add to a transaction
  */

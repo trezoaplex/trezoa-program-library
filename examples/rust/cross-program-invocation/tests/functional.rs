@@ -2,15 +2,15 @@
 #![cfg(feature = "test-bpf")]
 
 use {
-    solana_program::{
+    trezoa_program::{
         instruction::{AccountMeta, Instruction},
         pubkey::Pubkey,
         rent::Rent,
         system_program,
     },
-    solana_program_test::*,
-    solana_sdk::{account::Account, signature::Signer, transaction::Transaction},
-    spl_example_cross_program_invocation::processor::{process_instruction, SIZE},
+    trezoa_program_test::*,
+    trezoa_sdk::{account::Account, signature::Signer, transaction::Transaction},
+    spl_exatple_cross_program_invocation::processor::{process_instruction, SIZE},
     std::str::FromStr,
 };
 
@@ -20,7 +20,7 @@ async fn test_cross_program_invocation() {
     let (allocated_pubkey, bump_seed) =
         Pubkey::find_program_address(&[b"You pass butter"], &program_id);
     let mut program_test = ProgramTest::new(
-        "spl_example_cross_program_invocation",
+        "spl_exatple_cross_program_invocation",
         program_id,
         processor!(process_instruction),
     );

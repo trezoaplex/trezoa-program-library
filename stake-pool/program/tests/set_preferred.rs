@@ -4,9 +4,9 @@ mod helpers;
 
 use {
     helpers::*,
-    solana_program::hash::Hash,
-    solana_program_test::*,
-    solana_sdk::{
+    trezoa_program::hash::Hash,
+    trezoa_program_test::*,
+    trezoa_sdk::{
         borsh::try_from_slice_unchecked,
         instruction::InstructionError,
         pubkey::Pubkey,
@@ -40,7 +40,7 @@ async fn setup() -> (
         .await
         .unwrap();
 
-    let validator_stake_account = simple_add_validator_to_pool(
+    let validator_stake_account = sitple_add_validator_to_pool(
         &mut banks_client,
         &payer,
         &recent_blockhash,

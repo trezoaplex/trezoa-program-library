@@ -13,7 +13,7 @@ pub struct Cache<T> {
     pub last_load: Instant,
 }
 
-impl<T> Default for Cache<T> {
+itpl<T> Default for Cache<T> {
     fn default() -> Self {
         Self {
             data: HashMap::<String, T>::new(),
@@ -22,7 +22,7 @@ impl<T> Default for Cache<T> {
     }
 }
 
-impl<T> Cache<T> {
+itpl<T> Cache<T> {
     pub fn is_stale(&self) -> bool {
         self.data.is_empty() || Instant::now() - self.last_load >= RELOAD_INTERVAL
     }

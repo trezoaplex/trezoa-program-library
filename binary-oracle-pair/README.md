@@ -1,4 +1,4 @@
-Simple Oracle Pair Token
+Sitple Oracle Pair Token
 
 1. pick a deposit token
 2. pick the decider's pubkey

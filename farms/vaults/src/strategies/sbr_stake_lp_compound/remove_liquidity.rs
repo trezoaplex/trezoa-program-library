@@ -2,18 +2,18 @@
 
 use {
     crate::{traits::RemoveLiquidity, user_info::UserInfo, vault_info::VaultInfo},
-    solana_farm_sdk::{
+    trezoa_farm_sdk::{
         instruction::vault::VaultInstruction,
         program::{account, protocol::saber},
         vault::{Vault, VaultStrategy},
     },
-    solana_program::{
+    trezoa_program::{
         account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError,
         pubkey::Pubkey,
     },
 };
 
-impl RemoveLiquidity for VaultInstruction {
+itpl RemoveLiquidity for VaultInstruction {
     fn remove_liquidity(vault: &Vault, accounts: &[AccountInfo], amount: u64) -> ProgramResult {
         #[allow(clippy::deprecated_cfg_attr)]
         #[cfg_attr(rustfmt, rustfmt_skip)]
@@ -22,7 +22,7 @@ impl RemoveLiquidity for VaultInstruction {
             _vault_metadata,
             vault_info_account,
             vault_authority,
-            spl_token_program,
+            tpl_token_program,
             vault_token_mint,
             user_info_account,
             user_token_a_account,
@@ -133,7 +133,7 @@ impl RemoveLiquidity for VaultInstruction {
                     vault_authority.clone(),
                     lp_token_custody.clone(),
                     farm_program.clone(),
-                    spl_token_program.clone(),
+                    tpl_token_program.clone(),
                     vault_stake_info.clone(),
                     vault_miner_account.clone(),
                     quarry.clone(),
@@ -190,7 +190,7 @@ impl RemoveLiquidity for VaultInstruction {
                     pool_token_a_account.clone(),
                     pool_token_b_account.clone(),
                     lp_token_mint.clone(),
-                    spl_token_program.clone(),
+                    tpl_token_program.clone(),
                     swap_account.clone(),
                     swap_authority.clone(),
                     fees_account_a.clone(),

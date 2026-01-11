@@ -5,7 +5,7 @@ use {
         state::{write_data, NameRecordHeader},
     },
     borsh::BorshDeserialize,
-    solana_program::{
+    trezoa_program::{
         account_info::{next_account_info, AccountInfo},
         entrypoint::ProgramResult,
         msg,
@@ -19,7 +19,7 @@ use {
 
 pub struct Processor {}
 
-impl Processor {
+itpl Processor {
     pub fn process_create(
         program_id: &Pubkey,
         accounts: &[AccountInfo],

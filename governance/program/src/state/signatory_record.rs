@@ -3,8 +3,8 @@
 use borsh::maybestd::io::Write;
 
 use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
-use solana_program::borsh::try_from_slice_unchecked;
-use solana_program::{
+use trezoa_program::borsh::try_from_slice_unchecked;
+use trezoa_program::{
     account_info::AccountInfo, program_error::ProgramError, program_pack::IsInitialized,
     pubkey::Pubkey,
 };
@@ -34,15 +34,15 @@ pub struct SignatoryRecordV2 {
     pub reserved_v2: [u8; 8],
 }
 
-impl AccountMaxSize for SignatoryRecordV2 {}
+itpl AccountMaxSize for SignatoryRecordV2 {}
 
-impl IsInitialized for SignatoryRecordV2 {
+itpl IsInitialized for SignatoryRecordV2 {
     fn is_initialized(&self) -> bool {
         self.account_type == GovernanceAccountType::SignatoryRecordV2
     }
 }
 
-impl SignatoryRecordV2 {
+itpl SignatoryRecordV2 {
     /// Checks signatory hasn't signed off yet and is transaction signer
     pub fn assert_can_sign_off(&self, signatory_info: &AccountInfo) -> Result<(), ProgramError> {
         if self.signed_off {

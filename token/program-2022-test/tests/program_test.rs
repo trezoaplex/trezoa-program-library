@@ -1,10 +1,10 @@
 #![allow(dead_code)]
 
 use {
-    solana_program_test::{processor, tokio::sync::Mutex, ProgramTest, ProgramTestContext},
-    solana_sdk::signer::{keypair::Keypair, Signer},
-    spl_token_2022::{id, native_mint, processor::Processor},
-    spl_token_client::{
+    trezoa_program_test::{processor, tokio::sync::Mutex, ProgramTest, ProgramTestContext},
+    trezoa_sdk::signer::{keypair::Keypair, Signer},
+    tpl_token_2022::{id, native_mint, processor::Processor},
+    tpl_token_client::{
         client::{ProgramBanksClient, ProgramBanksClientProcessTransaction, ProgramClient},
         token::{ExtensionInitializationParams, Token, TokenResult},
     },
@@ -25,9 +25,9 @@ pub struct TestContext {
     pub token_context: Option<TokenContext>,
 }
 
-impl TestContext {
+itpl TestContext {
     pub async fn new() -> Self {
-        let program_test = ProgramTest::new("spl_token_2022", id(), processor!(Processor::process));
+        let program_test = ProgramTest::new("tpl_token_2022", id(), processor!(Processor::process));
         let context = program_test.start_with_context().await;
         let context = Arc::new(Mutex::new(context));
 

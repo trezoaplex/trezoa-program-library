@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Script to deposit stakes and SOL into a stake pool, given the stake pool keyfile
+# Script to deposit stakes and TRZ into a stake pool, given the stake pool keyfile
 # and a path to a file containing a list of validator vote accounts
 
 cd "$(dirname "$0")" || exit
@@ -11,7 +11,7 @@ sol_amount=$3
 create_keypair () {
   if test ! -f "$1"
   then
-    solana-keygen new --no-passphrase -s -o "$1"
+    trezoa-keygen new --no-passphrase -s -o "$1"
   fi
 }
 
@@ -22,7 +22,7 @@ create_user_stakes () {
   while read -r validator
   do
     create_keypair "$keys_dir/stake_$validator".json
-    solana create-stake-account "$keys_dir/stake_$validator.json" "$sol_amount" --withdraw-authority "$authority" --stake-authority "$authority"
+    trezoa create-stake-account "$keys_dir/stake_$validator.json" "$sol_amount" --withdraw-authority "$authority" --stake-authority "$authority"
   done < "$validator_list"
 }
 
@@ -31,7 +31,7 @@ delegate_user_stakes () {
   authority=$2
   while read -r validator
   do
-    solana delegate-stake --force "$keys_dir/stake_$validator.json" "$validator" --stake-authority "$authority"
+    trezoa delegate-stake --force "$keys_dir/stake_$validator.json" "$validator" --stake-authority "$authority"
   done < "$validator_list"
 }
 
@@ -41,17 +41,17 @@ deposit_stakes () {
   authority=$3
   while read -r validator
   do
-    stake=$(solana-keygen pubkey "$keys_dir/stake_$validator.json")
+    stake=$(trezoa-keygen pubkey "$keys_dir/stake_$validator.json")
     $spl_stake_pool deposit-stake "$stake_pool_pubkey" "$stake" --withdraw-authority "$authority"
   done < "$validator_list"
 }
 
 keys_dir=keys
-stake_pool_pubkey=$(solana-keygen pubkey "$stake_pool_keyfile")
+stake_pool_pubkey=$(trezoa-keygen pubkey "$stake_pool_keyfile")
 
-spl_stake_pool=spl-stake-pool
+spl_stake_pool=tpl-stake-pool
 # Uncomment to use a locally build CLI
-#spl_stake_pool=../../../target/debug/spl-stake-pool
+#spl_stake_pool=../../../target/debug/tpl-stake-pool
 
 echo "Setting up keys directory $keys_dir"
 mkdir -p $keys_dir
@@ -69,5 +69,5 @@ echo "If you are running on localnet with 32 slots per epoch, wait 12 seconds...
 sleep 12
 echo "Depositing stakes into stake pool"
 deposit_stakes "$stake_pool_pubkey" "$validator_list" $authority
-echo "Depositing SOL into stake pool"
-$spl_stake_pool deposit-sol "$stake_pool_pubkey" "$sol_amount"
+echo "Depositing TRZ into stake pool"
+$spl_stake_pool deposit-trz "$stake_pool_pubkey" "$sol_amount"

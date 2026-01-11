@@ -6,7 +6,7 @@ use crate::{
     state::{Decision, Pool, POOL_VERSION},
 };
 use borsh::{BorshDeserialize, BorshSerialize};
-use solana_program::{
+use trezoa_program::{
     account_info::next_account_info,
     account_info::AccountInfo,
     clock::{Clock, Slot},
@@ -19,11 +19,11 @@ use solana_program::{
     rent::Rent,
     sysvar::Sysvar,
 };
-use spl_token::state::{Account, Mint};
+use tpl_token::state::{Account, Mint};
 
 /// Program state handler.
 pub struct Processor {}
-impl Processor {
+itpl Processor {
     /// Calculates the authority id by generating a program address.
     pub fn authority_id(
         program_id: &Pubkey,
@@ -52,7 +52,7 @@ impl Processor {
             let signers = &[&authority_signature_seeds[..]];
 
             invoke_signed(
-                &spl_token::instruction::transfer(
+                &tpl_token::instruction::transfer(
                     token_program_id.key,
                     source_account.key,
                     destination_account.key,
@@ -71,7 +71,7 @@ impl Processor {
             )
         } else {
             invoke(
-                &spl_token::instruction::transfer(
+                &tpl_token::instruction::transfer(
                     token_program_id.key,
                     source_account.key,
                     destination_account.key,
@@ -105,7 +105,7 @@ impl Processor {
         let signers = &[&authority_signature_seeds[..]];
 
         invoke_signed(
-            &spl_token::instruction::mint_to(
+            &tpl_token::instruction::mint_to(
                 token_program_id.key,
                 mint_account.key,
                 destination_account.key,
@@ -142,7 +142,7 @@ impl Processor {
             let signers = &[&authority_signature_seeds[..]];
 
             invoke_signed(
-                &spl_token::instruction::burn(
+                &tpl_token::instruction::burn(
                     token_program_id.key,
                     source_account.key,
                     mint_account.key,
@@ -161,7 +161,7 @@ impl Processor {
             )
         } else {
             invoke(
-                &spl_token::instruction::burn(
+                &tpl_token::instruction::burn(
                     token_program_id.key,
                     source_account.key,
                     mint_account.key,
@@ -241,7 +241,7 @@ impl Processor {
         }
 
         invoke(
-            &spl_token::instruction::initialize_account(
+            &tpl_token::instruction::initialize_account(
                 token_program_info.key,
                 deposit_account_info.key,
                 deposit_token_mint_info.key,
@@ -258,8 +258,8 @@ impl Processor {
         )?;
 
         invoke(
-            &spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            &tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 token_pass_mint_info.key,
                 authority_info.key,
                 None,
@@ -274,8 +274,8 @@ impl Processor {
         )?;
 
         invoke(
-            &spl_token::instruction::initialize_mint(
-                &spl_token::id(),
+            &tpl_token::instruction::initialize_mint(
+                &tpl_token::id(),
                 token_fail_mint_info.key,
                 authority_info.key,
                 None,

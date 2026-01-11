@@ -1,6 +1,6 @@
-import { struct, u32, u8 } from '@solana/buffer-layout';
-import { publicKey, u64 } from '@solana/buffer-layout-utils';
-import { Commitment, Connection, PublicKey, AccountInfo } from '@solana/web3.js';
+import { struct, u32, u8 } from '@trezoa/buffer-layout';
+import { publicKey, u64 } from '@trezoa/buffer-layout-utils';
+import { Commitment, Connection, PublicKey, AccountInfo } from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import {
     TokenAccountNotFoundError,
@@ -88,7 +88,7 @@ export const ACCOUNT_SIZE = AccountLayout.span;
  * @param connection Connection to use
  * @param address    Token account
  * @param commitment Desired level of commitment for querying the state
- * @param programId  SPL Token program account
+ * @param programId  TPL Token program account
  *
  * @return Token account information
  */
@@ -108,7 +108,7 @@ export async function getAccount(
  * @param connection Connection to use
  * @param addresses  Token accounts
  * @param commitment Desired level of commitment for querying the state
- * @param programId  SPL Token program account
+ * @param programId  TPL Token program account
  *
  * @return Token account information
  */

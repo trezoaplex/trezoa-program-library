@@ -7,7 +7,7 @@ import {
     Signer,
     SystemProgram,
     Transaction,
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { TOKEN_PROGRAM_ID } from '../constants';
 import { createInitializeAccountInstruction } from '../instructions/index';
 import { getMint } from '../state/index';
@@ -23,7 +23,7 @@ import { getAccountLenForMint } from '../extensions/extensionType';
  * @param owner          Owner of the new account
  * @param keypair        Optional keypair, defaulting to the associated token account for the `mint` and `owner`
  * @param confirmOptions Options for confirming the transaction
- * @param programId      SPL Token program account
+ * @param programId      TPL Token program account
  *
  * @return Address of the new token account
  */

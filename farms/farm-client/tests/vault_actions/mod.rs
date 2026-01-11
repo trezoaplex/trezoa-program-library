@@ -1,7 +1,7 @@
 use {
     crate::{utils, utils::Swap},
-    solana_farm_client::client::FarmClient,
-    solana_sdk::{commitment_config::CommitmentConfig, signature::Keypair, signer::Signer},
+    trezoa_farm_client::client::FarmClient,
+    trezoa_sdk::{commitment_config::CommitmentConfig, signature::Keypair, signer::Signer},
     std::{thread, time},
 };
 
@@ -136,7 +136,7 @@ pub fn cleanup(client: &FarmClient, keypair: &Keypair, vault_name: &str, cleanup
         do_swap(client, keypair, &swap);
     }
 
-    if token_a_str != "SOL" {
+    if token_a_str != "TRZ" {
         let token_a_balance = utils::get_token_or_native_balance(client, &wallet, &token_a_str);
         if token_a_balance > 0.0 {
             do_swap(
@@ -145,14 +145,14 @@ pub fn cleanup(client: &FarmClient, keypair: &Keypair, vault_name: &str, cleanup
                 &Swap {
                     protocol: "RDM",
                     from_token: token_a_str.as_str(),
-                    to_token: "SOL",
+                    to_token: "TRZ",
                     amount: token_a_balance,
                 },
             );
         }
     }
 
-    if token_b_str != "SOL" {
+    if token_b_str != "TRZ" {
         let token_b_balance = utils::get_token_or_native_balance(client, &wallet, &token_b_str);
         if token_b_balance > 0.0 {
             do_swap(
@@ -161,7 +161,7 @@ pub fn cleanup(client: &FarmClient, keypair: &Keypair, vault_name: &str, cleanup
                 &Swap {
                     protocol: "RDM",
                     from_token: token_b_str.as_str(),
-                    to_token: "SOL",
+                    to_token: "TRZ",
                     amount: token_b_balance,
                 },
             );
@@ -188,7 +188,7 @@ pub fn run_test(vault_name: &str, swaps: Vec<Swap>, cleanup_swaps: Vec<Swap>) {
         do_swap(&client, &keypair, &swap);
     }
 
-    let token_a_balance = if token_a_str == "SOL" {
+    let token_a_balance = if token_a_str == "TRZ" {
         MAX_SOL_BALANCE_TO_USE.min(utils::get_token_or_native_balance(
             &client,
             &wallet,
@@ -197,7 +197,7 @@ pub fn run_test(vault_name: &str, swaps: Vec<Swap>, cleanup_swaps: Vec<Swap>) {
     } else {
         utils::get_token_or_native_balance(&client, &wallet, &token_a_str)
     };
-    let token_b_balance = if token_b_str == "SOL" {
+    let token_b_balance = if token_b_str == "TRZ" {
         MAX_SOL_BALANCE_TO_USE.min(utils::get_token_or_native_balance(
             &client,
             &wallet,

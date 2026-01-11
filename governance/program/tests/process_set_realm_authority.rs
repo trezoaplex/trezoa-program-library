@@ -1,7 +1,7 @@
 #![cfg(feature = "test-bpf")]
 
-use solana_program::pubkey::Pubkey;
-use solana_program_test::*;
+use trezoa_program::pubkey::Pubkey;
+use trezoa_program_test::*;
 
 mod program_test;
 
@@ -100,7 +100,7 @@ async fn test_set_realm_authority_unchecked() {
 
     // Act
     governance_test
-        .set_realm_authority_impl(&realm_cookie, Some(&new_realm_authority), false)
+        .set_realm_authority_itpl(&realm_cookie, Some(&new_realm_authority), false)
         .await
         .unwrap();
 

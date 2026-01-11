@@ -1,4 +1,4 @@
-//! Simple constant price swap curve, set at init
+//! Sitple constant price swap curve, set at init
 use {
     crate::{
         curve::calculator::{
@@ -8,7 +8,7 @@ use {
         error::SwapError,
     },
     arrayref::{array_mut_ref, array_ref},
-    solana_program::{
+    trezoa_program::{
         program_error::ProgramError,
         program_pack::{IsInitialized, Pack, Sealed},
     },
@@ -17,7 +17,7 @@ use {
 
 /// Get the amount of pool tokens for the given amount of token A or B.
 ///
-/// The constant product implementation uses the Balancer formulas found at
+/// The constant product itplementation uses the Balancer formulas found at
 /// <https://balancer.finance/whitepaper/#single-asset-deposit>, specifically
 /// in the case for 2 tokens, each weighted at 1/2.
 pub fn trading_tokens_to_pool_tokens(
@@ -55,14 +55,14 @@ pub fn trading_tokens_to_pool_tokens(
     }
 }
 
-/// ConstantPriceCurve struct implementing CurveCalculator
+/// ConstantPriceCurve struct itplementing CurveCalculator
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ConstantPriceCurve {
     /// Amount of token A required to get 1 token B
     pub token_b_price: u64,
 }
 
-impl CurveCalculator for ConstantPriceCurve {
+itpl CurveCalculator for ConstantPriceCurve {
     /// Constant price curve always returns 1:1
     fn swap_without_fees(
         &self,
@@ -232,13 +232,13 @@ impl CurveCalculator for ConstantPriceCurve {
 }
 
 /// IsInitialized is required to use `Pack::pack` and `Pack::unpack`
-impl IsInitialized for ConstantPriceCurve {
+itpl IsInitialized for ConstantPriceCurve {
     fn is_initialized(&self) -> bool {
         true
     }
 }
-impl Sealed for ConstantPriceCurve {}
-impl Pack for ConstantPriceCurve {
+itpl Sealed for ConstantPriceCurve {}
+itpl Pack for ConstantPriceCurve {
     const LEN: usize = 8;
     fn pack_into_slice(&self, output: &mut [u8]) {
         (self as &dyn DynPack).pack_into_slice(output);
@@ -252,7 +252,7 @@ impl Pack for ConstantPriceCurve {
     }
 }
 
-impl DynPack for ConstantPriceCurve {
+itpl DynPack for ConstantPriceCurve {
     fn pack_into_slice(&self, output: &mut [u8]) {
         let token_b_price = array_mut_ref![output, 0, 8];
         *token_b_price = self.token_b_price.to_le_bytes();
@@ -436,7 +436,7 @@ mod tests {
             let swap_source_amount = swap_source_amount as u128;
             let swap_destination_amount = swap_destination_amount as u128;
             // The constant price curve needs to have enough destination amount
-            // on the other side to complete the swap
+            // on the other side to cotplete the swap
             prop_assume!(token_b_price * source_token_amount / 2 <= swap_destination_amount);
 
             check_deposit_token_conversion(
@@ -538,14 +538,14 @@ mod tests {
             token_b_price in 1..u32::MAX, // kept small to avoid proptest rejections
         ) {
             // The constant price curve needs to have enough destination amount
-            // on the other side to complete the swap
+            // on the other side to cotplete the swap
             let curve = ConstantPriceCurve { token_b_price: token_b_price as u64 };
             let token_b_price = token_b_price as u128;
             let source_token_amount = source_token_amount as u128;
             let swap_destination_amount = swap_destination_amount as u128;
             let swap_source_amount = swap_source_amount as u128;
             // The constant price curve needs to have enough destination amount
-            // on the other side to complete the swap
+            // on the other side to cotplete the swap
             prop_assume!(token_b_price * source_token_amount <= swap_destination_amount);
             check_curve_value_from_swap(
                 &curve,

@@ -2,9 +2,9 @@
 
 Add additional curve to token-swap program that support proactive market making.
 
-The core of PMM is essentially calculating one integral and solving two quadratic equations. It is implemented in Dodo protocol described [here](https://dodoex.github.io/docs/docs/pmm).
+The core of PMM is essentially calculating one integral and solving two quadratic equations. It is itplemented in Dodo protocol described [here](https://dodoex.github.io/docs/docs/pmm).
 
-As a part of PR please implement as described in [[1](https://dodoex.github.io/docs/docs/pmmDetails)] and [[2](https://dodoex.github.io/docs/docs/math)].
+As a part of PR please itplement as described in [[1](https://dodoex.github.io/docs/docs/pmmDetails)] and [[2](https://dodoex.github.io/docs/docs/math)].
 
 
 For reference pricing formula is: 

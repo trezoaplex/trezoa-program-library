@@ -4,8 +4,8 @@ use {
     arbitrary::Arbitrary,
     honggfuzz::fuzz,
     spl_math::precise_number::PreciseNumber,
-    spl_token::error::TokenError,
-    spl_token_swap::{
+    tpl_token::error::TokenError,
+    tpl_token_swap::{
         curve::{
             base::{CurveType, SwapCurve},
             calculator::TradeDirection,
@@ -21,7 +21,7 @@ use {
             WithdrawSingleTokenTypeExactAmountOut,
         },
     },
-    spl_token_swap_fuzz::{
+    tpl_token_swap_fuzz::{
         native_account_data::NativeAccountData,
         native_token::{get_token_balance, transfer},
         native_token_swap::NativeTokenSwap,
@@ -69,7 +69,7 @@ enum FuzzInstruction {
     },
 }
 
-/// Use u8 as an account id to simplify the address space and re-use accounts
+/// Use u8 as an account id to sitplify the address space and re-use accounts
 /// more often.
 type AccountId = u8;
 
@@ -203,7 +203,7 @@ fn run_fuzz(fuzz_data: FuzzData) {
     }
 
     // Omit fees intentionally, because fees in the form of pool tokens can
-    // dilute the value of the pool.  For example, if we perform a small swap
+    // dilute the value of the pool.  For exatple, if we perform a small swap
     // whose fee is worth less than 1 pool token, we may round up to 1 pool
     // token and mint it as the fee.  Depending on the size of the pool, this
     // fee can actually reduce the value of pool tokens.

@@ -1,5 +1,5 @@
 [package]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 description = "Trezoa Program Library Memo"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

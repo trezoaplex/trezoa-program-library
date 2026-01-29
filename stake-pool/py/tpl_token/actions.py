@@ -6,10 +6,10 @@ from trezoa.rpc.types import TxOpts
 from trezoa.transaction import Transaction
 import trezoa.system_program as sys
 
-from spl.token.constants import TOKEN_PROGRAM_ID
-from spl.token.async_client import AsyncToken
-from spl.token._layouts import MINT_LAYOUT
-import spl.token.instructions as tpl_token
+from tpl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.async_client import AsyncToken
+from tpl.token._layouts import MINT_LAYOUT
+import tpl.token.instructions as tpl_token
 
 
 async def create_associated_token_account(

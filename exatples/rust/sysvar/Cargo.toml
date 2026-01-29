@@ -1,7 +1,7 @@
 [package]
-name = "spl-exatple-logging"
+name = "tpl-exatple-sysvar"
 version = "1.0.0"
-description = "Trezoa Program Library Logging Exatple"
+description = "Trezoa Program Library Sysvar Exatple"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
 repository = "https://github.com/trezoa-labs/trezoa-program-library"
 license = "Apache-2.0"

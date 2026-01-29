@@ -1,7 +1,7 @@
 import pytest
 from trezoa.keypair import Keypair
 from trezoa.rpc.commitment import Confirmed
-from spl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.constants import TOKEN_PROGRAM_ID
 
 from stake_pool.constants import \
     find_withdraw_authority_program_address, \

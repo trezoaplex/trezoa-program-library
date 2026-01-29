@@ -21,7 +21,7 @@ serde_json = "1.0.69"
 num_enum = "0.5.4"
 num-traits = "0.2.14"
 tpl-token = { version = "3.2.0", features = ["no-entrypoint"] }
-spl-associated-token-account = { version = "1.0.3", features = ["no-entrypoint"] }
+tpl-associated-token-account = { version = "1.0.3", features = ["no-entrypoint"] }
 quarry-mine = { version = "1.10.0", features = ["no-entrypoint"] }
 quarry-mint-wrapper = { version = "1.10.0", features = ["no-entrypoint"] }
 quarry-redeemer = { version = "1.10.0", features = ["no-entrypoint"] }

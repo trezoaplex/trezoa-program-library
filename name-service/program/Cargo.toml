@@ -1,5 +1,5 @@
 [package]
-name = "spl-name-service"
+name = "tpl-name-service"
 description = "Trezoa Program Library Name Service"
 version = "0.2.0"
 repository = "https://github.com/trezoa-labs/trezoa-program-library"

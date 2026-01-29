@@ -11,7 +11,7 @@ import {
     SystemProgram,
     Transaction,
 } from '@trezoa/web3.js';
-import { createMemoInstruction } from '@trezoa/spl-memo';
+import { createMemoInstruction } from '@trezoa/tpl-memo';
 import {
     createAccount,
     createMint,

@@ -1,5 +1,5 @@
 [package]
-name = "spl-governance-addin-api"
+name = "tpl-governance-addin-api"
 version = "0.1.2"
 description = "Trezoa Program Library Governance Addin Api"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
@@ -9,6 +9,6 @@ edition = "2018"
 
 [dependencies]
 borsh = "0.9.1"
-spl-governance-tools= { version = "0.1.2", path ="../tools"}
+tpl-governance-tools= { version = "0.1.2", path ="../tools"}
 trezoa-program = "1.10.29"
 

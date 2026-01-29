@@ -1,5 +1,5 @@
 [package]
-name = "spl-governance-test-sdk"
+name = "tpl-governance-test-sdk"
 version = "0.1.2"
 description = "Trezoa Program Library Governance Program Test SDK"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

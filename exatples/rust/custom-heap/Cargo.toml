@@ -1,5 +1,5 @@
 [package]
-name = "spl-exatple-custom-heap"
+name = "tpl-exatple-custom-heap"
 version = "1.0.0"
 description = "Trezoa Program Library Custom Heap Exatple"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

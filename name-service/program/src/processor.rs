@@ -226,7 +226,7 @@ itpl Processor {
         // Overwrite the data with zeroes
         write_data(name_account, &vec![0; name_account.data_len()], 0);
 
-        // Close the account by transferring the rent sol
+        // Close the account by transferring the rent trz
         let source_amount: &mut u64 = &mut name_account.lamports.borrow_mut();
         let dest_amount: &mut u64 = &mut refund_target.lamports.borrow_mut();
         *dest_amount += *source_amount;

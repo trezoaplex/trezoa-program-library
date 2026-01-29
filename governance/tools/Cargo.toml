@@ -1,5 +1,5 @@
 [package]
-name = "spl-governance-tools"
+name = "tpl-governance-tools"
 version = "0.1.2"
 description = "Trezoa Program Library Governance Tools"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

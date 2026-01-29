@@ -18,7 +18,7 @@ enum_dispatch = "0.3.7"
 num-derive = "0.3"
 num-traits = "0.2"
 trezoa-program = "1.10.29"
-spl-math = { version = "0.1", path = "../../libraries/math", features = [ "no-entrypoint" ] }
+tpl-math = { version = "0.1", path = "../../libraries/math", features = [ "no-entrypoint" ] }
 tpl-token = { version = "3.3", path = "../../token/program", features = [ "no-entrypoint" ] }
 thiserror = "1.0"
 arbitrary = { version = "1.0", features = ["derive"], optional = true }

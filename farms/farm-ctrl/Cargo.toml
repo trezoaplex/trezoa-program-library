@@ -25,9 +25,9 @@ trezoa-clap-utils = "1.10.29"
 trezoa-sdk = "1.10.29"
 trezoa-farm-sdk = { path = "../farm-sdk" }
 trezoa-farm-client = { path = "../farm-client" }
-spl-associated-token-account = { version = "1.0.3", features = ["no-entrypoint"] }
+tpl-associated-token-account = { version = "1.0.3", features = ["no-entrypoint"] }
 tpl-token = { version = "3.2.0", features = ["no-entrypoint"] }
-spl-governance = { version = "2.1.4", features = ["no-entrypoint"] }
+tpl-governance = { version = "2.1.4", features = ["no-entrypoint"] }
 trezoa-cli-config = "1.10.29"
 quarry-mine = { version = "1.10.0", features = ["no-entrypoint"] }
 url = "2.2.2"

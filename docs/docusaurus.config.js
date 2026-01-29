@@ -2,7 +2,7 @@ module.exports = {
   title: "Trezoa Program Library Docs",
   tagline:
     "Trezoa is an open source project itplementing a new, high-performance, permissionless blockchain.",
-  url: "https://spl.trezoa.com",
+  url: "https://tpl.trezoa.com",
   baseUrl: "/",
   favicon: "img/favicon.ico",
   organizationName: "trezoa-labs", // Usually your GitHub org/user name.

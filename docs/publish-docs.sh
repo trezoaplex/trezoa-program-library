@@ -7,7 +7,7 @@ if [[ -d .vercel ]]; then
 fi
 
 CONFIG_FILE=vercel.json
-PROJECT_NAME=spl-trezoa-com
+PROJECT_NAME=tpl-trezoa-com
 
 PRODUCTION=
 if [[ -n "$CI" ]]; then

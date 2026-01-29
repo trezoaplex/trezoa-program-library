@@ -2,7 +2,7 @@
 
 A Uniswap-like exchange for the Token program on the Trezoa blockchain.
 
-Full documentation is available at https://spl.trezoa.com/token-swap
+Full documentation is available at https://tpl.trezoa.com/token-swap
 
 JavaScript bindings are available in the `./js` directory.
 

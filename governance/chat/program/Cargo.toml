@@ -1,5 +1,5 @@
 [package]
-name = "spl-governance-chat"
+name = "tpl-governance-chat"
 version = "0.2.6"
 description = "Trezoa Program Library Governance Chat Program"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
@@ -21,9 +21,9 @@ serde = "1.0.127"
 serde_derive = "1.0.103"
 trezoa-program = "1.10.29"
 tpl-token = { version = "3.3", path = "../../../token/program", features = [ "no-entrypoint" ] }
-spl-governance= { version = "3.0.0", path ="../../program", features = [ "no-entrypoint" ]}
-spl-governance-tools= { version = "0.1.2", path ="../../tools"}
-spl-governance-addin-api= { version = "0.1.2", path ="../../addin-api"}
+tpl-governance= { version = "3.0.0", path ="../../program", features = [ "no-entrypoint" ]}
+tpl-governance-tools= { version = "0.1.2", path ="../../tools"}
+tpl-governance-addin-api= { version = "0.1.2", path ="../../addin-api"}
 thiserror = "1.0"
 
 
@@ -33,8 +33,8 @@ base64 = "0.13"
 proptest = "1.0"
 trezoa-program-test = "1.10.29"
 trezoa-sdk = "1.10.29"
-spl-governance-test-sdk = { version = "0.1.2", path ="../../test-sdk"}
-spl-governance-addin-mock = { version = "0.1.2", path ="../../addin-mock/program"}
+tpl-governance-test-sdk = { version = "0.1.2", path ="../../test-sdk"}
+tpl-governance-addin-mock = { version = "0.1.2", path ="../../addin-mock/program"}
 
 
 [lib]

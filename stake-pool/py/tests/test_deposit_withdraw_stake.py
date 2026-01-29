@@ -1,7 +1,7 @@
 import pytest
 from trezoa.rpc.commitment import Confirmed
 from trezoa.keypair import Keypair
-from spl.token.instructions import get_associated_token_address
+from tpl.token.instructions import get_associated_token_address
 
 from stake.actions import create_stake, delegate_stake
 from stake.constants import STAKE_LEN

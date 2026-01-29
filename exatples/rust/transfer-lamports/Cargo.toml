@@ -1,5 +1,5 @@
 [package]
-name = "spl-exatple-transfer-lamports"
+name = "tpl-exatple-transfer-lamports"
 version = "1.0.0"
 description = "Trezoa Program Library Transfer Lamports Exatple"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

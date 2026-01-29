@@ -1,5 +1,5 @@
 [package]
-name = "spl-stake-pool"
+name = "tpl-stake-pool"
 version = "0.6.4"
 description = "Trezoa Program Library Stake Pool"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
@@ -20,7 +20,7 @@ num_enum = "0.5.4"
 serde = "1.0.130"
 serde_derive = "1.0.103"
 trezoa-program = "1.10.29"
-spl-math = { version = "0.1", path = "../../libraries/math", features = [ "no-entrypoint" ] }
+tpl-math = { version = "0.1", path = "../../libraries/math", features = [ "no-entrypoint" ] }
 tpl-token = { version = "3.3", path = "../../token/program", features = [ "no-entrypoint" ] }
 thiserror = "1.0"
 bincode = "1.3.1"

@@ -2,7 +2,7 @@
 import asyncio
 import pytest
 from trezoa.rpc.commitment import Confirmed
-from spl.token.instructions import get_associated_token_address
+from tpl.token.instructions import get_associated_token_address
 
 from stake.constants import STAKE_LEN
 from stake_pool.actions import deposit_sol, decrease_validator_stake, increase_validator_stake, update_stake_pool

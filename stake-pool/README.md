@@ -1,6 +1,6 @@
 # stake-pool program
 
-Full documentation is available at https://spl.trezoa.com/stake-pool
+Full documentation is available at https://tpl.trezoa.com/stake-pool
 
 The command-line interface tool is available in the `./cli` directory.
 

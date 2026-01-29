@@ -1,7 +1,7 @@
 import pytest
 from trezoa.rpc.commitment import Confirmed
 from trezoa.keypair import Keypair
-from spl.token.instructions import get_associated_token_address
+from tpl.token.instructions import get_associated_token_address
 
 from stake_pool.state import Fee, StakePool
 from stake_pool.actions import create_all, deposit_sol, withdraw_sol

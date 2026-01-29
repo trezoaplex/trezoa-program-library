@@ -1,5 +1,5 @@
 [package]
-name = "spl-binary-oracle-pair"
+name = "tpl-binary-oracle-pair"
 version = "0.1.0"
 description = "Trezoa Program Library Binary Oracle Pair"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

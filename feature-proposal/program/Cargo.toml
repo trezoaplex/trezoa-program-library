@@ -1,5 +1,5 @@
 [package]
-name = "spl-feature-proposal"
+name = "tpl-feature-proposal"
 version = "1.0.0"
 description = "Trezoa Program Library Feature Proposal Program"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

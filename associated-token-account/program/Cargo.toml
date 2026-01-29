@@ -1,5 +1,5 @@
 [package]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.5"
 description = "Trezoa Program Library Associated Token Account"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

@@ -102,7 +102,7 @@ describe('tpl-token-2022 instructions', () => {
     });
 });
 
-describe('spl-associated-token-account instructions', () => {
+describe('tpl-associated-token-account instructions', () => {
     it('create', () => {
         const ix = createAssociatedTokenAccountInstruction(
             Keypair.generate().publicKey,

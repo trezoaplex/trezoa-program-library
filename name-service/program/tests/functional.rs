@@ -29,7 +29,7 @@ async fn test_name_service() {
 
     let mut ctx = program_test.start_with_context().await;
 
-    let root_name = ".sol";
+    let root_name = ".trz";
     let tld_class = Keypair::new();
     let owner = Keypair::new();
 

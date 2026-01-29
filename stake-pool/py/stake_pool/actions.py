@@ -9,7 +9,7 @@ from trezoa.sysvar import SYSVAR_CLOCK_PUBKEY, SYSVAR_RENT_PUBKEY, SYSVAR_STAKE_
 from trezoa.transaction import Transaction
 import trezoa.system_program as sys
 
-from spl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.constants import TOKEN_PROGRAM_ID
 
 from stake.constants import STAKE_PROGRAM_ID, STAKE_LEN, SYSVAR_STAKE_CONFIG_ID
 import stake.instructions as st

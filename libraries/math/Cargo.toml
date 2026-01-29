@@ -1,5 +1,5 @@
 [package]
-name = "spl-math"
+name = "tpl-math"
 version = "0.1.0"
 description = "Trezoa Program Library Math"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]

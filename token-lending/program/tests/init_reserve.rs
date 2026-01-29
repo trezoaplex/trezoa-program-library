@@ -46,7 +46,7 @@ async fn test_success() {
     .await;
 
     let sol_reserve = TestReserve::init(
-        "sol".to_owned(),
+        "trz".to_owned(),
         &mut banks_client,
         &lending_market,
         &sol_oracle,
@@ -181,7 +181,7 @@ async fn test_invalid_fees() {
 
         assert_eq!(
             TestReserve::init(
-                "sol".to_owned(),
+                "trz".to_owned(),
                 &mut banks_client,
                 &lending_market,
                 &sol_oracle,
@@ -212,7 +212,7 @@ async fn test_invalid_fees() {
 
         assert_eq!(
             TestReserve::init(
-                "sol".to_owned(),
+                "trz".to_owned(),
                 &mut banks_client,
                 &lending_market,
                 &sol_oracle,

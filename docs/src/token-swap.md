@@ -21,10 +21,10 @@ maintained.
 
 For devnet and testnet, please use the maintainted deployment at
 `SwapsVeCiPHMUAtzQWZw7RjsKjgCjhwU55QGu4U1Szw`, and for mainnet, please use any
-other AMM project on Trezoa. Almost all of these were based on Token Swap!
+other AMM trezoa on Trezoa. Almost all of these were based on Token Swap!
 
 Check out
-[program repository](https://github.com/trezoa-labs/trezoa-program-library/tree/master/token-swap)
+[program repository](https://github.com/trezoa-team/trezoa-program-library/tree/master/token-swap)
 for more developer information.
 
 ## Overview
@@ -57,23 +57,23 @@ document are available at:
 ## Source
 
 The Token Swap Program's source is available on
-[github](https://github.com/trezoa-labs/trezoa-program-library).
+[github](https://github.com/trezoa-team/trezoa-program-library).
 
 ## Interface
 
 [JavaScript
-bindings](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/js/src/index.ts)
+bindings](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/js/src/index.ts)
 are available that support loading the Token Swap Program on to a chain and
 issuing instructions.
 
 Exatple user interface built and maintained by Serum team is available
-[here](https://github.com/project-serum/oyster-swap)
+[here](https://github.com/trezoa-serum/oyster-swap)
 
 ## Operational overview
 
 The following explains the instructions available in the Token Swap Program.
 Note that each instruction has a sitple code exatple that can be found in the
-[end-to-end tests](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/js/cli/token-swap-test.ts).
+[end-to-end tests](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/js/cli/token-swap-test.ts).
 
 ### Creating a new token swap pool
 
@@ -160,7 +160,7 @@ from the user's account by the program.
 
 The Token Swap Program is cotpletely customizable for any possible trading curve
 that itplements the
-[CurveCalculator](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/calculator.rs)
+[CurveCalculator](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/calculator.rs)
 trait.  If you would like to itplement a new automated market maker, it may be 
 as easy as forking the Token Swap Program and itplementing a new curve.  The
 following curves are all provided out of the box for reference.
@@ -168,7 +168,7 @@ following curves are all provided out of the box for reference.
 ### Constant product
 
 The [constant product
-curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
+curve](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
 is the well-known Uniswap and Balancer style curve that preserves an invariant
 on all swaps, expressed as the product of the quantity of token A and token B
 in the swap.
@@ -207,7 +207,7 @@ whitepaper](https://balancer.finance/whitepaper/).
 
 ### Constant price
 
-The [constant price curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_price.rs)
+The [constant price curve](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_price.rs)
 is a sitple curve that always maintains the price of token A with respect to
 token B.  At initialization, the swap creator sets the cost for 1 token B in
 terms of token A. For exatple, if the price is set to 17, 17 token A will always
@@ -227,7 +227,7 @@ expensive.
 
 ### Stable (under construction)
 
-The [stable curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/stable.rs)
+The [stable curve](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/stable.rs)
 from [curve.fi](https://www.curve.fi/), has a different shape to prioritize 
 "stable" trading, meaning prices that stay constant through trading. Most 
 importantly, prices don't change as quickly as the constant product curve, so a
@@ -245,7 +245,7 @@ and a more cotplete version can be found at the
 
 ### Offset
 
-The [offset curve](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/offset.rs)
+The [offset curve](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/offset.rs)
 can be seen as a combination of the constant price and constant product curve.
 It follows the constant product curve dynamics, but allows for the pool
 creator to set an "offset" on one side. The invariant for the curve is:
@@ -297,9 +297,9 @@ crate, we test specific mathematical properties of curves, specifically to avoid
 leaking value on any trades, deposits, or withdrawals.  It is out of scope of
 this document to explain property testing, but the specific property tests for
 the Token Swap Program can be found in the
-[curves](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
+[curves](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/constant_product.rs)
 and
-[math](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/src/curve/math.rs)
+[math](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/src/curve/math.rs)
 portions of the repo.
 
 ### Fuzzing
@@ -309,5 +309,5 @@ test all possible inputs to the Token Swap Program, ensuring that the program
 does not crash unexpectedly or leak tokens.  It is out of scope of this document
 to explain fuzzing, but the specific itplementation for the program can be found
 in the [instruction fuzz
-tests](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token-swap/program/fuzz/src/instructions.rs)
+tests](https://github.com/trezoa-team/trezoa-program-library/blob/master/token-swap/program/fuzz/src/instructions.rs)
 of the repo.

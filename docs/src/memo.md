@@ -20,7 +20,7 @@ document are available at:
 ## Source
 
 The Memo Program's source is available on
-[github](https://github.com/trezoa-labs/trezoa-program-library)
+[github](https://github.com/trezoa-team/trezoa-program-library)
 
 ## Interface
 

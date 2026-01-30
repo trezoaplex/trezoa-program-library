@@ -5,7 +5,7 @@ edition = "2018"
 homepage = "https://tpl.trezoa.com/stake-pool"
 license = "Apache-2.0"
 name = "tpl-stake-pool-cli"
-repository = "https://github.com/trezoa-labs/trezoa-program-library"
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 version = "0.6.4"
 
 [dependencies]

@@ -51,12 +51,12 @@ There are two instances available for anybody to use on mainnet
 
 There are two UIs available which showcase the programs capabilities:
 
-- [Realms Explorer](https://github.com/trezoa-labs/oyster) trezoa (part of Oyster monorepo) provides basic and data
+- [Realms Explorer](https://github.com/trezoa-team/oyster) trezoa (part of Oyster monorepo) provides basic and data
   oriented UI to create and manage DAOs: [realms-explorer](https://realms-explorer.com/)
 
   It's a good starting point for developers to learn about the program and interact with it
 
-- [Governance UI](https://github.com/trezoa-labs/governance-ui) trezoa build together
+- [Governance UI](https://github.com/trezoa-team/governance-ui) trezoa build together
   with the [MNGO](https://mango.markets/) team: [governance-ui](https://realms.today)
 
   This is advanced, user friendly and tasks oriented UI used by most of the existing DAOs on Trezoa

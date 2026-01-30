@@ -10,4 +10,4 @@ Ideas:
     - AMM should charge same fee structure with 30bps difference from fees in CLOB
 
 ## Links
-1. CLOB itplementation: https://github.com/project-serum/serum-dex/tree/master/dex
+1. CLOB itplementation: https://github.com/trezoa-serum/serum-dex/tree/master/dex

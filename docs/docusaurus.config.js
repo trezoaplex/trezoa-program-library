@@ -1,11 +1,11 @@
 module.exports = {
   title: "Trezoa Program Library Docs",
   tagline:
-    "Trezoa is an open source project itplementing a new, high-performance, permissionless blockchain.",
+    "Trezoa is an open source trezoa itplementing a new, high-performance, permissionless blockchain.",
   url: "https://tpl.trezoa.com",
   baseUrl: "/",
   favicon: "img/favicon.ico",
-  organizationName: "trezoa-labs", // Usually your GitHub org/user name.
+  organizationName: "trezoa-team", // Usually your GitHub org/user name.
   projectName: "trezoa-program-library", // Usually your repo name.
   themeConfig: {
     navbar: {
@@ -27,7 +27,7 @@ module.exports = {
         },
 
         {
-          href: "https://github.com/trezoa-labs/trezoa-program-library",
+          href: "https://github.com/trezoa-team/trezoa-program-library",
           label: "GitHub",
           position: "right",
         },
@@ -58,7 +58,7 @@ module.exports = {
           items: [
             {
               label: "GitHub",
-              href: "https://github.com/trezoa-labs/trezoa-program-library",
+              href: "https://github.com/trezoa-team/trezoa-program-library",
             },
           ],
         },

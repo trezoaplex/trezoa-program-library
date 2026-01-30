@@ -1,6 +1,6 @@
 # Name Service JavaScript bindings
 
-[![npm](https://img.shields.io/npm/v/@trezoa/tpl-name-service)](https://unpkg.com/@trezoa/tpl-name-service@latest/) [![GitHub license](https://img.shields.io/badge/license-APACHE-blue.svg)](https://github.com/trezoa-labs/token-list/blob/b3fa86b3fdd9c817139e38641d46c5a892542a52/LICENSE)
+[![npm](https://img.shields.io/npm/v/@trezoa/tpl-name-service)](https://unpkg.com/@trezoa/tpl-name-service@latest/) [![GitHub license](https://img.shields.io/badge/license-APACHE-blue.svg)](https://github.com/trezoa-team/token-list/blob/b3fa86b3fdd9c817139e38641d46c5a892542a52/LICENSE)
 
 Full documentation is available at https://tpl.trezoa.com/name-service
 

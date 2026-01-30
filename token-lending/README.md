@@ -18,8 +18,8 @@ Please note that only the lending program deployed to devnet is currently operat
 
 ### Documentation
 
-- [CLI docs](https://github.com/trezoa-labs/trezoa-program-library/tree/master/token-lending/cli)
-- [Client library docs](https://trezoa-labs.github.io/trezoa-program-library/token-lending/)
+- [CLI docs](https://github.com/trezoa-team/trezoa-program-library/tree/master/token-lending/cli)
+- [Client library docs](https://trezoa-team.github.io/trezoa-program-library/token-lending/)
 
 ### Deploy a lending program (optional)
 
@@ -35,7 +35,7 @@ This is optional! You can skip these steps and use the [Token Lending CLI](./cli
 
 1. Clone the TPL repo:
    ```shell
-   git clone https://github.com/trezoa-labs/trezoa-program-library.git
+   git clone https://github.com/trezoa-team/trezoa-program-library.git
    ```
 
 1. Go to the new directory:

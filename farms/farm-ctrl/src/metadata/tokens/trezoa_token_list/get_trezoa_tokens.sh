@@ -2,7 +2,7 @@
 
 # Trezoa tokens loader
 
-url="https://raw.githubusercontent.com/trezoa-labs/token-list/main/src/tokens/trezoa.tokenlist.json"
+url="https://raw.githubusercontent.com/trezoa-team/token-list/main/src/tokens/trezoa.tokenlist.json"
 
 if hash wget 2>/dev/null; then
   wget_or_curl="wget -O tokens.json $url"

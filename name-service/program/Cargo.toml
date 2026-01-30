@@ -2,7 +2,7 @@
 name = "tpl-name-service"
 description = "Trezoa Program Library Name Service"
 version = "0.2.0"
-repository = "https://github.com/trezoa-labs/trezoa-program-library"
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 authors = [
   "lcchy <lucas@bonfida.com>",
   "Trezoa Maintainers <maintainers@trezoa.foundation>"

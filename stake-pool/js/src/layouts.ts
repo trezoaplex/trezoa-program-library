@@ -1,4 +1,4 @@
-import { publicKey, struct, u32, u64, u8, option, vec } from '@project-serum/borsh';
+import { publicKey, struct, u32, u64, u8, option, vec } from '@trezoa-serum/borsh';
 import { Lockup, PublicKey } from '@trezoa/web3.js';
 import { AccountInfo } from '@trezoa/tpl-token';
 import BN from 'bn.js';

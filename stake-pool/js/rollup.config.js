@@ -34,7 +34,7 @@ function generateConfig(configType, format) {
   if (configType !== 'browser') {
     // Prevent dependencies from being bundled
     config.external = [
-      '@project-serum/borsh',
+      '@trezoa-serum/borsh',
       '@trezoa/buffer-layout',
       '@trezoa/tpl-token',
       '@trezoa/web3.js',
@@ -57,7 +57,7 @@ function generateConfig(configType, format) {
 
           // Prevent dependencies from being bundled
           config.external = [
-            '@project-serum/borsh',
+            '@trezoa-serum/borsh',
             '@trezoa/buffer-layout',
             '@trezoa/tpl-token',
             '@trezoa/web3.js',

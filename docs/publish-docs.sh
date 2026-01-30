@@ -17,7 +17,7 @@ fi
 cat > "$CONFIG_FILE" <<EOF
 {
   "name": "$PROJECT_NAME",
-  "scope": "trezoa-labs"
+  "scope": "trezoa-team"
 }
 EOF
 

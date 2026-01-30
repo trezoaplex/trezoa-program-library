@@ -22,17 +22,17 @@ document are available at:
 ## Source
 
 The Token Program's source is available on
-[github](https://github.com/trezoa-labs/trezoa-program-library)
+[github](https://github.com/trezoa-team/trezoa-program-library)
 
 ## Interface
 
 The Token Program is written in Rust and available on [crates.io](https://crates.io/crates/tpl-token) and [docs.rs](https://docs.rs/tpl-token).
 
 Auto-generated C bindings are also available
-[here](https://github.com/trezoa-labs/trezoa-program-library/blob/master/token/program/inc/token.h)
+[here](https://github.com/trezoa-team/trezoa-program-library/blob/master/token/program/inc/token.h)
 
 [JavaScript
-bindings](https://github.com/trezoa-labs/trezoa-program-library/tree/master/token/js)
+bindings](https://github.com/trezoa-team/trezoa-program-library/tree/master/token/js)
 are available that support loading the Token Program on to a chain and issue
 instructions.
 
@@ -108,7 +108,7 @@ const web3 = require('@trezoa/web3.js');
 const connection = new web3.Connection(web3.clusterApiUrl('devnet'), 'confirmed');
 ```
 ### Keypair
-You can either get your keypair using [`Keypair`](https://trezoa-labs.github.io/trezoa-web3.js/classes/Keypair.html) from `@trezoa/web3.js`, or let the user's wallet handle the keypair and use `sendTransaction` from [`wallet-adapter`](https://github.com/trezoa-labs/wallet-adapter)
+You can either get your keypair using [`Keypair`](https://trezoa-team.github.io/trezoa-web3.js/classes/Keypair.html) from `@trezoa/web3.js`, or let the user's wallet handle the keypair and use `sendTransaction` from [`wallet-adapter`](https://github.com/trezoa-team/wallet-adapter)
 
   </TabItem>
 </Tabs>
@@ -1546,9 +1546,9 @@ curl http://api.mainnet-beta.trezoa.com -X POST -H "Content-Type: application/js
 ```
 
 The `"dataSize": 165` filter selects all [Token
-Account](https://github.com/trezoa-labs/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L86-L106)s,
+Account](https://github.com/trezoa-team/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L86-L106)s,
 and then the `"memcmp": ...` filter selects based on the
-[mint](https://github.com/trezoa-labs/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L88)
+[mint](https://github.com/trezoa-team/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L88)
 address within each token account.
 
 ### Finding all token accounts for a wallet
@@ -1582,9 +1582,9 @@ curl http://api.mainnet-beta.trezoa.com -X POST -H "Content-Type: application/js
 ```
 
 The `"dataSize": 165` filter selects all [Token
-Account](https://github.com/trezoa-labs/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L86-L106)s,
+Account](https://github.com/trezoa-team/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L86-L106)s,
 and then the `"memcmp": ...` filter selects based on the
-[owner](https://github.com/trezoa-labs/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L90)
+[owner](https://github.com/trezoa-team/trezoa-program-library/blob/08d9999f997a8bf38719679be9d572f119d0d960/token/program/src/state.rs#L90)
 address within each token account.
 
 ## Operational overview
@@ -1823,7 +1823,7 @@ At the moment there exist two solutions for Token Mint registries:
 
 * hard coded addresses in the wallet or dapp
 * [tpl-token-registry](https://www.npmjs.com/package/@trezoa/tpl-token-registry)
-package, maintained at [https://github.com/trezoa-labs/token-list](https://github.com/trezoa-labs/token-list)
+package, maintained at [https://github.com/trezoa-team/token-list](https://github.com/trezoa-team/token-list)
 
 **A decentralized solution is in progress.**
 

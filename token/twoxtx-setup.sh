@@ -13,9 +13,9 @@ if [[ ! -d twoxtx-trezoa ]]; then
   if [[ -n $CI ]]; then
     git config --global user.email "you@example.com"
     git config --global user.name "Your Name"
-    git clone https://github.com/trezoa-labs/trezoa.git twoxtx-trezoa
+    git clone https://github.com/trezoa-team/trezoa.git twoxtx-trezoa
   else
-    git clone git@github.com:trezoa-labs/trezoa.git twoxtx-trezoa
+    git clone git@github.com:trezoa-team/trezoa.git twoxtx-trezoa
   fi
 fi
 

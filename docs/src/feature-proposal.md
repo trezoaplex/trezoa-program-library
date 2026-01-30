@@ -35,7 +35,7 @@ when appropriate.
 
 ## Source
 The Feature Proposal Program's source is available on
-[github](https://github.com/trezoa-labs/trezoa-program-library)
+[github](https://github.com/trezoa-team/trezoa-program-library)
 
 ## Interface
 The Feature Proposal Program is written in Rust and available on [crates.io](https://crates.io/crates/tpl-feature-proposal) and [docs.rs](https://docs.rs/tpl-feature-proposal).
@@ -58,7 +58,7 @@ This section describes the life cycle of a feature proposal.
 
 ### Itplement the Feature
 The first step is to conceive of the new feature and realize it in the
-Trezoa code base, working with the core Trezoa developers at https://github.com/trezoa-labs/trezoa.
+Trezoa code base, working with the core Trezoa developers at https://github.com/trezoa-team/trezoa.
 
 During the itplementation, a *feature id* will be required to identity the new
 feature in the code base to avoid the new functionality until its activation.

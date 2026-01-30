@@ -28,7 +28,7 @@ an exchange, a friend, etc.
 ## Satple scripts
 
 This guide uses the
-[satple scripts on GitHub](https://github.com/trezoa-labs/trezoa-program-library/tree/master/stake-pool/cli/scripts)
+[satple scripts on GitHub](https://github.com/trezoa-team/trezoa-program-library/tree/master/stake-pool/cli/scripts)
 to run everything quickly and easily.
 
 You'll see the following scripts:
@@ -203,10 +203,10 @@ network, and decide how much stake to allocate to each validator.
 
 The Trezoa Foundation maintains an open-source bot for its delegation program,
 which can be adapated for your stake pool. The source code is part of the
-[stake-o-matic GitHub repo](https://github.com/trezoa-labs/stake-o-matic/tree/master/bot).
+[stake-o-matic GitHub repo](https://github.com/trezoa-team/stake-o-matic/tree/master/bot).
 
 Additionally, there is a work-in-progress Python stake pool bot, found at the
-[stake-pool-py on GitHub](https://github.com/trezoa-labs/trezoa-program-library/tree/master/stake-pool/py).
+[stake-pool-py on GitHub](https://github.com/trezoa-team/trezoa-program-library/tree/master/stake-pool/py).
 
 For our exatple, we will run a sitple pool rebalancer, which increases the stake
 on each validator in the list by the given amount. There are no checks or logic

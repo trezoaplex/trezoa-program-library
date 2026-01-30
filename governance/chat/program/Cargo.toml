@@ -3,7 +3,7 @@ name = "tpl-governance-chat"
 version = "0.2.6"
 description = "Trezoa Program Library Governance Chat Program"
 authors = ["Trezoa Maintainers <maintainers@trezoa.foundation>"]
-repository = "https://github.com/trezoa-labs/trezoa-program-library"
+repository = "https://github.com/trezoa-team/trezoa-program-library"
 license = "Apache-2.0"
 edition = "2018"
 

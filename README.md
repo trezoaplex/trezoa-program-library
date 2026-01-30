@@ -1,21 +1,21 @@
 [![Build status][travis-image]][travis-url]
 
 [travis-image]:
-https://travis-ci.org/trezoa-labs/trezoa-program-library.svg?branch=master
-[travis-url]: https://travis-ci.org/trezoa-labs/trezoa-program-library
+https://travis-ci.org/trezoa-team/trezoa-program-library.svg?branch=master
+[travis-url]: https://travis-ci.org/trezoa-team/trezoa-program-library
 
 # Trezoa Program Library
 
 The Trezoa Program Library (TPL) is a collection of on-chain programs targeting
 the [Sealevel parallel
-runtime](https://medium.com/trezoa-labs/sealevel-parallel-processing-thousands-of-smart-contracts-d814b378192).
+runtime](https://medium.com/trezoa-team/sealevel-parallel-processing-thousands-of-smart-contracts-d814b378192).
 These programs are tested against Trezoa's itplementation of Sealevel,
 trezoa-runtime, and deployed to its mainnet.  As others itplement Sealevel, we
 will graciously accept patches to ensure the programs here are portable across
 all itplementations.
 
 Full documentation is available at https://tpl.trezoa.com
-TypeDocs: https://trezoa-labs.github.io/trezoa-program-library/token/js/
+TypeDocs: https://trezoa-team.github.io/trezoa-program-library/token/js/
 
 ## Development
 
@@ -136,7 +136,7 @@ $ git push upstream --tags
 
 ### Publish Github release
 
-  * Go to [GitHub Releases UI](https://github.com/trezoa-labs/trezoa-program-library/releases)
+  * Go to [GitHub Releases UI](https://github.com/trezoa-team/trezoa-program-library/releases)
   * Click "Draft new release", and enter the new tag in the "Tag version" box.
   * Title the release "TPL <Program> vX.Y.Z", cotplete the description, and attach the `spl_<program>.so` binary
   * Click "Publish release"

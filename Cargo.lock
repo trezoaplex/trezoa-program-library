@@ -2459,14 +2459,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "metaplex-token-metadata"
+name = "trezoaplex-token-metadata"
 version = "0.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "abcc939f0afdc6db054b9998a1292d0a016244b382462e61cfc7c570624982cb"
 dependencies = [
  "arrayref",
  "borsh",
- "metaplex-token-vault",
+ "trezoaplex-token-vault",
  "num-derive",
  "num-traits",
  "trezoa-program",
@@ -2475,7 +2475,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "metaplex-token-vault"
+name = "trezoaplex-token-vault"
 version = "0.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a5211991ba3273df89cd5e0f6f558bc8d7453c87c0546f915b4a319e1541df33"
@@ -4517,7 +4517,7 @@ dependencies = [
  "trezoa-sdk",
  "trezoa-transaction-status",
  "trezoa-vote-program",
- "spl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tpl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
@@ -4700,7 +4700,7 @@ dependencies = [
  "trezoa-metrics",
  "trezoa-sdk",
  "trezoa-version",
- "spl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tpl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
  "thiserror",
  "tokio",
 ]
@@ -5477,8 +5477,8 @@ dependencies = [
  "trezoa-runtime",
  "trezoa-sdk",
  "trezoa-vote-program",
- "spl-associated-token-account 1.0.5 (registry+https://github.com/rust-lang/crates.io-index)",
- "spl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tpl-associated-token-account 1.0.5 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tpl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
  "tpl-token 3.3.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "tpl-token-2022 0.2.0",
  "thiserror",
@@ -5638,7 +5638,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.5"
 dependencies = [
  "assert_matches",
@@ -5654,7 +5654,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b013067447a1396303ddfc294f36e3d260a32f8a16c501c295bcdc7de39b490"
@@ -5665,7 +5665,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-binary-oracle-pair"
+name = "tpl-binary-oracle-pair"
 version = "0.1.0"
 dependencies = [
  "borsh",
@@ -5680,7 +5680,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-exatple-cross-program-invocation"
+name = "tpl-exatple-cross-program-invocation"
 version = "1.0.0"
 dependencies = [
  "trezoa-program",
@@ -5689,7 +5689,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-exatple-custom-heap"
+name = "tpl-exatple-custom-heap"
 version = "1.0.0"
 dependencies = [
  "trezoa-program",
@@ -5698,7 +5698,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-exatple-logging"
+name = "tpl-exatple-logging"
 version = "1.0.0"
 dependencies = [
  "trezoa-program",
@@ -5707,7 +5707,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-exatple-sysvar"
+name = "tpl-exatple-sysvar"
 version = "1.0.0"
 dependencies = [
  "trezoa-program",
@@ -5716,7 +5716,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-exatple-transfer-lamports"
+name = "tpl-exatple-transfer-lamports"
 version = "1.0.0"
 dependencies = [
  "trezoa-program",
@@ -5725,7 +5725,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-feature-proposal"
+name = "tpl-feature-proposal"
 version = "1.0.0"
 dependencies = [
  "borsh",
@@ -5737,7 +5737,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-feature-proposal-cli"
+name = "tpl-feature-proposal-cli"
 version = "1.2.0"
 dependencies = [
  "chrono",
@@ -5747,11 +5747,11 @@ dependencies = [
  "trezoa-client",
  "trezoa-logger",
  "trezoa-sdk",
- "spl-feature-proposal",
+ "tpl-feature-proposal",
 ]
 
 [[package]]
-name = "spl-governance"
+name = "tpl-governance"
 version = "3.0.0"
 dependencies = [
  "arrayref",
@@ -5767,25 +5767,25 @@ dependencies = [
  "trezoa-program",
  "trezoa-program-test",
  "trezoa-sdk",
- "spl-governance-addin-api",
- "spl-governance-addin-mock",
- "spl-governance-test-sdk",
- "spl-governance-tools",
+ "tpl-governance-addin-api",
+ "tpl-governance-addin-mock",
+ "tpl-governance-test-sdk",
+ "tpl-governance-tools",
  "tpl-token 3.3.0",
  "thiserror",
 ]
 
 [[package]]
-name = "spl-governance-addin-api"
+name = "tpl-governance-addin-api"
 version = "0.1.2"
 dependencies = [
  "borsh",
  "trezoa-program",
- "spl-governance-tools",
+ "tpl-governance-tools",
 ]
 
 [[package]]
-name = "spl-governance-addin-mock"
+name = "tpl-governance-addin-mock"
 version = "0.1.2"
 dependencies = [
  "arrayref",
@@ -5801,15 +5801,15 @@ dependencies = [
  "trezoa-program",
  "trezoa-program-test",
  "trezoa-sdk",
- "spl-governance-addin-api",
- "spl-governance-test-sdk",
- "spl-governance-tools",
+ "tpl-governance-addin-api",
+ "tpl-governance-test-sdk",
+ "tpl-governance-tools",
  "tpl-token 3.3.0",
  "thiserror",
 ]
 
 [[package]]
-name = "spl-governance-chat"
+name = "tpl-governance-chat"
 version = "0.2.6"
 dependencies = [
  "arrayref",
@@ -5825,17 +5825,17 @@ dependencies = [
  "trezoa-program",
  "trezoa-program-test",
  "trezoa-sdk",
- "spl-governance",
- "spl-governance-addin-api",
- "spl-governance-addin-mock",
- "spl-governance-test-sdk",
- "spl-governance-tools",
+ "tpl-governance",
+ "tpl-governance-addin-api",
+ "tpl-governance-addin-mock",
+ "tpl-governance-test-sdk",
+ "tpl-governance-tools",
  "tpl-token 3.3.0",
  "thiserror",
 ]
 
 [[package]]
-name = "spl-governance-test-sdk"
+name = "tpl-governance-test-sdk"
 version = "0.1.2"
 dependencies = [
  "arrayref",
@@ -5854,7 +5854,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-governance-tools"
+name = "tpl-governance-tools"
 version = "0.1.2"
 dependencies = [
  "arrayref",
@@ -5870,7 +5870,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-math"
+name = "tpl-math"
 version = "0.1.0"
 dependencies = [
  "borsh",
@@ -5887,7 +5887,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 dependencies = [
  "trezoa-program",
@@ -5896,7 +5896,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd0dc6f70db6bacea7ff25870b016a65ba1d1b6013536f08e4fd79a8f9005325"
@@ -5905,7 +5905,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-name-service"
+name = "tpl-name-service"
 version = "0.2.0"
 dependencies = [
  "borsh",
@@ -5918,7 +5918,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-record"
+name = "tpl-record"
 version = "0.1.0"
 dependencies = [
  "borsh",
@@ -5932,7 +5932,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-shared-memory"
+name = "tpl-shared-memory"
 version = "2.0.6"
 dependencies = [
  "arrayref",
@@ -5942,7 +5942,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-stake-pool"
+name = "tpl-stake-pool"
 version = "0.6.4"
 dependencies = [
  "arrayref",
@@ -5958,13 +5958,13 @@ dependencies = [
  "trezoa-program-test",
  "trezoa-sdk",
  "trezoa-vote-program",
- "spl-math",
+ "tpl-math",
  "tpl-token 3.3.0",
  "thiserror",
 ]
 
 [[package]]
-name = "spl-stake-pool-cli"
+name = "tpl-stake-pool-cli"
 version = "0.6.4"
 dependencies = [
  "bincode",
@@ -5983,8 +5983,8 @@ dependencies = [
  "trezoa-program",
  "trezoa-remote-wallet",
  "trezoa-sdk",
- "spl-associated-token-account 1.0.5",
- "spl-stake-pool",
+ "tpl-associated-token-account 1.0.5",
+ "tpl-stake-pool",
  "tpl-token 3.3.0",
 ]
 
@@ -6032,7 +6032,7 @@ dependencies = [
  "num_enum",
  "trezoa-program",
  "trezoa-zk-token-sdk 0.8.1",
- "spl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tpl-memo 3.0.1 (registry+https://github.com/rust-lang/crates.io-index)",
  "tpl-token 3.3.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "thiserror",
 ]
@@ -6056,7 +6056,7 @@ dependencies = [
  "trezoa-program-test",
  "trezoa-sdk",
  "trezoa-zk-token-sdk 1.10.29",
- "spl-memo 3.0.1",
+ "tpl-memo 3.0.1",
  "tpl-token 3.3.0",
  "thiserror",
 ]
@@ -6069,8 +6069,8 @@ dependencies = [
  "trezoa-program",
  "trezoa-program-test",
  "trezoa-sdk",
- "spl-associated-token-account 1.0.5",
- "spl-memo 3.0.1",
+ "tpl-associated-token-account 1.0.5",
+ "tpl-memo 3.0.1",
  "tpl-token-2022 0.4.0",
  "tpl-token-client",
  "walkdir",
@@ -6097,8 +6097,8 @@ dependencies = [
  "trezoa-sdk",
  "trezoa-test-validator",
  "trezoa-transaction-status",
- "spl-associated-token-account 1.0.5",
- "spl-memo 3.0.1",
+ "tpl-associated-token-account 1.0.5",
+ "tpl-memo 3.0.1",
  "tpl-token 3.3.0",
  "strum",
  "strum_macros",
@@ -6113,8 +6113,8 @@ dependencies = [
  "trezoa-client",
  "trezoa-program-test",
  "trezoa-sdk",
- "spl-associated-token-account 1.0.5",
- "spl-memo 3.0.1",
+ "tpl-associated-token-account 1.0.5",
+ "tpl-memo 3.0.1",
  "tpl-token-2022 0.4.0",
  "thiserror",
 ]
@@ -6170,7 +6170,7 @@ dependencies = [
  "sim",
  "trezoa-program",
  "trezoa-sdk",
- "spl-math",
+ "tpl-math",
  "tpl-token 3.3.0",
  "thiserror",
 ]
@@ -6182,7 +6182,7 @@ dependencies = [
  "arbitrary",
  "honggfuzz",
  "trezoa-program",
- "spl-math",
+ "tpl-math",
  "tpl-token 3.3.0",
  "tpl-token-swap",
 ]
@@ -6207,11 +6207,11 @@ name = "stateless-asks"
 version = "0.1.0"
 dependencies = [
  "borsh",
- "metaplex-token-metadata",
+ "trezoaplex-token-metadata",
  "trezoa-program",
  "trezoa-program-test",
  "trezoa-sdk",
- "spl-associated-token-account 1.0.5",
+ "tpl-associated-token-account 1.0.5",
  "tpl-token 3.3.0",
  "thiserror",
 ]
@@ -6481,7 +6481,7 @@ name = "test-client"
 version = "0.1.0"
 dependencies = [
  "trezoa-sdk",
- "spl-memo 3.0.1",
+ "tpl-memo 3.0.1",
  "tpl-token 3.3.0",
  "tpl-token-swap",
 ]

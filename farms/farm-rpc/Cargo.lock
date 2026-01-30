@@ -3070,7 +3070,7 @@ dependencies = [
  "trezoa-client",
  "trezoa-farm-sdk",
  "trezoa-sdk",
- "spl-associated-token-account",
+ "tpl-associated-token-account",
  "tpl-token",
  "thiserror",
 ]
@@ -3132,7 +3132,7 @@ dependencies = [
  "trezoa-metrics",
  "trezoa-sdk",
  "trezoa-version",
- "spl-memo",
+ "tpl-memo",
  "thiserror",
  "tokio 1.8.1",
 ]
@@ -3455,8 +3455,8 @@ dependencies = [
  "trezoa-runtime",
  "trezoa-sdk",
  "trezoa-vote-program",
- "spl-associated-token-account",
- "spl-memo",
+ "tpl-associated-token-account",
+ "tpl-memo",
  "tpl-token",
  "thiserror",
 ]
@@ -3511,7 +3511,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "511254be0c5bcf062b019a6c89c01a664aa359ded62f78aa72c6fc137c0590e5"
 
 [[package]]
-name = "spl-associated-token-account"
+name = "tpl-associated-token-account"
 version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "393e2240d521c3dd770806bff25c2c00d761ac962be106e14e22dd912007f428"
@@ -3521,7 +3521,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "spl-memo"
+name = "tpl-memo"
 version = "3.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd0dc6f70db6bacea7ff25870b016a65ba1d1b6013536f08e4fd79a8f9005325"

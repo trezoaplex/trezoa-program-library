@@ -143,9 +143,9 @@
   dependencies:
     buffer "~6.0.3"
 
-"@trezoa/spl-memo@^0.1.0":
+"@trezoa/tpl-memo@^0.1.0":
   version "0.1.0"
-  resolved "https://registry.yarnpkg.com/@trezoa/spl-memo/-/spl-memo-0.1.0.tgz#2578a48da5184b306195bef0d658dec532b46c74"
+  resolved "https://registry.yarnpkg.com/@trezoa/tpl-memo/-/tpl-memo-0.1.0.tgz#2578a48da5184b306195bef0d658dec532b46c74"
   integrity sha512-2Ob89TYXVkLXsdRIsVh9H/9rJrVXpOTapn/f/32n5/B8JRaSRBcVBLIAgAwSjMH1oJdBlmBO0lt8+cbWBrRLuA==
   dependencies:
     "@trezoa/web3.js" "^1.41.0"

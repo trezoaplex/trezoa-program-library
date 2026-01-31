@@ -15,9 +15,9 @@
       "name": "lp-token",
       "description": "Asset representing liquidity provider token"
     },
-    "wrapped-sollet": {
-      "name": "wrapped-sollet",
-      "description": "Asset wrapped using sollet bridge"
+    "wrapped-trzlet": {
+      "name": "wrapped-trzlet",
+      "description": "Asset wrapped using trzlet bridge"
     },
     "wrapped": {
       "name": "wrapped",

@@ -251,7 +251,7 @@ fn load_orca_farm_tokens(
 fn get_token_type_from_tags(tags: &[String]) -> TokenType {
     if tags.contains(&String::from("Trezoa tokenized")) {
         TokenType::WrappedSol
-    } else if tags.contains(&String::from("wrapped-sollet")) {
+    } else if tags.contains(&String::from("wrapped-trzlet")) {
         TokenType::WrappedSollet
     } else if tags.contains(&String::from("wrapped"))
         || tags.contains(&String::from("wormhole-v1"))

@@ -42,7 +42,7 @@
   "keywords": [],
   "dependencies": {
     "bn.js": "^5.1.3",
-    "@trezoa/web3.js": "^1.42.0",
+    "@trezoa/web3.js": "^1.98.7",
     "@trezoa/buffer-layout": "^4.0.0"
   },
   "devDependencies": {

@@ -43,7 +43,7 @@
     "dependencies": {
         "@trezoa/buffer-layout": "^4.0.0",
         "@trezoa/buffer-layout-utils": "^0.2.0",
-        "@trezoa/web3.js": "^1.41.0"
+        "@trezoa/web3.js": "^1.98.7"
     },
     "devDependencies": {
         "@trezoa/tpl-memo": "^0.1.0",

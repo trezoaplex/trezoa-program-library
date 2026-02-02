@@ -32,7 +32,7 @@
         "@trezoa/buffer-layout": "^4.0.0",
         "@trezoa/buffer-layout-utils": "^0.2.0",
         "bigint-buffer": "^1.1.5",
-        "bignumber.js": "^9.0.1"
+        "bignumber.js": "^9.3.1"
     },
     "peerDependencies": {
         "@trezoa/tpl-token": "^0.1.6",

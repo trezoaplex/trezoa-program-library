@@ -46,7 +46,7 @@
     "@trezoa/buffer-layout": "^4.0.0"
   },
   "devDependencies": {
-    "@trezoa/tpl-token": "0.1.8",
+    "@trezoa/tpl-token": "0.4.14",
     "@types/bn.js": "^5.1.0",
     "eslint": "^7.9.0",
     "eslint-plugin-import": "^2.22.0",
